@@ -7,7 +7,6 @@ A product analytics and Tech PM case study using the REES46 cosmetics e-commerce
 ## Interactive product prototype
 
 - **[Open the Grattol Product Confidence Panel](https://id-preview--32699047-612c-4c85-9a67-d1988260b6d5.lovable.app)**
-- [Open the Lovable editor](https://lovable.dev/projects/32699047-612c-4c85-9a67-d1988260b6d5)
 - Full React/TypeScript source is included under `frontend/`.
 
 The prototype is frontend-only. Cart, save and event-log interactions use simulated local state. It does not connect to a production store, REES46, analytics, payments or live product services.
@@ -26,13 +25,15 @@ The focused investigation compares Grattol products `5885420` and `5885419` in c
 | View-to-cart rate | 10.55% | 12.85% |
 | Matched cart-removal rate | 23.69% | 21.95% |
 
-These are observational differences; the cause is unknown. The proposal is a **Product Confidence Panel** with verified product details, reviews/photos where available, seller/provenance information only when verified, and transparent delivery/returns policies. It is a hypothesis to test, not an established fix.
+These are observational differences; the cause is unknown. Closing the full 6.19 percentage-point gap on the 819 target cart sessions would correspond to approximately **51 additional matched purchases over five months** (819 × [25.24% − 19.05%]). This is a gap-closure scenario, not a forecast or evidence that the panel would cause those purchases. The Product Confidence Panel remains a concept; because it appears before cart, it does not directly test the cart-to-purchase gap.
 
-## Experiment planning (not run)
+## Experiment decision: do not approve a test yet
 
-A separate first-Grattol-view user cohort in the analysed category contained 21,018 users and 1,123 same-product purchases within seven days: a **5.34% user-level baseline**. This denominator is distinct from cart-to-purchase conversion.
+The earlier proposal used a first-view, all-Grattol user-level purchase baseline (5.34%) to plan a test, even though the diagnosed difference is cart-to-purchase on two products. Those are different populations, funnel stages and denominators. The old 20% relative MDE / 7,604-per-arm plan is therefore withdrawn.
 
-A 20% relative MDE (approximately 5.34% to 6.41%) gives a planning estimate of 7,604 users per arm, 15,208 total. At the historical average of 4,204 eligible users/month, acquisition is approximately 3.6 months plus seven days for outcome maturation. This is a planning estimate, not a committed or completed test.
+A product-page panel should be evaluated first on add-to-cart per eligible first product-page exposure, with same-product purchase within seven days as a downstream secondary outcome. Its baseline and sample size must be recalculated from reproduced event data. That test would assess the panel's pre-cart effect, not explain the target products' post-cart conversion gap.
+
+A direct test of the diagnosed cart-stage gap would require a cart-stage intervention, randomised at user level among eligible target-product carts. A rough session-based two-proportion calculation for a 20% relative lift from 19.05% to 22.86% needs about 1,791 sessions per arm (3,582 total). At the historical 819 target cart sessions over five months, that is about 21.9 months before seven-day maturation. This is an optimistic lower bound: repeated sessions per user and user-level randomisation could make it longer. Do not run this test without fresh traffic and unique-user checks.
 
 ## Repository structure
 
@@ -46,8 +47,10 @@ A 20% relative MDE (approximately 5.34% to 6.41%) gives a planning estimate of 7
 ├── sql/
 │   ├── 01_data_quality.sql
 │   ├── 02_category_7d_attribution.sql
-│   ├── 03_product_7d_attribution.sql
-│   └── 04_grattol_user_cohort.sql
+│   ├── 03_grattol_funnel_comparison.sql
+│   ├── 04_grattol_user_cohort.sql
+│   ├── 05_grattol_product_selection_ranking.sql
+│   └── 06_january_diagnostic.sql
 ├── reports/
 │   ├── PRD.md
 │   ├── decision_memo.md
@@ -78,17 +81,17 @@ python -m pip install -r requirements.txt
 
 Open `notebooks/01_product_analytics_case_study.ipynb` and run from top to bottom. The notebook validates that all five source files are present. Raw CSVs are not committed.
 
-**Reproducibility note:** The figures above are reported results from the original analysis. The final original SQL execution history was not preserved as a separate attachment; the SQL here documents an implementation of the described attribution rules. Re-run all five files before claiming independent reproduction.
+**Reproducibility note:** The figures above are historical reported results, not newly reproduced notebook outputs. The notebook currently has no saved outputs. The repository now includes explicit SQL for SKU ranking and the January event-volume diagnostic, but the five monthly raw CSVs were not available together in the working archive (October was truncated; January and February were absent). Do not describe the values as independently reproduced until all five official monthly files have been run through the notebook and the resulting tables/figures are checked and committed.
 
 ## Limitations and evidence boundaries
 
 - The dataset is historical (2019–2020), observational and may not represent current shopper behavior.
 - A cart without a matched purchase is not necessarily an abandonment; substitute purchases, identity gaps, stock issues and tracking limitations may be missed.
-- No root cause for the Grattol conversion gap is established.
+- No root cause for the Grattol conversion gap or January cart-volume anomaly is established; the event logs do not contain stock snapshots.
 - No primary interviews were completed; the survey received zero responses. No interview findings are claimed.
 - Public studies are general category context, not evidence specific to the target products. Reddit posts are anecdotal.
 - No current inventory, price, seller, review, shipping or returns integration is available.
-- RICE inputs are illustrative planning assumptions.
+- RICE inputs are illustrative planning assumptions. The two-SKU gap-close scenario is about 51 purchases across five months, not an expected uplift.
 - No feature was shipped and no experiment was run.
 
 ## Author
