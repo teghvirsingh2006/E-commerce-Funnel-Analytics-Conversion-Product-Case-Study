@@ -4,6 +4,8 @@
 
 Source: REES46 cosmetics-shop event history, October 2019–February 2020. Events include `view`, `cart`, `remove_from_cart` and `purchase`, with user, session, product, category, brand, price and timestamp fields.
 
+**Reproduction status:** the notebook has no saved execution outputs. The current local archive was incomplete (October truncated; January and February absent), so the reported figures below have not been independently reproduced from all five files in this revision. SQL is now versioned in the repository; run every query on the complete five-file set before treating the values as verified.
+
 The analyses use different denominators:
 - **Product-session funnel:** a product viewed then carted in the same session.
 - **Seven-day cart attribution:** same-user/same-product purchase within seven days, including cross-session purchases. Each purchase event is attributed to at most one latest eligible preceding cart; each cart can convert at most once.
