@@ -44,6 +44,7 @@ A direct test of the diagnosed cart-stage gap would require a cart-stage interve
 ├── requirements.txt
 ├── data/README.md
 ├── notebooks/01_product_analytics_case_study.ipynb
+├── outputs/                  # Reproduced CSV tables and manifest
 ├── sql/
 │   ├── 01_data_quality.sql
 │   ├── 02_category_7d_attribution.sql
@@ -55,7 +56,9 @@ A direct test of the diagnosed cart-stage gap would require a cart-stage interve
 │   ├── PRD.md
 │   ├── decision_memo.md
 │   ├── methodology_and_findings.md
+│   ├── reproduction_audit.md
 │   └── research_sources.md
+├── src/run_duckdb_validation.py
 ├── prototype/README.md
 └── frontend/                  # Lovable / React / TypeScript source
 ```
