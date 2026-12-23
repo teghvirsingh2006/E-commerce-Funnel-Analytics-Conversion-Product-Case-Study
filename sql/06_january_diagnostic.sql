@@ -183,18 +183,13 @@ product_session_summary AS (
         count(r.cart_id) AS matched_cart_removals_7d
     FROM (
         SELECT
-            strftime(view_time, '%Y-%m') AS month_iso,
-            CASE strftime(view_time, '%m')
-                WHEN '10' THEN 'Oct'
-                WHEN '11' THEN 'Nov'
-                WHEN '12' THEN 'Dec'
-                WHEN '01' THEN 'Jan'
-                WHEN '02' THEN 'Feb'
-            END AS month_name,
-            CASE strftime(view_time, '%Y')
-                WHEN '2019' THEN '2019'
-                WHEN '2020' THEN '2020'
-            END AS year_name,
+            CASE strftime(view_time, '%Y-%m')
+                WHEN '2019-10' THEN '2019-Oct'
+                WHEN '2019-11' THEN '2019-Nov'
+                WHEN '2019-12' THEN '2019-Dec'
+                WHEN '2020-01' THEN '2020-Jan'
+                WHEN '2020-02' THEN '2020-Feb'
+            END AS month,
             *
         FROM eligible_views
     ) v
@@ -206,7 +201,7 @@ product_session_summary AS (
     LEFT JOIN converted_carts x ON c.cart_id = x.cart_id
     LEFT JOIN removed_carts r ON c.cart_id = r.cart_id
     GROUP BY 1, 2
-),
+
 storewide AS (
     SELECT
         month,
