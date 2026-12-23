@@ -84,7 +84,10 @@ python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m unittest discover -s tests
 ```
+
+The test uses a small synthetic fixture to smoke-test the CLI and output bundle; it does not validate the historical REES46 figures.
 
 **The code that generates the output tables is `src/reproduce_analysis.py`.** After placing all five source CSVs in `data/raw/`, run:
 
