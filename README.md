@@ -62,7 +62,7 @@ A direct test of the diagnosed cart-stage gap would require a cart-stage interve
 
 ## Reproduce the analysis
 
-Download the five monthly files from the [REES46 cosmetics-shop dataset on Kaggle](https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-cosmetics-shop), then place them in `data/raw/`:
+Download the five monthly files from the [official REES46 cosmetics dataset page](https://data.rees46.com/datasets/cosmetics/) or the [Kaggle mirror](https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-cosmetics-shop), then place them in `data/raw/`:
 
 - `2019-Oct.csv`
 - `2019-Nov.csv`
