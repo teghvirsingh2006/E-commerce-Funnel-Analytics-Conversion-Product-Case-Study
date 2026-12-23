@@ -201,7 +201,7 @@ product_session_summary AS (
     LEFT JOIN converted_carts x ON c.cart_id = x.cart_id
     LEFT JOIN removed_carts r ON c.cart_id = r.cart_id
     GROUP BY 1, 2
-
+),
 storewide AS (
     SELECT
         month,
