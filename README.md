@@ -35,6 +35,8 @@ A product-page panel should be evaluated first on add-to-cart per eligible first
 
 A direct test of the diagnosed cart-stage gap would require a cart-stage intervention, randomised at user level among eligible target-product carts. A rough session-based two-proportion calculation for a 20% relative lift from 19.05% to 22.86% needs about 1,791 sessions per arm (3,582 total). At the historical 819 target cart sessions over five months, that is about 21.9 months before seven-day maturation. This is an optimistic lower bound: repeated sessions per user and user-level randomisation could make it longer. Do not run this test without fresh traffic and unique-user checks.
 
+**Complete project walkthrough:** [reports/project_writeup.md](reports/project_writeup.md) explains the problem framing, dataset, attribution logic, findings, SKU ranking, January diagnostic, prototype implementation, experiment decision, limitations and next steps.
+
 ## Repository structure
 
 ```
@@ -57,6 +59,7 @@ A direct test of the diagnosed cart-stage gap would require a cart-stage interve
 │   ├── decision_memo.md
 │   ├── methodology_and_findings.md
 │   ├── reproduction_audit.md
+│   ├── project_writeup.md
 │   └── research_sources.md
 ├── src/run_duckdb_validation.py
 ├── prototype/README.md
