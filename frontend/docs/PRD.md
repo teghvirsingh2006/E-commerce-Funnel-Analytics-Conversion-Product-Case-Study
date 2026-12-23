@@ -155,11 +155,12 @@ Three-month reach assumption: 21,018 / 5 × 3 = 12,611 users based on historical
 | Option | Reach | Impact | Confidence | Effort (PM) | RICE |
 |---|---:|---:|---:|---:|---:|
 | Product Confidence Panel MVP | 12,611 | 0.5 | 35% | 1.5 | ~1,471 |
+| Cart Clarity Summary | N/S | N/S | N/S | N/S | N/S |
 | Targeted discount | 12,611 | 0.5 | 20% | 1.5 | ~841 |
 | Personalised recommendations | 12,611 | 0.25 | 15% | 3.0 | ~158 |
 | Checkout redesign | N/S | N/S | N/S | N/S | N/S |
 
-Exact panel arithmetic: 12,611 × 0.5 × 0.35 / 1.5 = 1,471.28. Conservative assumptions (0.25 impact, 20% confidence, 2 PM) give ~315; optimistic assumptions (1.0, 50%, 1.25 PM) give ~5,044. Ranking can reverse; RICE is directional, not validated. Checkout is not scored because checkout-stage exposure or a checkout-specific leak is not established. Discounts have margin costs; recommendations need stronger signals.
+Exact panel arithmetic: 12,611 × 0.5 × 0.35 / 1.5 = 1,471.28. Conservative assumptions (0.25 impact, 20% confidence, 2 PM) give ~315; optimistic assumptions (1.0, 50%, 1.25 PM) give ~5,044. Ranking can reverse; RICE is directional, not validated. Checkout is not scored because checkout-stage exposure or a checkout-specific leak is not established. The Cart Clarity Summary is also not scored: REES46 has no delivery-cost, delivery-estimate, returns-policy or cart-exposure fields, and the hypothesis has not yet been validated with shoppers or current operational data. Discounts have margin costs; recommendations need stronger signals.
 
 Choose the panel as a low-risk, modular, measurable prototype hypothesis, conditional on source-data readiness. If reliable data is missing, narrow to verified fields that exist or stop.
 
