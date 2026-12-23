@@ -9,6 +9,8 @@
 
 ## 1. One-page decision memo
 
+**Prototype sample warning:** DEMO CONTENT — FICTIONAL SAMPLE — NOT LIVE SHOP DATA. Sample ratings, reviews, seller names and policies demonstrate layout only; they are not facts about either product. Historical evidence below is separate from those samples.
+
 **Decision.** Prototype a Product Confidence Panel as a hypothesis for **Grattol product pages in category 1487580005092295511**, covering the analysed product set there. This is not root-cause validation or rollout approval. Proceed only with accurate product/review/policy sources; if absent, narrow to verified fields that exist or stop. Never launch empty or unsupported assurances.
 
 **Problem — observed association only.** Products **5885420 / 5885419** have **19.05%** 7-day cart-to-purchase (**156 / 819 carted product-sessions**) versus other Grattol **25.24%** (**1,218 / 4,825**). View-to-cart is **10.55% vs 12.85%**; matched cart removal **23.69% vs 21.95%**. The cause is unknown. These cart-analysis denominators are not a pre-cart add-to-cart baseline.
@@ -23,11 +25,15 @@
 
 **Stage alignment / scale.** The reported target-SKU problem is **CART-TO-PURCHASE**; a direct test needs a **cart-stage intervention**, not this pre-cart panel. A rough session-level **20% relative lift scenario from 19.05% to 22.86%** needs **about 1,791 sessions per arm / 3,582 total**, **about 21.9 months** at **819 target cart sessions over five months**, before **seven-day maturation**. This is an **optimistic lower bound**, because repeat sessions per user make user-level randomisation less efficient. Closing the full **6.19 percentage-point gap** on **819** historical target carts equates to **about 51 purchases over five months**: **gap-closure scenario, not a forecast or expected panel effect**.
 
-**Reproducibility / selection.** Reported figures have **not yet been independently reproduced using all five monthly raw files**. Referenced `sql/05_grattol_product_selection_ranking.sql` is the new retrospective all-SKU ranking with **leave-one-out volume-weighted peer baseline** and **50 cart-session minimum**; it has **NOT yet been executed**. Do not claim the two SKUs are top-ranked without output. Referenced `sql/06_january_diagnostic.sql` compares each target SKU’s monthly **view/cart/event/user/session/price** patterns with other Grattol and storewide event volumes. No diagnosis output is claimed; source events contain **no inventory snapshots**, so it **cannot prove a stockout**. These paths identify author-specified repository analysis artifacts; no execution or validated output is claimed. See Section 4 for availability and provenance limits.
+**Reproducibility / selection.** Completed full-data reproduction: five monthly files, 20,692,840 events, 1,639,358 users, 4,535,941 sessions and 54,571 products, covering October 2019–February 2020. SQLite (sqlite3) + pandas mirrored the repository SQL rules. Native DuckDB was unavailable in the analysis environment; native DuckDB execution and validated engine parity are not claimed. Reproduced output CSVs are committed under outputs/ and the full audit is reports/reproduction_audit.md in the GitHub repository. src/run_duckdb_validation.py is a separate native-DuckDB parity runner; it has not yet been executed. The current findings were produced from all five monthly CSVs using SQLite + pandas mirroring the repository SQL rules, with exact agreement on the key historical category and Grattol headline metrics. Native DuckDB engine parity remains unverified. Raw CSVs and the temporary SQLite database are intentionally excluded from Git; the output tables, manifest and audit report are committed. This retrospective reproduction does not prove the original historical selection process or query execution version.
+
+**Retrospective ranking.** Retrospective selection rationale: all Grattol products in category 1487580005092295511 with at least 50 eligible carts were scored by positive conversion gap to a leave-one-out, volume-weighted peer baseline × cart volume. Among 21 eligible products, rank #1 is 5885420 (523 carts, 19.31% vs 24.96% peers, gap-close score 29.5); rank #2 is 5885419 (296 carts, 18.58% vs 24.75% peers, score 18.3); rank #3 is 5885417 (score 5.8). These are retrospective scenario scores, not measured uplift or proof of the original selection process.
+
+**January diagnosis.** January target-pair activity declined: raw view events 588 vs other-month mean 2,350 (−75%); raw cart events 135 vs 1,238.5 (−89%); view product-sessions 489 vs 1,817.75 (−73%); eligible carts 22 vs 199.25 (−89%); distinct target viewers 414 vs 1,693 (−76%). Other Grattol January view product-sessions were 8,750 (+21.5% vs other-month average), while storewide events were 4.26m (+3.8%). February remained below earlier months, with 87 target carts. This supports a target-SKU-specific exposure/activity decline, not a platform-wide outage. Views also fell, so cart-only tracking loss is not the strongest explanation. Stock/availability, merchandising visibility/demand, catalog changes and SKU-specific instrumentation remain possible. REES46 has no stock snapshots, placement history, catalog-change log or event-health logs: do not claim a stockout or rule out SKU-specific tracking. No causal conclusion, A/B test approval, experiment result, launch or completed primary interviews is claimed.
 
 **Trade-offs / not built.** Discounts might lift short-term conversion but cost margin and address no evidenced root cause. Recommendations need more behavioral/catalog signals; checkout redesign lacks a diagnosed checkout leak. No discounts, AI recommendations, checkout redesign, personalised diagnosis, scraped/fake reviews, unsupported badges or unlabelled fabricated copy. Clearly labelled fictional samples are layout demonstrations only. The combined panel test would not isolate each section's effect.
 
-**Limitations / next evidence.** REES46 **2019–2020** is observational and dated; no primary interviews (the survey received no responses), current operational data, inventory/price/policy integrations. The final original query execution record and validated output are not available. Secondary sources are contextual/anecdotal; PwC Figure 15 is **home-and-kitchen, not beauty**. No implementation outcome, launch, experiment or engineering collaboration is claimed. Inspect current catalog/review/seller/fulfilment data; conduct real interviews/usability tests; validate unique-user eligibility, exposure logging, contamination, baseline, sample-size method and traffic. Test only if powered, ethical and practical.
+**Limitations / next evidence.** REES46 **2019–2020** is observational and dated. Full-data reproduction is complete via SQLite + pandas, as reported by the author; native DuckDB parity remains unvalidated. No primary interviews were completed (the survey received no responses). No current operational product/review/seller/fulfilment data is connected. Secondary sources are contextual/anecdotal; PwC Figure 15 is **home-and-kitchen, not beauty**. Inspect current data; conduct real interviews/usability tests; recompute stage-aligned baseline and power and validate exposure logging, identity, contamination and current traffic. No rollout, experiment or engineering collaboration is claimed.
 
 ## 2. Problem, goals and non-goals
 
@@ -39,7 +45,7 @@ Two specific Grattol pages show a persistent observed conversion gap versus othe
 
 1. Make available, verified decision information easier to find before a purchase decision.
 2. Make missing or unverified information explicit rather than imply certainty.
-3. Evaluate pre-cart usability first; only consider a stage-aligned add-to-cart experiment after reproducing all five files and recomputing eligibility, baseline and power. No A/B test is approved.
+3. Evaluate pre-cart usability first; only consider a stage-aligned add-to-cart experiment after recomputing stage-aligned eligibility, baseline and power from the completed five-file analysis. No A/B test is approved.
 4. Present an honest, accessible recruiter-ready case study that separates observations, contextual research, anecdotes and hypotheses.
 
 ### Non-goals / what we did not build
@@ -50,14 +56,14 @@ No discounts, checkout redesign, AI recommendation, personalised beauty diagnosi
 
 ### A. Project dataset: historical observations, not causality
 
-Source: case-study author's supplied final reporting figures for **REES46 cosmetics-shop event history, October 2019–February 2020**. Reported figures have not yet been independently reproduced using all five monthly raw files; the final original query execution record and validated output are not available. Author-identified SQL files document proposed definitions (Section 4); no execution or reproduced output is claimed.
+Source: case-study author’s completed five-file reproduction of **REES46 cosmetics-shop event history, October 2019–February 2020**. Completed five-file reproduction, reported by the case-study author: all REES46 monthly source files, October 2019–February 2020, contain 20,692,840 events, 1,639,358 users, 4,535,941 sessions and 54,571 products. SQLite (sqlite3) + pandas mirrored the repository SQL rules. Native DuckDB was unavailable in the analysis environment; native DuckDB execution and validated engine parity are not claimed. Reproduced output CSVs are committed under outputs/ and the full audit is reports/reproduction_audit.md in the GitHub repository. src/run_duckdb_validation.py is a separate native-DuckDB parity runner; it has not yet been executed. The current findings were produced from all five monthly CSVs using SQLite + pandas mirroring the repository SQL rules, with exact agreement on the key historical category and Grattol headline metrics. Native DuckDB engine parity remains unverified. Raw CSVs and the temporary SQLite database are intentionally excluded from Git; the output tables, manifest and audit report are committed. This retrospective reproduction does not prove the original historical selection process or query execution version.
 
 #### Broad category-level opportunity
 
-| Category ID | Carted product-sessions | No matched purchase in 7 days | Matched purchase rate |
-| --- | ---: | ---: | ---: |
-| 1487580005092295511 | 38,523 | 28,187 | 26.83% |
-| 1487580007675986893 | 38,562 | 28,079 | 27.18% |
+| Category ID | Carted product-sessions | Matched purchases in 7 days | No matched purchase in 7 days | Matched purchase rate |
+| --- | ---: | ---: | ---: | ---: |
+| 1487580005092295511 | 38,523 | 10,336 | 28,187 | 26.83% |
+| 1487580007675986893 | 38,562 | 10,483 | 28,079 | 27.18% |
 
 Matching requires the same user and same product under the final seven-day attribution definition. Unmatched does **not** mean confirmed abandoned cart, lost revenue, or recoverable sale. Substitute-product purchases, missing IDs, stock and tracking constraints may not be captured. The broad opportunity is category-level, not a single-brand recovery estimate.
 
@@ -67,13 +73,24 @@ Targets: **5885420 / 5885419**. Category: **1487580005092295511**.
 
 | Historical metric | Target products combined | Other Grattol products |
 | --- | ---: | ---: |
-| Carted product-sessions | 819 | 4,825 |
+| View product-sessions | 7,760 | 37,559 |
+| Eligible carted product-sessions | 819 | 4,825 |
 | Same-user/same-product purchases matched within 7 days | 156 | 1,218 |
 | 7-day cart-to-purchase conversion | 19.05% | 25.24% |
 | View-to-cart | 10.55% | 12.85% |
 | Same-session cart removal matched to cart within 7 days | 23.69% | 21.95% |
 
 Monthly target conversion was lower in all observed months. January 2020 had only **22 target cart sessions**; month-specific estimates are noisy and do not establish significance or cause. No invented monthly values or confidence intervals are presented.
+
+#### Retrospective product selection
+
+Retrospective selection rationale: all Grattol products in category 1487580005092295511 with at least 50 eligible carts were scored by positive conversion gap to a leave-one-out, volume-weighted peer baseline × cart volume. Among 21 eligible products, rank #1 is 5885420 (523 carts, 19.31% vs 24.96% peers, gap-close score 29.5); rank #2 is 5885419 (296 carts, 18.58% vs 24.75% peers, score 18.3); rank #3 is 5885417 (score 5.8). These are retrospective scenario scores, not measured uplift or proof of the original selection process. The reproduction mirrors `sql/05_grattol_product_selection_ranking.sql`; this is separate from the illustrative RICE comparison.
+
+#### January exposure/activity diagnosis
+
+January target-pair activity declined: raw view events 588 vs other-month mean 2,350 (−75%); raw cart events 135 vs 1,238.5 (−89%); view product-sessions 489 vs 1,817.75 (−73%); eligible carts 22 vs 199.25 (−89%); distinct target viewers 414 vs 1,693 (−76%). Other Grattol January view product-sessions were 8,750 (+21.5% vs other-month average), while storewide events were 4.26m (+3.8%). February remained below earlier months, with 87 target carts.
+
+This supports a target-SKU-specific exposure/activity decline, not a platform-wide outage. Views also fell, so cart-only tracking loss is not the strongest explanation. Stock/availability, merchandising visibility/demand, catalog changes and SKU-specific instrumentation remain possible. REES46 has no stock snapshots, placement history, catalog-change log or event-health logs: do not claim a stockout or rule out SKU-specific tracking. No causal conclusion, A/B test approval, experiment result, launch or completed primary interviews is claimed. The reproduction mirrors `sql/06_january_diagnostic.sql`. Raw events, product-sessions, eligible carts and distinct viewers are different units; do not interchange them.
 
 #### Expanded Grattol audience: a different denominator
 
@@ -125,20 +142,20 @@ The following thread links and descriptions were supplied as research notes. Exa
 
 ### D. Unverified hypotheses
 
-Better verified information and relevant trust signals **may** help shoppers decide. Missing information **may** be one explanation, alongside price, stock, tracking, demand, assortment or other unmeasured factors. Neither historical differences nor external sources validate a Grattol root cause. No experiment has run and no uplift or purchase outcome is claimed.
+Better verified information and relevant trust signals **may** help shoppers decide. Missing information **may** be one explanation, alongside price, stock, tracking, demand, assortment or other unmeasured factors. Neither historical differences nor external sources validate a Grattol root cause. No experiment has run and no experimental uplift or purchase outcome is claimed.
 
 ## 4. Methodology and definition table
 
 ### Final reporting query identification
 
-**Current proposed definitions and execution provenance.** The GitHub repository contains the current SQL implementation files: `sql/02_category_7d_attribution.sql`, `sql/03_grattol_funnel_comparison.sql`, and `sql/04_grattol_user_cohort.sql` for category attribution, Grattol funnel comparison and the separate user cohort. It also contains `sql/05_grattol_product_selection_ranking.sql` and `sql/06_january_diagnostic.sql` for the all-SKU ranking and January investigation. These files document proposed/current query logic, but the five-month outputs have **not been executed and validated against all five monthly raw files in this revision**. Their existence does not prove that the historical reported figures came from the same final query version. The original final query execution record and validated output are not available. Before claiming reproduction, audit the exact query version, match tie-breaks and deduplication, attribution boundaries, date filters, timezone, full seven-day follow-up, and export checksums. No execution or reproduced output is claimed.
+**Completed reproduction and execution provenance.** Current repository SQL implementation files are `sql/02_category_7d_attribution.sql`, `sql/03_grattol_funnel_comparison.sql` and `sql/04_grattol_user_cohort.sql` for category attribution, Grattol funnel comparison and the separate user cohort, plus `sql/05_grattol_product_selection_ranking.sql` and `sql/06_january_diagnostic.sql` for ranking and January diagnosis. Completed five-file reproduction, reported by the case-study author: all REES46 monthly source files, October 2019–February 2020, contain 20,692,840 events, 1,639,358 users, 4,535,941 sessions and 54,571 products. SQLite (sqlite3) + pandas mirrored the repository SQL rules. Native DuckDB was unavailable in the analysis environment; native DuckDB execution and validated engine parity are not claimed. Reproduced output CSVs are committed under outputs/ and the full audit is reports/reproduction_audit.md in the GitHub repository. src/run_duckdb_validation.py is a separate native-DuckDB parity runner; it has not yet been executed. The current findings were produced from all five monthly CSVs using SQLite + pandas mirroring the repository SQL rules, with exact agreement on the key historical category and Grattol headline metrics. Native DuckDB engine parity remains unverified. Raw CSVs and the temporary SQLite database are intentionally excluded from Git; the output tables, manifest and audit report are committed. This retrospective reproduction does not prove the original historical selection process or query execution version.
 
 | Analysis / metric | Unit and attribution definition | Limitations / confirmation needed |
 | --- | --- | --- |
 | Carted product-sessions | Session/product combinations containing cart activity; match same-user/same-product purchase within 7 days using final one-to-one attribution | Not cart clicks or unique users. Confirm anchor selection, tie-breaking and how a purchase is assigned only once when candidate carts overlap. |
 | 7-day cart-to-purchase | Matched carted product-sessions divided by eligible carted product-sessions; targets 156/819, comparison 1,218/4,825 | No causality. Identity gaps, substitution, stock and missing tracking can affect matching. |
 | No matched purchase | Eligible carted product-sessions without a matched same-user/same-product purchase in 7 days | Not confirmed abandonment, revenue loss or recoverable sales; no price-based recovery calculation. |
-| View-to-cart | Historical session/product view-to-cart measure supplied as 10.55% / 12.85% | Exact view denominator and deduplication implementation require final query artifact; do not substitute a user-level definition. |
+| View-to-cart | Eligible carts / view product-sessions: 819/7,760 = 10.55%; 4,825/37,559 = 12.85% | Reproduced using SQLite + pandas mirroring SQL rules; do not substitute a unique-user exposure baseline. Native DuckDB parity remains pending. |
 | Cart removal | Same-session removal matched to a cart within 7 days; historical rates 23.69% / 21.95% | Verify event ordering, denominator and one-to-one matching in final query; not all later removals or user conversion. |
 | Monthly comparison | Cart-attributed product-session conversion by observed month | Confirm month anchor in final query; January target n=22 is noisy. No month-level statistical claim. |
 | Expanded audience | Unique users whose first Grattol product view was within category 1487580005092295511; same-product purchase within 7 days of that cohort anchor | 1,123/21,018 = 5.34%; different anchor and unit from cart analysis. Confirm exact product eligibility and cohort inclusion rules. |
@@ -146,7 +163,7 @@ Better verified information and relevant trust signals **may** help shoppers dec
 | Future pre-cart primary (not approved) | Add-to-cart per eligible unique-user first product-page exposure in category 1487580005092295511 | Recompute baseline/power from all five files. Pre-register attribution window, eligibility and identity; intent-to-treat, not conditional on panel clicks. |
 | Downstream secondary | Seven-day same-product purchase anchored to eligible first exposure | Full follow-up and reliable purchase matching required; historical 5.34% cohort is not the pre-cart primary baseline. |
 
-A seven-day observation window requires full follow-up. Audit late-period censoring and missing IDs; do not assume end-of-dataset records have matured. Report excluded records and matching coverage when real data is available. Historical counts are rounded rates supplied by the author, not a new validation of raw events.
+A seven-day observation window requires full follow-up. Audit late-period censoring and missing IDs; do not assume end-of-dataset records have matured. Keep exclusions, matching coverage and boundary checks in the reproduction audit. Historical rates are rounded; the author reports completed full-file reproduction, not native DuckDB validation or a causal test.
 
 ## 5. Proposed solution, functional requirements and MVP
 
@@ -233,7 +250,7 @@ Closing the full reported **25.24% − 19.05% = 6.19 percentage-point gap** on *
 
 ### Evidence prerequisites
 
-Independently reproduce reported figures using **all five monthly raw files**; inspect referenced all-SKU ranking and January diagnostics without claiming unexecuted output; inspect current product/review/seller/fulfilment sources; conduct real interviews/usability work. Recompute stage-aligned exposure denominator, baseline and power; validate unique-user eligibility, exposure logging, contamination, attribution and current traffic. Only then decide whether a test is ethical, practical and adequately powered, and pre-register metrics, guardrails and ITT analysis. No primary interviews or experiment were completed.
+Use the completed five-file SQLite + pandas reproduction, ranking and January diagnosis as historical evidence; retain the engine caveat and complete a future native DuckDB parity check. Inspect current product/review/seller/fulfilment sources; conduct real interviews/usability work. Recompute the stage-aligned exposure denominator, baseline and power; validate unique-user eligibility, exposure logging, contamination, attribution and current traffic. Only then decide whether a test is ethical, practical and adequately powered, and pre-register metrics, guardrails and ITT analysis. No primary interviews or experiment were completed.
 
 ## 8. Prioritisation: provisional RICE, not statistical validation
 
@@ -315,11 +332,11 @@ This file documents a proposal and prototype, not a claim of shipped work, engin
 
 ## 12. Limitations
 
-Historical observational REES46 data (October 2019–February 2020) does not establish a cause or current operating conditions. No primary interviews were conducted because the survey received no responses. Public reports support general context; exact Reddit threads were not independently retrieved in the earlier revision. No current operational, inventory, price, seller, review or policy integration exists here. The original final query execution record and validated output are not available; reported figures have not yet been independently reproduced using all five monthly raw files. Referenced ranking query `sql/05_grattol_product_selection_ranking.sql` has NOT yet been executed; no top-rank output is claimed. Referenced `sql/06_january_diagnostic.sql` cannot prove a stockout without inventory snapshots; no diagnosis or notebook execution output is claimed. RICE scores and experiment feasibility are planning assumptions, not validated impact, effort or traffic. No implementation/launch/test outcome or engineering collaboration is claimed.
+Historical observational REES46 data (October 2019–February 2020) does not establish a cause or current operating conditions. Completed five-file reproduction, reported by the case-study author: all REES46 monthly source files, October 2019–February 2020, contain 20,692,840 events, 1,639,358 users, 4,535,941 sessions and 54,571 products. SQLite (sqlite3) + pandas mirrored the repository SQL rules. Native DuckDB was unavailable in the analysis environment; native DuckDB execution and validated engine parity are not claimed. This supports a target-SKU-specific exposure/activity decline, not a platform-wide outage. Views also fell, so cart-only tracking loss is not the strongest explanation. Stock/availability, merchandising visibility/demand, catalog changes and SKU-specific instrumentation remain possible. REES46 has no stock snapshots, placement history, catalog-change log or event-health logs: do not claim a stockout or rule out SKU-specific tracking. No causal conclusion, A/B test approval, experiment result, launch or completed primary interviews is claimed. Public reports support general context; exact Reddit threads were not independently retrieved in the earlier revision. No current operational, inventory, price, seller, review or policy integration exists here. Reproduced output CSVs are committed under outputs/ and the full audit is reports/reproduction_audit.md in the GitHub repository. src/run_duckdb_validation.py is a separate native-DuckDB parity runner; it has not yet been executed. The current findings were produced from all five monthly CSVs using SQLite + pandas mirroring the repository SQL rules, with exact agreement on the key historical category and Grattol headline metrics. Native DuckDB engine parity remains unverified. Raw CSVs and the temporary SQLite database are intentionally excluded from Git; the output tables, manifest and audit report are committed. This retrospective reproduction does not prove the original historical selection process or query execution version. RICE scores and experiment feasibility are planning assumptions, not validated impact, effort or traffic.
 
 ## 13. Source list
 
-- **Project dataset:** author-reported REES46 cosmetics-shop event-history analysis, October 2019–February 2020. Current SQL implementation files are listed in Section 4 and in the GitHub repository. The original final query execution record and validated output are not available.
+- **Project dataset:** case-study author’s completed five-file REES46 reproduction, October 2019–February 2020, using SQLite + pandas mirroring the repository SQL rules. SQL implementation files are listed in Section 4. Author-reported repository artifacts: `outputs/` CSV tables, `reports/reproduction_audit.md`, and `src/run_duckdb_validation.py` for future native DuckDB parity checking. Native DuckDB execution and validated engine parity are not claimed. Reproduced output tables, manifest and audit report are committed in the GitHub repository; raw CSVs and the temporary SQLite database are intentionally excluded from Git.
 - [PwC report](https://www.pwc.in/assets/pdfs/how-india-shops-online/download-the-report.pdf): beauty support is qualitative, pp. 35–38. Figure 15, p. 33, is home-and-kitchen, **not beauty**.
 - [LocalCircles, 14 August 2026](https://www.localcircles.com/a/press/page/counterfeit-cosmetics-survey): cosmetics-specific self-reported platform survey, not necessarily representative.
 - [Moneylife, 16 January 2025](https://www.moneylife.in/article/48-percentage-of-online-shoppers-got-stuck-with-a-wrong-product-localcircles/76116.html): broad online-shopping coverage of LocalCircles, not cosmetics-only.
