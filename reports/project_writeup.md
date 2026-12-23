@@ -56,7 +56,7 @@ The event data contains timestamps, event types, product and category identifier
 
 The latest timestamp in the source is 29 February 2020 at 23:59:59 UTC. To ensure every counted view/cart can receive a complete seven-day outcome window, the analysis uses 22 February 2020 at 23:59:59 UTC as the latest eligible event cutoff for seven-day outcomes.
 
-The source CSVs and the temporary SQLite database are not committed to GitHub. The repository contains the generated output tables, notebook, query definitions, documentation and a script intended for a later native DuckDB validation.
+The source CSVs and the temporary SQLite database are not committed to GitHub. The repository now contains `src/reproduce_analysis.py`, the SQLite/pandas pipeline that generates the CSV outputs, as well as the notebook, DuckDB-oriented query definitions and documentation. Native DuckDB validation is a separate, still-pending parity step.
 
 ## 4. Data processing and attribution logic
 
