@@ -1,0 +1,11 @@
+month,grp,viewed_product_sessions,carted_product_sessions,view_to_cart_pct,purchases_7d,cart_to_purchase_pct,removals_7d,cart_removal_pct,avg_cart_price
+2019-10,Other Grattol,7293,991,13.59,235,23.71,213,21.49,6.9
+2019-10,Target Grattol,1407,192,13.65,37,19.27,40,20.83,6.27
+2019-11,Other Grattol,8884,1172,13.19,321,27.39,237,20.22,6.79
+2019-11,Target Grattol,2436,297,12.19,66,22.22,70,23.57,6.16
+2019-12,Other Grattol,6540,826,12.63,215,26.03,177,21.43,6.79
+2019-12,Target Grattol,2309,221,9.57,36,16.29,56,25.34,6.27
+2020-01,Other Grattol,8750,1090,12.46,275,25.23,263,24.13,6.86
+2020-01,Target Grattol,489,22,4.50,2,9.09,5,22.73,6.27
+2020-02,Other Grattol,6092,746,12.25,172,23.06,169,22.65,6.90
+2020-02,Target Grattol,1119,87,7.77,15,17.24,23,26.44,6.27
