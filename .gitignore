@@ -1,0 +1,31 @@
+# Raw dataset and derived local data
+data/raw/
+data/*.zip
+*.csv
+*.parquet
+*.duckdb
+*.wal
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.output/
+frontend/.vinxi/
+frontend/.tanstack/
+frontend/.wrangler/
+frontend/.env*
+!frontend/.env.example
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,19 +1,20 @@
 # E-commerce Funnel Analytics & Conversion Product Case Study
 
-A product analytics and Tech PM case study using the REES46 cosmetics e-commerce event dataset (October 2019–February 2020). The work combines funnel analysis, seven-day cross-session purchase attribution, a focused Grattol product investigation, a proposed experiment, prioritisation, a PRD and a clickable frontend prototype.
+A product analytics and Tech PM case study using the REES46 cosmetics e-commerce event dataset (October 2019–February 2020). The project combines funnel analysis, seven-day cross-session purchase attribution, a focused Grattol product investigation, experiment planning, prioritisation, a PRD, and a clickable frontend prototype.
 
-> **Project status:** Historical observational analysis + interactive concept prototype. The feature has not shipped and no A/B test or primary shopper interviews were completed.
+> **Status:** Historical observational analysis + interactive concept prototype. The feature has not shipped. No A/B test was run and no primary shopper interviews were completed.
 
-## Product prototype
+## Interactive product prototype
 
-- **[Open the clickable Grattol Product Confidence Panel](https://id-preview--32699047-612c-4c85-9a67-d1988260b6d5.lovable.app)**
+- **[Open the Grattol Product Confidence Panel](https://id-preview--32699047-612c-4c85-9a67-d1988260b6d5.lovable.app)**
 - [Open the Lovable editor](https://lovable.dev/projects/32699047-612c-4c85-9a67-d1988260b6d5)
+- Full React/TypeScript source is included under `frontend/`.
 
-The prototype source is included under `frontend/`. It is a frontend-only concept; cart/save/event-log interactions use local simulated state. It is not connected to a production store, REES46, analytics, payments or live product services.
+The prototype is frontend-only. Cart, save and event-log interactions use simulated local state. It does not connect to a production store, REES46, analytics, payments or live product services.
 
 ## Executive summary
 
-Two large categories contained high volumes of carted product-sessions without a matched same-user/same-product purchase within seven days. These unmatched sessions are **not confirmed abandoned carts, lost revenue or recoverable sales**.
+Two large categories contained substantial volumes of carted product-sessions without a matched same-user/same-product purchase within seven days. These are **not confirmed abandoned carts, lost revenue or recoverable sales**.
 
 The focused investigation compares Grattol products `5885420` and `5885419` in category `1487580005092295511`:
 
@@ -31,7 +32,7 @@ These are observational differences; the cause is unknown. The proposal is a **P
 
 A separate first-Grattol-view user cohort in the analysed category contained 21,018 users and 1,123 same-product purchases within seven days: a **5.34% user-level baseline**. This denominator is distinct from cart-to-purchase conversion.
 
-A 20% relative MDE (approximately 5.34% to 6.41%) yields a planning estimate of 7,604 users per arm, 15,208 total. At the historical average of 4,204 eligible users/month, that is approximately 3.6 months plus seven days for outcome maturation. This is a planning estimate, not a committed or completed test.
+A 20% relative MDE (approximately 5.34% to 6.41%) gives a planning estimate of 7,604 users per arm, 15,208 total. At the historical average of 4,204 eligible users/month, acquisition is approximately 3.6 months plus seven days for outcome maturation. This is a planning estimate, not a committed or completed test.
 
 ## Repository structure
 
@@ -40,15 +41,20 @@ A 20% relative MDE (approximately 5.34% to 6.41%) yields a planning estimate of 
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
-├── data/README.md                 # how to obtain and place raw CSVs
-├── notebooks/                     # analysis notebook
-├── sql/                            # DuckDB analysis queries
+├── data/README.md
+├── notebooks/01_product_analytics_case_study.ipynb
+├── sql/
+│   ├── 01_data_quality.sql
+│   ├── 02_category_7d_attribution.sql
+│   ├── 03_product_7d_attribution.sql
+│   └── 04_grattol_user_cohort.sql
 ├── reports/
 │   ├── PRD.md
 │   ├── decision_memo.md
 │   ├── methodology_and_findings.md
 │   └── research_sources.md
-└── frontend/                       # Lovable / React / TypeScript prototype source
+├── prototype/README.md
+└── frontend/                  # Lovable / React / TypeScript source
 ```
 
 ## Reproduce the analysis
@@ -70,19 +76,19 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Run `notebooks/01_product_analytics_case_study.ipynb` from top to bottom. The notebook checks that all five source files are present. Raw CSVs are not committed.
+Open `notebooks/01_product_analytics_case_study.ipynb` and run from top to bottom. The notebook validates that all five source files are present. Raw CSVs are not committed.
 
-**Reproducibility note:** The numbers above are results reported during the original analysis. The final original SQL execution history was not preserved as a separate attachment; the repository queries document the intended attribution rules. Re-run the analysis against all five raw files before claiming independent reproduction.
+**Reproducibility note:** The figures above are reported results from the original analysis. The final original SQL execution history was not preserved as a separate attachment; the SQL here documents an implementation of the described attribution rules. Re-run all five files before claiming independent reproduction.
 
-## Important limitations
+## Limitations and evidence boundaries
 
 - The dataset is historical (2019–2020), observational and may not represent current shopper behavior.
 - A cart without a matched purchase is not necessarily an abandonment; substitute purchases, identity gaps, stock issues and tracking limitations may be missed.
 - No root cause for the Grattol conversion gap is established.
 - No primary interviews were completed; the survey received zero responses. No interview findings are claimed.
-- Public studies provide general category context, not evidence specific to the target products. Reddit threads are anecdotal.
+- Public studies are general category context, not evidence specific to the target products. Reddit posts are anecdotal.
 - No current inventory, price, seller, review, shipping or returns integration is available.
-- RICE inputs are illustrative planning assumptions, not calibrated estimates.
+- RICE inputs are illustrative planning assumptions.
 - No feature was shipped and no experiment was run.
 
 ## Author
