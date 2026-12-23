@@ -1,23 +1,39 @@
 # Reproduced analysis outputs
 
-These CSVs were generated on 23 December 2026 from all five REES46 cosmetics event partitions:
+These CSVs represent the five REES46 cosmetics event partitions:
 `2019-Oct.csv`, `2019-Nov.csv`, `2019-Dec.csv`, `2020-Jan.csv`, and `2020-Feb.csv`.
 
-## Execution method and caveat
+## How the tables are generated
 
-The data was processed using Python `sqlite3` + pandas because DuckDB was unavailable in the execution environment. The SQLite implementation mirrors the repository's DuckDB query definitions and attribution rules. The five raw source CSVs and the intermediate SQLite database are deliberately excluded from Git. The current DuckDB SQL files were not executed natively in this run; perform a side-by-side DuckDB validation in a DuckDB-enabled environment before treating engine parity as fully verified.
+The source script is `src/reproduce_analysis.py`. It uses pandas for chunked CSV ingestion and Python's built-in `sqlite3` for the working analysis database and event attribution. Run it from the repository root after downloading the five raw partitions into `data/raw/`:
 
-The reporting cutoff for complete seven-day follow-up is **2020-02-22 23:59:59 UTC**. The latest source event is **2020-02-29 23:59:59 UTC**.
+```bash
+python src/reproduce_analysis.py --data-dir data/raw --output-dir outputs --db-path data/analysis.sqlite
+```
 
-## Key reproducibility checks
+The script creates or replaces the CSV tables and `analysis_manifest.json` under this directory. The raw files and working SQLite database are excluded from Git. The notebook reads the generated output tables; it is not the underlying data-generation script.
+
+**Validation note:** during packaging, the output writer was replayed against the prepared SQLite analysis database. Nine previously committed core output tables matched the regenerated versions exactly. The script also generates pair-level January deduplicated activity, the January-vs-other-month comparison and storewide monthly event counts. A fresh clean-machine ingestion has not been independently verified in this packaging step.
+
+## Engine caveat
+
+The SQL files in `sql/` are written for DuckDB, but DuckDB was unavailable during the original reproduction. Native DuckDB execution and row-level engine parity are **not yet verified**. To produce an independent DuckDB bundle after downloading the source partitions, run `python src/run_duckdb_validation.py`; it writes to `outputs/duckdb_validation/` without overwriting the committed SQLite/pandas outputs.
+
+The source ends at **2020-02-29 23:59:59 UTC**. The latest eligible cart/view timestamp for a complete seven-day follow-up is **2020-02-22 23:59:59 UTC**.
+
+## Key reproduced results
 
 - 20,692,840 source events across five files.
 - 1,639,358 unique users; 4,535,941 unique sessions; 54,571 unique products.
 - Category `1487580005092295511`: 38,523 eligible carted product-sessions; 10,336 matched purchases (26.83%).
 - Category `1487580007675986893`: 38,562 eligible carted product-sessions; 10,483 matched purchases (27.18%).
-- Target Grattol SKUs: 819 carts; 156 matched purchases (19.05%). Other Grattol: 4,825 carts; 1,218 matched purchases (25.24%).
-- Cross-SKU-deduplicated January comparison is saved in `january_target_pair_comparison.csv`; the raw per-SKU monthly diagnostic is saved in `january_diagnostic_by_month.csv`.
-- Retrospective ranking selects SKU `5885420` at rank 1 and SKU `5885419` at rank 2 among 21 eligible Grattol SKUs, using a leave-one-out, volume-weighted peer conversion baseline and a minimum of 50 cart sessions.
-- January target SKU volume decline is product-specific; storewide and other-Grattol events remain stable. The pair-level distinct user/session table de-duplicates people across both target SKUs. The source events do not contain stock snapshots, so inventory and product-specific instrumentation explanations cannot be distinguished.
+- Target Grattol SKUs 5885420 and 5885419: 819 eligible cart product-sessions; 156 same-product purchases matched within seven days (19.05%). Other Grattol: 4,825 carts; 1,218 matched purchases (25.24%).
+- Retrospective ranking places SKU 5885420 first and SKU 5885419 second among 21 Grattol SKUs with at least 50 eligible carts, using a leave-one-out volume-weighted peer benchmark.
+- January pair-level metrics deduplicate users and sessions across both target SKUs. January had 22 eligible target cart product-sessions versus an average 199.25 in the other four months.
+- January other-Grattol view product-sessions were 8,750 versus an average of 7,202.25 in the other four months (+21.5%); storewide event volume was 4,264,752 versus 4,107,022 (+3.8%).
 
-**Interpretation:** A cart with no matched purchase is not confirmed abandonment. The 51-purchase gap-closure arithmetic is a scenario, not an expected or causal lift. January diagnosis is observational and cannot prove stockout or tracking failure.
+**Interpretation limits:** a cart without a matched purchase is not confirmed abandonment. The approximately 51-purchase full-gap-closure arithmetic is a descriptive scenario, not expected or causal uplift. The January diagnostic does not prove stockout, merchandising change or tracking failure.
+
+## Product-stage decision
+
+The Product Confidence Panel is a pre-cart product-page hypothesis. A separate Cart Clarity Summary is proposed in the cart to test whether verified delivery-cost/timing and returns-policy information can reduce uncertainty after add-to-cart. REES46 has no shipping, delivery, returns-policy or cart-page exposure fields, so the cart-stage idea is a hypothesis rather than a data-proven cause. No feature has shipped and no A/B test has run.
