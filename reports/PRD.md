@@ -109,6 +109,10 @@ This is a distinct cart-stage intervention, not an extension of the product-page
 | `add_to_cart` | `user_id`, `session_id`, `product_id`, `price`, `experiment_variant`, `event_timestamp` |
 | `purchase` | `user_id`, `product_id`, `order_id`, `price`, `experiment_variant`, `event_timestamp` |
 | `remove_from_cart` | `user_id`, `session_id`, `product_id`, `experiment_variant`, `event_timestamp` |
+| `cart_clarity_summary_exposed` | `user_id`, `session_id`, `cart_id`, `product_ids`, `experiment_variant`, `event_timestamp` |
+| `delivery_quote_displayed` | `cart_id`, `postcode_available`, `delivery_fee`, `estimated_delivery_window`, `quote_source`, `quote_timestamp`, `experiment_variant` |
+| `returns_summary_expanded` | `cart_id`, `product_ids`, `policy_version`, `experiment_variant`, `event_timestamp` |
+| `checkout_started` | `user_id`, `cart_id`, `product_ids`, `experiment_variant`, `event_timestamp` |
 
 Log eligible exposure in both arms. Keep assignment persistent at user level. Do not exclude randomized users who do not open the panel. Purchase matching needs purchase events, not add-to-cart clicks.
 
