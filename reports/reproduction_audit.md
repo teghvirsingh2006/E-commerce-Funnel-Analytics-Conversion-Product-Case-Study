@@ -1,0 +1,101 @@
+# Full-data reproduction audit
+
+**Run date:** 23 December 2026  
+**Source period:** 1 October 2019–29 February 2020  
+**Input files:** `2019-Oct.csv`, `2019-Nov.csv`, `2019-Dec.csv`, `2020-Jan.csv`, `2020-Feb.csv`
+
+## Execution and reproducibility status
+
+All five monthly CSVs were present, extracted and processed. The ZIP archive passed an integrity check. The analysis was reproduced with **Python sqlite3 + pandas** because DuckDB was unavailable in the execution environment. The SQLite implementation mirrors the repository's seven-day cart-matching definitions and produces the committed tables under `outputs/`.
+
+**Engine caveat:** the DuckDB SQL files in `sql/` were not executed natively in this run. Their logic was mirrored in SQLite, and the main historical headline metrics reproduced exactly. A DuckDB-enabled rerun and side-by-side validation of each SQL statement remains a useful final parity check. Raw CSVs and the intermediate SQLite database are intentionally not committed.
+
+The source ends at **2020-02-29 23:59:59 UTC**. Only events through **2020-02-22 23:59:59 UTC** can receive a full seven-day follow-up. The attribution unit is a first cart per same-user/session/product/category after a same-session view; same-user/same-product purchases within seven days are credited to the latest eligible preceding cart. Each cart is counted as converted at most once. No matched purchase is not equivalent to abandonment.
+
+## Dataset quality
+
+| Measure | Reproduced value |
+|---|---:|
+| Events | 20,692,840 |
+| Unique users | 1,639,358 |
+| Unique sessions | 4,535,941 |
+| Unique products | 54,571 |
+| Views | 9,657,821 |
+| Cart events | 5,768,333 |
+| Remove-from-cart events | 3,979,679 |
+| Purchase events | 1,287,007 |
+| Monthly source files | 5 |
+
+The monthly event totals are committed in `outputs/dataset_quality_by_month.csv`.
+
+## Category-level seven-day attribution
+
+| Category ID | Eligible carted product-sessions | Matched purchases | No matched purchase | Matched purchase rate |
+|---|---:|---:|---:|---:|
+| 1487580005092295511 | 38,523 | 10,336 | 28,187 | 26.83% |
+| 1487580007675986893 | 38,562 | 10,483 | 28,079 | 27.18% |
+
+These figures reproduce the previously reported category totals exactly.
+
+## Grattol comparison
+
+| Metric | Target SKUs 5885420 + 5885419 | Other Grattol |
+|---|---:|---:|
+| Viewed product-sessions | 7,760 | 37,559 |
+| Eligible carted product-sessions | 819 | 4,825 |
+| View-to-cart | 10.55% | 12.85% |
+| Matched same-product purchases within 7 days | 156 | 1,218 |
+| Cart-to-purchase | 19.05% | 25.24% |
+| Matched cart removals | 194 | 1,059 |
+| Cart-removal rate | 23.69% | 21.95% |
+| Average cart price (currency/unit unspecified) | 6.23 | 6.85 |
+
+The reported conversion gap is **6.19 percentage points**. Closing the full gap on 819 historical target carts would correspond to roughly **51 additional matched purchases over five months**. This is a gap-closure scenario only, not a forecast, recoverable-demand estimate or expected effect of the panel.
+
+## Why these two products? Retrospective all-SKU ranking
+
+A retrospective ranking of all Grattol SKUs in category `1487580005092295511`, including products with at least 50 eligible carted product-sessions, uses a leave-one-out, volume-weighted peer conversion rate. The score is the positive conversion gap to peers multiplied by that SKU's eligible cart volume.
+
+| Rank | Product ID | Carts | Matched purchases | Cart-to-purchase | Leave-one-out peer rate | Gap to peers | Gap-close scenario |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 5885420 | 523 | 101 | 19.31% | 24.96% | −5.65 pp | 29.5 |
+| 2 | 5885419 | 296 | 55 | 18.58% | 24.75% | −6.17 pp | 18.3 |
+| 3 | 5885417 | 244 | 54 | 22.13% | 24.53% | −2.40 pp | 5.8 |
+
+There are **21 eligible SKUs**. The two existing target products rank **#1 and #2** under this retrospective rule, with a material score separation from #3. This supplies an objective retrospective selection rationale. It does **not** prove that this ranking was the original rationale when the products were first selected.
+
+## January 2020 anomaly: product-specific exposure collapse, not a storewide outage
+
+The combined target-product January numbers are sharply lower than the average of the other four months:
+
+| Measure | January | Average of other 4 months | Difference |
+|---|---:|---:|---:|
+| Raw target SKU view events | 588 | 2,350.25 | −75.0% |
+| Raw target SKU cart events | 135 | 1,238.50 | −89.1% |
+| Target view product-sessions | 489 | 1,817.75 | −73.1% |
+| Eligible target cart product-sessions | 22 | 199.25 | −89.0% |
+| Distinct target viewers | 414 | 1,693.25 | −75.6% |
+| Distinct target cart users | 130 | 1,095.50 | −88.1% |
+
+Meanwhile, January **other-Grattol view product-sessions were 8,750**, versus an average of 7,202 across the other four months (+21.5%). Storewide events were **4,264,752**, versus an average of 4,107,022 (+3.8%); storewide views and carts were also broadly stable.
+
+At SKU level, January had:
+- SKU 5885419: 211 eligible view product-sessions, 9 qualified carts, 0 matched purchases.
+- SKU 5885420: 278 eligible view product-sessions, 13 qualified carts, 2 matched purchases.
+
+The price signal does not show a conspicuous jump: the average cart-event price for both target SKUs was approximately 6.27 in January (currency/unit metadata is unspecified).
+
+**Interpretation:** this is a target-SKU-specific fall in product exposure and cart activity, not evidence of a platform-wide tracking outage. Because product views and distinct viewers also fall, a cart-event-only tracking failure is not the strongest explanation. Potential explanations include product availability/stock, merchandising visibility or demand, catalog/assortment changes, or SKU-specific tracking. The source data contains no inventory snapshots, listing-position history, catalog-change log or instrumentation-health logs. Therefore it **cannot distinguish stockout from visibility/demand or SKU-specific tracking**, and it does not prove any one cause. The decline also persists partly into February (87 eligible target carts and 1,119 target view product-sessions).
+
+## Experiment implication
+
+The Product Confidence Panel is a **pre-cart** product-page intervention. If later tested, its primary metric should be add-to-cart per eligible unique-user page exposure, with seven-day same-product purchase as a downstream secondary outcome; its baseline and power must be recalculated from a stage-matched population.
+
+The diagnosed difference is **cart-to-purchase**. A direct test would need a cart-stage intervention. A rough session-based 20% relative lift scenario from 19.05% to 22.86% needs approximately 1,791 sessions per arm / 3,582 total; at 819 target carts over five months, that is around 21.9 months before seven-day maturation. This is an optimistic lower bound because repeat sessions reduce the efficiency of user-level randomisation. No A/B test is approved or run.
+
+## Files
+
+- Machine-readable tables: `outputs/*.csv`
+- Manifest: `outputs/analysis_manifest.json`
+- DuckDB-oriented query definitions: `sql/02_category_7d_attribution.sql`, `sql/03_grattol_funnel_comparison.sql`, `sql/04_grattol_user_cohort.sql`, `sql/05_grattol_product_selection_ranking.sql`, `sql/06_january_diagnostic.sql`
+- The native DuckDB SQL statements still require direct execution in a DuckDB-enabled environment for engine parity validation.
