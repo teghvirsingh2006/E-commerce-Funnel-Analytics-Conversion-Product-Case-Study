@@ -10,6 +10,28 @@ Two Grattol products show a reported 19.05% seven-day cart-to-purchase rate (156
 
 The full 6.19 percentage-point gap applied to 819 target cart sessions corresponds to about 51 additional matched purchases over five months. This is a descriptive gap-closure scenario, not a forecast or expected panel impact.
 
+## 1A. Why these two products?
+
+A retrospective ranking of **21 eligible Grattol SKUs** in category `1487580005092295511`, with a minimum of 50 eligible carts, uses a leave-one-out, volume-weighted peer conversion rate. The score is the positive conversion gap to peers multiplied by eligible cart volume.
+
+| Rank | Product ID | Carts | Purchases | Cart-to-purchase | Peer rate | Gap-close scenario |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 5885420 | 523 | 101 | 19.31% | 24.96% | 29.5 |
+| 2 | 5885419 | 296 | 55 | 18.58% | 24.75% | 18.3 |
+| 3 | 5885417 | 244 | 54 | 22.13% | 24.53% | 5.8 |
+
+This provides an objective retrospective rationale for focusing on the two products. It does **not** prove that this was the original selection method. The gap-close score is a descriptive scenario, not forecast uplift.
+
+## 1B. January 2020 diagnostic
+
+The pair recorded only **22 eligible cart product-sessions** in January, versus an average of 199.25 across the other four months (−89%). January target-pair raw views were 588 versus a 2,350.25 average (−75%); raw cart events were 135 versus 1,238.5 (−89%); view product-sessions were 489 versus 1,817.75 (−73%).
+
+After deduplicating users and sessions across the two target SKUs, January had 365 viewers (−75.4% vs the other-month average of 1,484.5), 457 view sessions (−75.0% vs 1,826), 116 cart users (−87.3% vs 915.75), and 118 cart sessions (−88.0% vs 985).
+
+Other Grattol view product-sessions were **8,750** in January (+21.5% vs the other-month average), while storewide event volume was **4.26 million** (+3.8%). This points to a **target-SKU-specific exposure/activity decline**, not a platform-wide tracking outage. Because product views as well as carts fell, a cart-event-only tracking failure is not the strongest explanation.
+
+Stock/availability, merchandising visibility or demand, catalog changes and SKU-specific tracking remain possible. REES46 has no inventory snapshots, listing-position history, catalog-change log or instrumentation-health logs. The data therefore **cannot prove stockout or distinguish these explanations**. February also remained below earlier months, with 87 target carts.
+
 Broad context: category `1487580005092295511` had 28,187 carted product-sessions without a matched same-user/same-product purchase within seven days; category `1487580007675986893` had 28,079. Unmatched does not mean abandoned, lost or recoverable.
 
 ## 2. Goals and non-goals
@@ -120,4 +142,4 @@ If reliable sources are unavailable, narrow the MVP or stop. Never launch empty 
 
 ## 10. Limitations
 
-REES46 data is historical and observational. No primary interviews were conducted; the survey received no responses. Public research is contextual; Reddit items are anecdotes. No current inventory, seller, review, pricing or fulfilment integration exists. No causal root cause, shipped feature or experiment result is claimed. The notebook now contains saved tables generated from the completed five-file SQLite + pandas reproduction; raw CSVs and the intermediate SQLite database are excluded from Git. Native DuckDB parity remains to be checked separately. The retrospective all-SKU ranking places product `5885420` first (523 carts; 19.31% vs 24.96% peer conversion; gap-close scenario 29.5) and `5885419` second (296 carts; 18.58% vs 24.75%; scenario 18.3) among 21 eligible Grattol SKUs. This substantiates a retrospective selection rationale, not the original selection process.
+REES46 data is historical and observational. No primary interviews were conducted; the survey received no responses. Public research is contextual; Reddit items are anecdotes. No current inventory, seller, review, pricing or fulfilment integration exists. No causal root cause, shipped feature or experiment result is claimed. The notebook contains saved outputs generated from the completed five-file SQLite + pandas reproduction; raw CSVs and the intermediate SQLite database are excluded from Git. Native DuckDB parity remains to be checked separately. The retrospective all-SKU ranking places product `5885420` first (523 carts; 19.31% vs 24.96% peer conversion; gap-close scenario 29.5) and `5885419` second (296 carts; 18.58% vs 24.75%; scenario 18.3) among 21 eligible Grattol SKUs. This substantiates a retrospective selection rationale, not the original selection process.
