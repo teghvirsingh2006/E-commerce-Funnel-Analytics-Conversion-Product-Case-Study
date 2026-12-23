@@ -1,0 +1,2 @@
+total_events,unique_users,unique_sessions,unique_products,view_events,cart_events,remove_from_cart_events,purchase_events,source_files,max_event_time_utc
+20692840,1639358,4535941,54571,9657821,5768333,3979679,1287007,5,2020-02-29 23:59:59 UTC
