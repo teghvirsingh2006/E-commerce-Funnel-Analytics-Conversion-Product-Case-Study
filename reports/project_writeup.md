@@ -267,6 +267,7 @@ The three-month reach assumption is calculated as 21,018 historical first-view u
 
 The base assumptions are:
 - Product Confidence Panel: impact 0.5, confidence 35%, effort 1.5 cross-functional person-months; score approximately 1,471.
+- Cart Clarity Summary: not scored (reach, impact, confidence and effort are not yet supported by cart-stage source data or shopper validation).
 - Targeted discount: impact 0.5, confidence 20%, effort 1.5 person-months; score approximately 841.
 - Personalised recommendations: impact 0.25, confidence 15%, effort 3.0 person-months; score approximately 158.
 - Checkout redesign: not scored because the available analysis does not establish checkout-stage exposure or a checkout-specific problem.
