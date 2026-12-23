@@ -82,7 +82,7 @@ export function ResearchEvidence({ onReadPrd, onDecisionMemo, onRice }: { onRead
       <span className="eyebrow">PRIORITISATION / ILLUSTRATIVE ASSUMPTIONS</span>
       <h3 id="rice-summary">Provisional RICE comparison</h3>
       <p>3-month historical reach: 21,018 / 5 × 3 ≈ 12,611 eligible users in category 1487580005092295511. Not guaranteed future traffic. Effort is assumed cross-functional person-months, not engineer estimates.</p>
-      <p>Base scores: panel 1,471 (exact formula 1,471.28); discount ≈841; recommendations ≈158; checkout N/S (no checkout reach or diagnosed leak). Panel conservative ≈315, below discount; optimistic ≈5,044. Rank can reverse; options are not controlled-test results.</p>
+      <p>Base scores: panel 1,471 (exact formula 1,471.28); discount ≈841; recommendations ≈158; checkout N/S (no checkout reach or diagnosed leak); Cart Clarity Summary N/S (no delivery, returns or cart-exposure evidence to score it). Panel conservative ≈315, below discount; optimistic ≈5,044. Rank can reverse; options are not controlled-test results.</p>
       <p className="research-limit">Prototype the panel as a low-risk, measurable hypothesis only with accurate source data. If unavailable, narrow to verified fields that exist or stop. No empty/unsupported assurances. Discounting costs margin; recommendations need more signals; checkout lacks diagnosis.</p>
       <button className="drawer-return" onClick={onRice}>RICE comparison</button>
     </section>
