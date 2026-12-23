@@ -239,3 +239,60 @@ h1 { font-family: var(--font-editorial); font-weight: 400; font-size: clamp(35px
 .sample-fields dt { font-weight: 600; font-size: 10px; color: var(--primary); }
 .sample-fields dd { margin: 2px 0 0; overflow-wrap: anywhere; }
 .fictional-review-card { border: 1px dashed var(--border); border-radius: 3px; padding: 10px; background: var(--muted); }
+
+/* Cart-stage companion concept. All data fields remain unavailable in this demo. */
+.cart-clarity-card {
+  margin: 22px 0 18px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+}
+.cart-clarity-card > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--rose);
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+.cart-clarity-card h3 {
+  margin: 14px 0 9px;
+  font-family: var(--font-editorial);
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+.cart-clarity-card > p {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.65;
+}
+.cart-clarity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.cart-clarity-row span {
+  flex: 0 0 34%;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.cart-clarity-row strong {
+  max-width: 62%;
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.cart-clarity-card .cart-clarity-footnote {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--accent);
+  border-radius: 3px;
+  color: var(--foreground);
+  font-size: 9px;
+}
