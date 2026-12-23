@@ -38,6 +38,7 @@ Broad context: category `1487580005092295511` had 28,187 carted product-sessions
 
 ### Goals
 - Make verified decision information easier to find before purchase.
+- Test a separate cart-stage clarity hypothesis against the observed post-cart conversion difference, without assuming delivery/returns uncertainty is its cause.
 - Clearly disclose unavailable or unverified information.
 - Make a stage-aligned measurement decision and avoid an underpowered or mismatched test.
 - Separate observed data from public research and hypotheses.
@@ -60,6 +61,21 @@ A responsive Product Confidence Panel near product-page purchase controls with e
 
 When source data is missing, show an unavailable state. Do not invent ingredients, ratings, testimonials, certifications, stock, delivery times or return promises.
 
+## 3A. Cart-stage companion hypothesis: Cart Clarity Summary
+
+The product-page Confidence Panel is a **pre-cart** concept. It is not the intervention for the observed post-cart conversion difference. To address the diagnosed stage, this case study adds a separate **Cart Clarity Summary** hypothesis in the cart, before the shopper continues to checkout.
+
+**Hypothesis (not a finding):** showing the delivery charge or a clear estimate state, expected delivery timing, return eligibility and the key return conditions before checkout may reduce uncertainty after an item has been added to cart and help more eligible cart users complete a same-product purchase.
+
+The proposed cart summary contains:
+1. **Delivery cost and timing:** show the current fulfilment quote and estimated delivery window once a postcode/address is available. Before that, explain that an estimate requires a postcode; do not display a fabricated fee or delivery promise.
+2. **Returns and eligibility:** show the current approved return window and item-specific conditions from the live policy source. If unavailable, say so rather than inventing a policy.
+3. **Payable total:** show the product subtotal and the delivery/tax components that can be calculated at cart stage. Label any unresolved amount clearly; the final total must reconcile with checkout.
+
+This is a distinct cart-stage intervention, not an extension of the product-page panel's claimed impact. The historical REES46 dataset does not include shipping prices, delivery estimates, returns policies, cart-page exposure or checkout-start events. It therefore cannot establish that delivery/returns uncertainty caused the observed gap. The concept is a testable product hypothesis that needs current operational data and user validation.
+
+**Acceptance criteria:** content is sourced from current fulfilment and returns systems; postcode-dependent values are clearly gated; the cart and checkout totals reconcile; unavailable fields have an explicit state; the summary is accessible and responsive; and each displayed quote/policy carries a freshness or source status. No fictional sample fee, return window or delivery date may be presented as a real service promise.
+
 ## 4. User stories and acceptance criteria
 
 | User story | Acceptance criteria |
@@ -68,10 +84,12 @@ When source data is missing, show an unavailable state. Do not invent ingredient
 | Shopper wants genuine reviews and photos. | Only approved verified-purchase reviews appear; no synthetic testimonials or ratings. |
 | Shopper wants seller credibility. | Seller identity/provenance shown only when verified; no unsupported authenticity badge. |
 | Shopper wants delivery and returns before purchase. | Current authoritative estimates and policy are displayed; otherwise unavailable. |
+| Shopper wants to understand delivery cost and return eligibility before checkout. | The cart shows a current fulfilment quote and approved item-level returns summary, or an explicit unavailable / postcode-required state; no placeholder values are shown as real terms. |
 
 ## 5. Functional requirements
 
 - Responsive panel on eligible category product pages.
+- Separate cart-stage Cart Clarity Summary for delivery-cost/timing, returns eligibility and payable-total transparency; the panel and cart concept are measured as distinct interventions.
 - Expand/collapse details, reviews, seller/provenance, delivery and returns.
 - Visible source/verification status for trust-related fields.
 - Graceful unavailable states.
@@ -112,6 +130,20 @@ That would test a **pre-cart** information intervention. It would not directly t
 
 A direct test of the reported cart-stage gap requires a cart-stage treatment and randomisation at user level among target-product carts. A rough session-based two-proportion approximation for a 20% relative lift from 19.05% to 22.86% requires about 1,791 sessions per arm / 3,582 total. At the historical 819 target cart sessions over five months (about 164 per month), acquisition would take approximately 21.9 months before seven-day maturation. This is an optimistic lower bound because repeated sessions per user reduce independent user volume. The target-product test is not practically attractive on the observed historical traffic. Reassess only if fresh traffic is substantially higher.
 
+### Cart-stage experiment for the measured post-cart gap
+
+If the aim is to address the observed 19.05% vs 25.24% cart-to-purchase difference, test the **Cart Clarity Summary**, not the pre-cart product-page panel. Randomise eligible users at user level when a target-SKU cart is first exposed to the cart-stage summary; persist assignment across sessions.
+
+- **Primary metric:** percentage of unique eligible users who purchase the same target product within seven days of their first eligible target-product cart exposure, analysed intent-to-treat.
+- **Secondary metrics:** checkout-start rate (once instrumented), same-product purchase latency, and delivery-quote / returns-summary engagement. Clicks are diagnostics, not success.
+- **Guardrails:** cart-item removal, checkout error rate, delivery-quote failure, page performance, order cancellation/return rate (once those outcomes are available), and average order value / contribution margin.
+- **Required instrumentation:** stable user assignment, cart and product identifiers, cart-summary exposure in both arms, postcode/quote state, fee and estimate shown, policy version, checkout start, purchase and removal events.
+- **Data dependency:** current shipping/fulfilment quote service, postcode handling, approved return-policy source and checkout price reconciliation.
+
+The 19.05% baseline is a historical **product-session** rate (156/819), not a unique-user baseline. It must not be used unchanged for a user-randomised experiment. The prior 1,791 sessions per arm / 3,582 total calculation is only an optimistic session-based feasibility illustration for a 20% relative lift; it is not a final power analysis. At 819 target cart sessions over five months, that illustrative total represents about 21.9 months of historical acquisition before seven-day maturation. Recompute power from unique eligible users and current traffic before approving any test.
+
+**Decision:** keep this as the stage-aligned product hypothesis in the roadmap, but do not approve or run an experiment on the historical traffic estimate. The current dataset cannot identify whether delivery/returns information is the root cause, and no such feature or experiment has been launched.
+
 ## 8. RICE prioritisation — illustrative assumptions
 
 Three-month reach assumption: 21,018 / 5 × 3 = 12,611 users based on historical 2019–2020 traffic, not guaranteed future reach. Impact scale: 0.25 minimal, 0.5 low, 1 medium, 2 high, 3 massive. Effort is assumed cross-functional person-months, not engineer estimates.
@@ -142,4 +174,4 @@ If reliable sources are unavailable, narrow the MVP or stop. Never launch empty 
 
 ## 10. Limitations
 
-REES46 data is historical and observational. No primary interviews were conducted; the survey received no responses. Public research is contextual; Reddit items are anecdotes. No current inventory, seller, review, pricing or fulfilment integration exists. No causal root cause, shipped feature or experiment result is claimed. The notebook contains saved outputs generated from the completed five-file SQLite + pandas reproduction; raw CSVs and the intermediate SQLite database are excluded from Git. Native DuckDB parity remains to be checked separately. The retrospective all-SKU ranking places product `5885420` first (523 carts; 19.31% vs 24.96% peer conversion; gap-close scenario 29.5) and `5885419` second (296 carts; 18.58% vs 24.75%; scenario 18.3) among 21 eligible Grattol SKUs. This substantiates a retrospective selection rationale, not the original selection process.
+REES46 data is historical and observational. No primary interviews were conducted; the survey received no responses. Public research is contextual; Reddit items are anecdotes. No current inventory, seller, review, pricing, fulfilment, delivery-quote or returns-policy integration exists. The source data also contains no shipping fee, delivery estimate, returns policy or cart-page exposure fields. No causal root cause, shipped feature or experiment result is claimed. The notebook contains saved outputs generated from the completed five-file SQLite + pandas reproduction; raw CSVs and the intermediate SQLite database are excluded from Git. Native DuckDB parity remains to be checked separately. The retrospective all-SKU ranking places product `5885420` first (523 carts; 19.31% vs 24.96% peer conversion; gap-close scenario 29.5) and `5885419` second (296 carts; 18.58% vs 24.75%; scenario 18.3) among 21 eligible Grattol SKUs. This substantiates a retrospective selection rationale, not the original selection process.
