@@ -1,65 +1,49 @@
 # Product decision memo
 
-**Decision:** Prototype a Product Confidence Panel as a hypothesis for Grattol product pages in category `1487580005092295511`. This is not root-cause validation or rollout approval.
+**Decision:** Keep the Product Confidence Panel as a portfolio concept, but do not approve an A/B test or claim that it addresses the measured cart-to-purchase gap. The product-page concept is pre-cart; the observed conversion gap occurs after cart.
 
 ## Problem
 
-Products `5885420` and `5885419` show a lower observed seven-day cart-to-purchase rate than other Grattol products:
+The reported comparison for Grattol products `5885420` and `5885419` in category `1487580005092295511` is:
 
-- Target products: **156 / 819 = 19.05%**
-- Other Grattol products: **1,218 / 4,825 = 25.24%**
-- View-to-cart: **10.55% vs 12.85%**
-- Matched cart-removal rate: **23.69% vs 21.95%**
+- Target products: **156 / 819 = 19.05%** seven-day cart-to-purchase.
+- Other Grattol: **1,218 / 4,825 = 25.24%**.
+- View-to-cart: **10.55% vs 12.85%**.
+- Matched cart removal: **23.69% vs 21.95%**.
 
-These are observational differences. The cause is unknown.
+These are historical observational figures, not independently reproduced outputs in the current notebook. The cause is unknown.
 
-## Opportunity context
+## Opportunity size
 
-Two large categories had 28,187 and 28,079 carted product-sessions without a matched same-user/same-product purchase within seven days. These are not confirmed abandoned carts, lost revenue or recoverable sales.
+The gap is **6.19 percentage points**. Closing all of it on the 819 historical target cart sessions would correspond to **about 51 additional matched purchases over five months**:
 
-## Proposed MVP
+`819 × (25.24% − 19.05%) ≈ 50.7`.
 
-A Product Confidence Panel near the purchase controls:
-1. Verified product specifications and descriptions.
-2. Verified customer reviews and photos/swatches where a reliable source exists.
-3. Seller, provenance and authenticity details only when verified.
-4. Actual delivery and return-policy information.
-5. Clear unavailable states for missing data.
+This is a descriptive gap-closure scenario, not a forecast, causal uplift or expected impact of the proposed panel. It is a small target-SKU opportunity and should not be framed as a large revenue lever.
 
-The panel is conditional on source-data availability. Do not launch empty or unsupported assurances.
+## Product decision
 
-## Why this option
+Retain the Product Confidence Panel as a design hypothesis: make product details, reviews, seller/provenance, delivery and returns easier to assess. The prototype now uses explicit fictional demo content to show how each section could look. No sample values are real catalogue, review, seller, fulfilment or policy data; a production implementation must use verified sources or omit the field.
 
-Public secondary sources suggest reviews, product information, authenticity and fulfilment policies matter to beauty/e-commerce shoppers generally. They do not identify the cause of the Grattol conversion gap. A panel is modular and measurable, but remains a hypothesis.
+The panel is pre-cart and therefore does not directly treat the post-cart metric above. A panel experiment should measure add-to-cart per eligible first product-page exposure as its primary outcome, with same-product purchase in seven days as a secondary outcome. Baseline and sample size must be recalculated from a reproduced dataset. Do not reuse the earlier 5.34% first-view-to-purchase cohort plan as though it tested cart-to-purchase.
 
-## Prioritisation
+A direct cart-stage test would need a cart-stage treatment. At a 20% relative lift from 19.05% to 22.86%, a rough two-proportion calculation needs about 1,791 sessions per arm / 3,582 total. Historical target traffic was only 819 cart sessions across five months, implying about 21.9 months before outcome maturation. This is an optimistic session-level lower bound; user-level randomisation may require longer. **Do not run that test on the current historical volume.**
 
-RICE uses a three-month reach planning assumption of 12,611 users, estimated from the historical average of 21,018 users over five months. Base-case inputs: impact 0.5, confidence 35%, effort 1.5 cross-functional person-months. Exact formula: **1,471.28**.
+## Product selection and January anomaly
 
-Conservative panel score: approximately 315; base targeted-discount score: approximately 841. Ranking can reverse. Scores are illustrative, not empirically calibrated; the decision does not rest on RICE alone.
+The original rationale for choosing these two SKUs was not recorded as an executable ranking query. A new query, `sql/05_grattol_product_selection_ranking.sql`, ranks all eligible Grattol products in the category using a leave-one-out, volume-weighted peer baseline and shows a gap-close scenario. Run it on all five files before claiming the targets were objectively top-ranked.
 
-## Measurement plan
+January 2020 had only **22 target cart sessions**, compared with 192, 297, 221 and 87 in the other reported months. The new `sql/06_january_diagnostic.sql` compares target SKU views/carts/users/sessions and event-type volumes with other Grattol and storewide activity. REES46 event logs do not contain inventory snapshots, so the query can identify tracking or product-interest patterns but cannot prove stockout. Until it is run, stock, product availability, demand and instrumentation remain open explanations.
 
-Proposed experiment: persistent 50/50 user-level assignment across eligible Grattol product pages within category `1487580005092295511`.
+## Trade-offs and next actions
 
-- Primary: same-product purchase within seven days of each eligible user's first exposed product-page view, analysed intent-to-treat.
-- User-level historical baseline: 1,123 / 21,018 = 5.34%.
-- Proposed MDE: 20% relative, to approximately 6.41%.
-- Approximate sample: 7,604 users per arm; 15,208 total.
-- Estimated duration: 3.6 months at 4,204 eligible users/month, plus seven days for outcome maturation.
-- Guardrails: cart removal and page performance.
-- Secondary: add-to-cart.
-- Diagnostic only: panel interaction. Clicks are not the success metric.
-
-This is a planning estimate only. Validate eligibility, sample-size method, assignment contamination, traffic and event instrumentation before running a real test. Target products are a descriptive subgroup, not separately powered.
-
-## Trade-offs and deliberately not built
-
-- Discounts may produce a short-term lift but carry margin cost and do not address an evidenced root cause.
-- Recommendations require stronger behavioral and catalog signals.
-- Checkout redesign is not justified by a diagnosed checkout-stage leak.
-- No AI recommendations, personalized beauty diagnosis, scraped/fake reviews, unsupported authenticity badges or fabricated product claims.
+- Keep product confidence content modular; only show verified information in a real store.
+- Do not infer authenticity or promise delivery/returns without an authoritative source.
+- Do not use discounts or checkout redesign as fixes without evidence of their respective problems.
+- Reproduce all five raw monthly files and inspect the saved tables/figures before using the numerical findings externally.
+- Conduct the product ranking and January diagnostic before finalising target selection or root-cause language.
+- Consider real shopper interviews/usability tests; no primary interviews were completed in this case study.
 
 ## Limitations
 
-REES46 data is from 2019–2020 and observational. No primary interviews were completed because the survey received no responses. Secondary research is contextual. No current inventory, pricing, seller, reviews or fulfilment integrations are available. No feature was shipped and no experiment was run.
+REES46 is historical (2019–2020) and observational. No feature shipped, no experiment ran and no primary shopper interviews were completed. The notebook currently has no execution outputs. The data files are not committed; the current working archive was incomplete. The prototype is a frontend concept with simulated interactions, not a production store.
