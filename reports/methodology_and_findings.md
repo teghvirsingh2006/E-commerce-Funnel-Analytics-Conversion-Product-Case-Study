@@ -4,7 +4,9 @@
 
 Source: REES46 cosmetics-shop event history, October 2019–February 2020. Events include `view`, `cart`, `remove_from_cart` and `purchase`, with user, session, product, category, brand, price and timestamp fields.
 
-**Reproduction status:** the notebook has no saved execution outputs. The current local archive was incomplete (October truncated; January and February absent), so the reported figures below have not been independently reproduced from all five files in this revision. SQL is now versioned in the repository; run every query on the complete five-file set before treating the values as verified.
+**Reproduction status:** all five monthly files were processed on 23 December 2026. The reproduction used **Python sqlite3 + pandas** because DuckDB was unavailable. The SQLite implementation mirrors the repository's matching rules; the headline outputs below reproduce the previously reported category and Grattol totals exactly. The DuckDB SQL files were not executed natively in this run, so a DuckDB-enabled side-by-side parity check remains. Full machine-readable results are committed under `outputs/`; see `reports/reproduction_audit.md`.
+
+The source ends at `2020-02-29 23:59:59 UTC`; the seven-day matured-outcome cutoff is `2020-02-22 23:59:59 UTC`. Raw source CSVs and the SQLite database are excluded from Git.
 
 The analyses use different denominators:
 - **Product-session funnel:** a product viewed then carted in the same session.
@@ -47,7 +49,7 @@ Price unit/currency metadata was not verified. Do not append a currency symbol.
 | 2020-01 | 9.09% (2/22) | 25.23% (275/1,090) |
 | 2020-02 | 17.24% (15/87) | 23.06% (172/746) |
 
-January has only 22 target cart sessions and is noisy. The gap is descriptive; no causal diagnosis is established.
+January had only **22 eligible target cart product-sessions** and a much larger fall in target product exposure (see the diagnostic below). Monthly conversion estimates remain noisy, and the observational gap does not establish a causal diagnosis.
 
 ## Separate first-view user cohort (not the cart-stage test baseline)
 
@@ -82,9 +84,30 @@ The Product Confidence Panel is a **pre-cart product-page intervention**. A stag
 
 ## Product selection and January diagnostic
 
-The original selection rationale for products `5885420` and `5885419` was not retained as an executable ranking query. `sql/05_grattol_product_selection_ranking.sql` now ranks all Grattol products in the category against a leave-one-out, volume-weighted peer conversion baseline, with a minimum 50 eligible cart-session threshold. The ranking has not been run on all five source files; do not claim the two target IDs are top-ranked until its output is inspected.
+The original selection rationale for products `5885420` and `5885419` was not retained. A retrospective ranking of all Grattol products in the category, with at least 50 eligible cart sessions, uses a leave-one-out, volume-weighted peer conversion rate and multiplies the positive peer gap by eligible cart volume. The two products rank **#1 and #2** among **21 eligible SKUs**:
 
-Reported target cart sessions were 192, 297, 221, **22**, and 87 by month. January is an anomaly worth investigating. `sql/06_january_diagnostic.sql` compares each target SKU's views, carts, event counts, distinct users/sessions and cart-event price with other Grattol and storewide event activity. The event data contains no stock snapshots or inventory-status field, so it cannot prove a stockout. Stable views with fewer carts could indicate product availability or add-to-cart tracking; falling views and carts together could indicate visibility or demand; a storewide fall in cart events could indicate instrumentation. Those patterns are leads, not proof. The query remains unexecuted pending all five files.
+| Rank | Product | Carts | Purchases | Cart-to-purchase | Peer rate | Gap to peers | Gap-close scenario |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 5885420 | 523 | 101 | 19.31% | 24.96% | −5.65 pp | 29.5 |
+| 2 | 5885419 | 296 | 55 | 18.58% | 24.75% | −6.17 pp | 18.3 |
+| 3 | 5885417 | 244 | 54 | 22.13% | 24.53% | −2.40 pp | 5.8 |
+
+This supplies a transparent retrospective reason to retain the pair as the focused investigation. It does **not** prove that this was the original selection rationale.
+
+The target product-pair's January drop is not just a low cart count. Combined January results, compared with the average of the other four months:
+
+| Measure | January | Other-month average | Change |
+|---|---:|---:|---:|
+| Raw target SKU view events | 588 | 2,350.25 | −75.0% |
+| Raw target SKU cart events | 135 | 1,238.50 | −89.1% |
+| Target view product-sessions | 489 | 1,817.75 | −73.1% |
+| Eligible target cart product-sessions | 22 | 199.25 | −89.0% |
+| Distinct target viewers | 414 | 1,693.25 | −75.6% |
+| Distinct target cart users | 130 | 1,095.50 | −88.1% |
+
+In January, SKU 5885419 had 211 view product-sessions and 9 qualified carts; SKU 5885420 had 278 view product-sessions and 13 carts. Other Grattol generated 8,750 view product-sessions in January versus a 7,202 average over the other four months (+21.5%). Storewide events reached 4,264,752 versus a 4,107,022 other-month average (+3.8%); storewide views and carts were broadly stable. Average target cart-event price was approximately 6.27 in January and showed no conspicuous jump.
+
+**Interpretation:** the fall is target-SKU-specific and includes product exposure, not just carts. That makes a storewide tracking outage unlikely and a cart-event-only tracking issue less persuasive. Stock/availability, merchandising visibility or demand, catalog changes and SKU-specific tracking remain plausible. The event data lacks stock snapshots, merchandising-position history, catalog-change logs and instrumentation-health logs, so this analysis cannot distinguish these explanations or prove a stockout. The target volume remained below earlier months in February (87 eligible carts, 1,119 product-session views).
 
 ## Evidence boundaries
 
