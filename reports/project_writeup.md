@@ -318,6 +318,7 @@ The main repository areas are:
 | frontend/ | React/TypeScript interactive prototype source |
 | src/sample_size.py | Illustrative session-based cart-stage sample-size sensitivity calculation; not a final user-level power analysis |
 | src/reproduce_analysis.py | pandas chunked ingestion + SQLite attribution pipeline that generates `outputs/*.csv` and the manifest |
+| tests/test_reproduce_analysis_smoke.py | Synthetic five-file end-to-end smoke test for the reproduction CLI |
 | src/run_duckdb_validation.py | Native DuckDB validation runner for a DuckDB-enabled environment |
 
 ### Reproduction status
