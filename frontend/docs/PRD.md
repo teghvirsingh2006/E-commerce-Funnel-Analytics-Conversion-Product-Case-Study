@@ -5,7 +5,7 @@
 **Author:** Teghvir Singh  
 **Status:** Proposed / case-study prototype; not launched, not experimentally validated.
 **Revision:** 23 December 2026  
-**Scope:** Existing standalone prototype only. No REES46 connection, production backend, external service, database, personal-data collection, public publishing, checkout, or payments.
+**Scope:** Product-page concept for Grattol SKUs `5885420` and `5885419`. The interactive prototype uses fictional sample content and simulated local interactions, not live shop data.
 
 ## 1. One-page decision memo
 
@@ -17,9 +17,9 @@
 
 **Proposed MVP / why.** Modular verified details, verified reviews/photos only from reliable sources, seller/provenance/authenticity only if verified, clear real delivery/return policies, and graceful unavailable states. Public PwC, LocalCircles/Moneylife and Reddit material supplies general cosmetics/e-commerce context, not a diagnosis of these products. The panel is a measurable, lower-risk hypothesis to prototype rather than discounting, not a proven fix.
 
-**RICE — illustrative assumptions, not validated estimates.** Consistent 3-month reach: **21,018 / 5 × 3 = 12,610.8 ≈ 12,611** eligible users, historical rather than guaranteed traffic. Panel base: impact **0.5**, confidence **35%**, effort **1.5 cross-functional person-months** → **≈1,474 supplied approximation (exact formula: 1,471.28)**; discount **≈841**; recommendations **≈158**; checkout **N/S**. Panel conservative (**0.25 / 20% / 2.0 PM**) → **≈315**, below base discount; optimistic → **≈5,044**. Ranking can reverse. Choose conditionally on verified-content readiness and measurability, **not RICE alone**.
+**RICE — illustrative assumptions, not validated estimates.** Consistent 3-month reach: **21,018 / 5 × 3 = 12,610.8 ≈ 12,611** eligible users, historical rather than guaranteed traffic. Panel base: impact **0.5**, confidence **35%**, effort **1.5 cross-functional person-months** → **1,471.28 (rounds to 1,471)**; discount **≈841**; recommendations **≈158**; checkout **N/S**. Panel conservative (**0.25 / 20% / 2.0 PM**) → **≈315**, below base discount; optimistic → **≈5,044**. Ranking can reverse. Choose conditionally on verified-content readiness and measurability, **not RICE alone**.
 
-**Measurement / feasibility.** Historical first-Grattol-view cohort **within category 1487580005092295511**: **21,018 users / 1,123 same-product purchases = 5.34%**, average **4,204 users/month**. Target subgroup by first product viewed: **4,215 / 162 = 3.84%**, descriptive, not separately powered. Proposed persistent **50/50 user assignment** across eligible category-scoped Grattol pages; primary = same-product purchase within **7 days of each eligible user's first exposed product-page view**, intent-to-treat by assigned arm. **20% relative MDE to ≈6.41%; 7,604 per arm / 15,208 total; 5% two-sided alpha / 80% power**, normal approximation; **≈3.6 months + 7 days maturation**. Planning estimate only. Guardrails: cart removal and page performance; add-to-cart secondary; panel clicks diagnostic only.
+**Measurement / feasibility.** The prior **5.34%** first-view user-level purchase cohort is a separate historical denominator; it is not the target cart-to-purchase baseline and is not used to size the revised experiment. The full 6.19-point target gap corresponds to about **51 purchases over five months** if it closed completely on 819 cart sessions; this is a scenario, not expected lift. No A/B test is approved. A product-page panel would need an add-to-cart primary metric per eligible unique user; a direct test of the cart gap would require a cart-stage treatment and is likely infeasible at historical target volume.
 
 **Trade-offs / not built.** Discounts might lift short-term conversion but cost margin and address no evidenced root cause. Recommendations need more behavioral/catalog signals; checkout redesign lacks a diagnosed checkout leak. No discounts, AI recommendations, checkout redesign, personalised diagnosis, scraped/fake reviews, unsupported badges or fabricated copy. The combined panel test would not isolate each section's effect.
 
@@ -38,9 +38,9 @@ Two specific Grattol pages show a persistent observed conversion gap versus othe
 3. Test the panel's effect on user-level same-product purchase with a properly attributed, matured experiment, if prerequisites are met.
 4. Present an honest, accessible recruiter-ready case study that separates observations, contextual research, anecdotes and hypotheses.
 
-### Non-goals / what we did not build
+### Product non-goals
 
-No discounts, checkout redesign, AI recommendation, personalised beauty diagnosis, external review scraping, unverified authenticity badge or fabricated product content. No live integrations, data persistence, real user randomisation, analytics delivery, purchase measurement or checkout in this prototype. Cart, saves and the event log are temporary simulated React session state that resets on reload; no personal data is collected.
+No discount strategy, checkout redesign, AI recommendations, personalised beauty diagnosis, review scraping, unsupported authenticity claims or fabricated factual product claims. The prototype is a design concept; its cart, saves and event log are simulated and are not connected to a live store or analytics service.
 
 ## 3. Evidence hierarchy
 
@@ -127,7 +127,7 @@ Better verified information and relevant trust signals **may** help shoppers dec
 
 ### Final reporting query identification
 
-**Required final artifact: final one-to-one, same-user/same-product, seven-day attribution query.** This is a descriptive identification of the intended final reporting definition, **not** a supplied SQL filename, version, hash or executable query. Earlier query iterations must not be silently combined with final totals. The actual final SQL/query ID, tie-break rules, boundary convention, deduplication rules, date filters, timezone and export checksum were not supplied and remain a reproducibility blocker. Attach and audit that artifact before external quantitative validation or experiment launch; do not pretend a query was run here.
+**Reproducible query implementations:** `sql/02_category_7d_attribution.sql` and `sql/03_grattol_funnel_comparison.sql` define the current seven-day cart-matching logic; `sql/04_grattol_user_cohort.sql` defines the separate first-view user cohort. `sql/05_grattol_product_selection_ranking.sql` ranks the full Grattol product set, and `sql/06_january_diagnostic.sql` investigates monthly event volume. These are the repository's reproducible implementations, not proof that the historical figures were produced by the same query version. Run and audit them on all five monthly CSVs, save execution outputs, and compare counts before claiming reproduction.
 
 | Analysis / metric | Unit and attribution definition | Limitations / confirmation needed |
 | --- | --- | --- |
@@ -141,7 +141,7 @@ Better verified information and relevant trust signals **may** help shoppers dec
 | Target user subgroup | Target products under the same first-view cohort definition | 162/4,215 = 3.84%; not the 156/819 cart metric. |
 | Planned primary experiment | Binary same-product purchase in 7 days of each eligible user’s first exposed Grattol product-page view in category 1487580005092295511, per randomized eligible user; product anchored at that exposure | Pre-register eligible exposure, identity, timezone, censoring and match rules. Analyze intent-to-treat; don't condition on panel interaction. |
 
-A seven-day observation window requires full follow-up. Audit late-period censoring and missing IDs; do not assume end-of-dataset records have matured. Report excluded records and matching coverage when real data is available. Historical counts are rounded rates supplied by the author, not a new validation of raw events.
+A seven-day observation window requires full follow-up. Audit late-period censoring and missing IDs; do not assume end-of-dataset records have matured. Report excluded records and matching coverage when real data is available. Historical counts remain reported prior results, not a new validation of raw events. The notebook currently has no saved outputs.
 
 ## 5. Proposed solution, functional requirements and MVP
 
@@ -186,25 +186,28 @@ Required event examples: `eligible_product_exposure`, `confidence_panel_viewed`,
 
 **Prototype boundary:** the existing event drawer remains a frontend-only simulation of interactions with product IDs, section names, timestamps and saved state. It does not collect user/session identity, assign real experiment variants, persist assignment or deliver analytics. The complete schema above is an implementation requirement, not a claim about the prototype's telemetry.
 
-## 7. Experiment design and feasibility
+## 7. Experiment decision and feasibility
 
-| Item | Proposed design |
-| --- | --- |
-| Population | Eligible users whose first Grattol product view was within category 1487580005092295511, covering the analysed Grattol product set there; not Grattol pages in every category. Validate unique-user eligibility and current traffic before committing. |
-| Randomisation | Persistent 50/50 user-level assignment across eligible Grattol product pages in category 1487580005092295511; use approved stable identity in a real implementation. |
-| Control / treatment | Current product-page experience / the same experience plus verified Product Confidence Panel. |
-| Primary | Same-product purchase within 7 days of each eligible user’s first exposed product-page view, intent-to-treat by assigned arm. Anchor eligible product at first exposure; avoid redefining numerator after observing behavior. |
-| Guardrails | Cart removal rate and page performance; confirm consistent cart attribution and performance measures across arms. |
-| Secondary | Add-to-cart rate, with pre-specified denominator. |
-| Diagnostics | Panel exposure completeness and section engagement; panel clicks are not the success metric. |
-| Analysis | Intent-to-treat; require exposure logging and full 7-day maturation; monitor assignment balance and instrumentation quality. |
-| Target subgroup | 5885420/5885419 pre-specified descriptive subgroup; not separately powered and no standalone efficacy claim. |
+**Decision: no A/B test is approved or sized yet.** The previous proposal used a 5.34% first-view user-level purchase baseline across the broader Grattol category to size a product-page test, while the diagnosed gap is cart-to-purchase on two specific SKUs. These populations, stages and denominators do not match. The prior 20% relative MDE / 7,604-per-arm proposal is withdrawn.
 
-**Planning inputs:** baseline 5.34% (first-Grattol-view historical user cohort); proposed MDE **20% relative**, approximately **6.41%** treatment conversion (about 1.07 percentage points absolute); **alpha 5%, two-sided; power 80%**. Normal-approximation estimate: **7,604 per arm / 15,208 total**. At **4,204 eligible users/month**, acquisition takes approximately **3.6 months**, plus **7 days** maturation after the last included exposure.
+The current Product Confidence Panel is a **pre-cart product-page intervention**. A stage-aligned test of this design would:
+- Randomise eligible unique users 50/50 at first eligible target-SKU page exposure, with persistent assignment.
+- Use **add-to-cart per eligible user** as the primary outcome (intent-to-treat).
+- Use same-product purchase within seven days as a downstream secondary outcome.
+- Monitor cart removal and page performance as guardrails.
+- Treat panel exposure and section clicks as diagnostics, not success metrics.
 
-These values are supplied planning estimates, not recalculated power guarantees or commitments. Assumptions: stable current traffic and conversion, usable persistent identities, comparable eligibility, sufficient valid exposure/purchase matching, no material concurrent intervention, and adequate follow-up. Historical first-view cohorts are not automatically identical to future randomized exposure cohorts. Validate unique-user eligibility, exposure logging, contamination across arms, baseline mapping, sample-size method and current traffic before any real test. Seasonality, repeat users, exclusions, identity loss and slower traffic can extend duration; if traffic halves, acquisition would be roughly 7.2 months before maturation.
+This test's baseline, sample size and run time must be recomputed from reproduced event data and a verified unique-user exposure definition. The historical 5.34% first-view purchase cohort is not a valid substitute for an add-to-cart baseline.
 
-Pre-register inclusion/exclusion, attribution, primary metric, guardrail thresholds and stop criteria. No numerical guardrail thresholds are invented here: agree them before launch. Do not declare a win on engagement, short-window purchases, an unpowered subgroup or repeated unplanned significance checks. Report effect estimates and uncertainty after maturation, regardless of direction. No experiment has been run.
+A direct experiment on the **cart-to-purchase gap** would need a cart-stage intervention and randomisation at user level among eligible target-SKU carts. A rough session-based two-proportion approximation at 5% two-sided alpha and 80% power is:
+
+| Relative lift over 19.05% | Target rate | Approx. sessions per arm | Total sessions | Months at 819 carts / 5 months |
+|---|---:|---:|---:|---:|
+| 10% | 20.95% | 6,922 | 13,844 | 84.5 |
+| 15% | 21.90% | 3,131 | 6,262 | 38.2 |
+| 20% | 22.86% | 1,791 | 3,582 | 21.9 |
+
+These are optimistic session-level approximations, not a final power analysis. Repeated visits per user and user-level randomisation can reduce independent sample size and extend the run. At historical volume, a two-SKU cart-stage test is not practically attractive. Do not convert this into a launch plan without fresh traffic and identity checks.
 
 ## 8. Prioritisation: provisional RICE, not statistical validation
 
@@ -227,7 +230,7 @@ Pre-register inclusion/exclusion, attribution, primary metric, guardrail thresho
 | Personalised recommendations | 12,611 | 0.25 (minimal) | 15% | 3.0 | 158 |
 | Checkout redesign | N/S | N/S | N/S | N/S | N/S |
 
-Panel: **12,611 × 0.5 × 0.35 / 1.5 = 1,471.28**, or **1,471** to the nearest integer. The supplied base-case figure **≈1,474** is retained in the comparison/memo as an illustrative approximation, not exact arithmetic; this small difference does not affect the ranking. Discount: **12,611 × 0.5 × 0.20 / 1.5 ≈ 841**. Recommendations: **12,611 × 0.25 × 0.15 / 3 ≈ 158**. Shared reach is a like-for-like illustrative comparison, not demonstrated exposure to each solution.
+Panel: **12,611 × 0.5 × 0.35 / 1.5 = 1,471.28**, or **1,471** to the nearest integer. Discount: **12,611 × 0.5 × 0.20 / 1.5 ≈ 841**. Recommendations: **12,611 × 0.25 × 0.15 / 3 ≈ 158**. Shared reach is a like-for-like illustrative comparison, not demonstrated exposure to each solution.
 
 **Checkout is not scored (N/S):** the dataset does not establish checkout-stage exposure/reach or a checkout-specific leak. Assigning reach or impact would be fabricated. Keep checkout redesign outside the MVP.
 
@@ -276,7 +279,7 @@ Discounts might produce a short-term lift but incur margin costs and do not addr
 
 ## 11. Rollout gates and evidence standard
 
-1. **Current case-study deliverable:** existing clickable frontend prototype, Research & evidence drawer, this PRD; illustrative artwork, honest empty states and local simulated events only.
+1. **Current case-study deliverable:** clickable frontend prototype, Research & evidence drawer, this PRD, and clearly labelled fictional sample content so the information hierarchy can be reviewed; local interactions are simulated.
 2. **Verified-content gate:** inspect current catalog/review/seller/fulfilment sources. If unavailable, narrow to verified fields that exist or stop; never approve empty or unsupported assurances. Obtain final query and current-data audits; approve privacy/service dependencies; refine hypotheses with real interviews/usability tests.
 3. **Before any real experiment:** build and QA assignment/exposure/purchase attribution, finalize guardrail thresholds, update power calculation, pre-register ITT analysis and seven-day maturation.
 4. **After a future test, if undertaken:** report actual effect and uncertainty, data-quality checks and limitations. No such outcome exists today.
@@ -286,11 +289,11 @@ This file documents a proposal and prototype, not a claim of shipped work, engin
 
 ## 12. Limitations
 
-Historical observational REES46 data (October 2019–February 2020) does not establish a cause or current operating conditions. No primary interviews were conducted because the survey received no responses. Public reports support general context; exact Reddit threads were not independently retrieved in the earlier revision. No current operational, inventory, price, seller, review or policy integration exists here. Final attribution SQL is absent. RICE scores and experiment feasibility are planning assumptions, not validated impact, effort or traffic. No implementation/launch/test outcome or engineering collaboration is claimed.
+Historical observational REES46 data (October 2019–February 2020) does not establish a cause or current operating conditions. No primary interviews were conducted because the survey received no responses. Public reports support general context; exact Reddit threads were not independently retrieved in the earlier revision. No current operational, inventory, price, seller, review or policy integration exists here. Notebook outputs are not yet committed and all five source CSVs have not been run together in this revision. Product selection ranking and the January diagnostic are defined in SQL but still need to be executed. RICE scores and experiment feasibility are planning assumptions, not validated impact, effort or traffic. No implementation/launch/test outcome or engineering collaboration is claimed.
 
 ## 13. Source list
 
-- **Project dataset:** author-supplied REES46 cosmetics-shop event-history reporting, October 2019–February 2020. Final one-to-one seven-day attribution SQL attachment is absent; no invented query link.
+- **Project dataset:** author-supplied REES46 cosmetics-shop event-history reporting, October 2019–February 2020. Repository SQL implementations are available under `sql/02` through `sql/06`; they still need full-data execution and validation against the historical reported figures.
 - [PwC report](https://www.pwc.in/assets/pdfs/how-india-shops-online/download-the-report.pdf): beauty support is qualitative, pp. 35–38. Figure 15, p. 33, is home-and-kitchen, **not beauty**.
 - [LocalCircles, 14 August 2026](https://www.localcircles.com/a/press/page/counterfeit-cosmetics-survey): cosmetics-specific self-reported platform survey, not necessarily representative.
 - [Moneylife, 16 January 2025](https://www.moneylife.in/article/48-percentage-of-online-shoppers-got-stuck-with-a-wrong-product-localcircles/76116.html): broad online-shopping coverage of LocalCircles, not cosmetics-only.
