@@ -1,0 +1,11 @@
+measure,jan_2020,other_four_months_average,percent_change
+raw_target_sku_view_events,588,2350.25,-75.0
+raw_target_sku_cart_events,135,1238.50,-89.1
+target_view_product_sessions,489,1817.75,-73.1
+eligible_target_cart_product_sessions,22,199.25,-89.0
+deduplicated_target_pair_viewers,365,1484.50,-75.4
+deduplicated_target_pair_view_sessions,457,1826.00,-75.0
+deduplicated_target_pair_cart_users,116,915.75,-87.3
+deduplicated_target_pair_cart_sessions,118,985.00,-88.0
+other_grattol_view_product_sessions,8750,7202.00,21.5
+storewide_total_events,4264752,4107022.00,3.8
