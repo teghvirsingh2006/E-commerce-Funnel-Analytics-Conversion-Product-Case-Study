@@ -27,7 +27,7 @@ export function ResearchEvidence({ onReadPrd, onDecisionMemo, onRice }: { onRead
     <section className="research-tier" aria-labelledby="dataset-evidence">
       <span className="eyebrow">01 / PROJECT DATASET · OBSERVED</span>
       <h3 id="dataset-evidence">REES46 historical evidence</h3>
-      <p>Cosmetics-shop event history, October 2019–February 2020. Figures supplied by the case-study author; no live dataset connection or re-query here.</p>
+      <p>Cosmetics-shop event history, October 2019–February 2020. Reported prior-analysis figures; this revision has no saved notebook outputs and the five raw monthly files have not yet been rerun together.</p>
       <div className="evidence-table"><table><caption>Focused investigation · category 1487580005092295511</caption><thead><tr><th scope="col">Observed metric</th><th scope="col">5885420 / 5885419</th><th scope="col">Other Grattol</th></tr></thead><tbody>
         <tr><th scope="row">Carted product-sessions</th><td>819</td><td>4,825</td></tr>
         <tr><th scope="row">7-day matched purchases</th><td>156</td><td>1,218</td></tr>
@@ -35,7 +35,9 @@ export function ResearchEvidence({ onReadPrd, onDecisionMemo, onRice }: { onRead
         <tr><th scope="row">View-to-cart</th><td>10.55%</td><td>12.85%</td></tr>
         <tr><th scope="row">Cart removal</th><td>23.69%</td><td>21.95%</td></tr>
       </tbody></table></div>
-      <p>Targets converted less in all observed months; January 2020 had only 22 target cart sessions, so monthly estimates are noisy. Cart removal is same-session removal matched to a cart within seven days.</p>
+      <p>Targets converted less in all observed months; January 2020 had only 22 target cart sessions, compared with 192, 297, 221 and 87 in the other reported months. Cart removal is same-session removal matched to a cart within seven days.</p>
+      <p>The full 6.19 percentage-point gap applied to 819 target carts corresponds to about <strong>51 additional matched purchases over five months</strong>. This is a gap-closure scenario, not a forecast or measured panel effect.</p>
+      <p className="research-limit">Product-selection provenance was not preserved in an executable prior ranking. <code>sql/05_grattol_product_selection_ranking.sql</code> now ranks every eligible Grattol SKU against a leave-one-out peer baseline; run it before claiming these two products were top-ranked. <code>sql/06_january_diagnostic.sql</code> compares each target SKU’s event counts, views, carts, users, sessions and price signals with other Grattol and storewide volumes. It can point to tracking or demand patterns, but the event dataset has no inventory snapshots and cannot prove stockout. Both queries still need full-data execution.</p>
       <h4>Broad opportunity is category-level</h4>
       <ul><li><span className="research-id">1487580005092295511</span>: 38,523 carted product-sessions; 28,187 unmatched within 7 days; 26.83% matched purchase rate.</li><li><span className="research-id">1487580007675986893</span>: 38,562 carted product-sessions; 28,079 unmatched; 27.18% matched rate.</li></ul>
       <p><strong>Unmatched is not confirmed abandonment, lost revenue or recoverable sales.</strong> Substitute products, missing IDs, stock and tracking constraints may not be captured.</p>
@@ -66,15 +68,16 @@ export function ResearchEvidence({ onReadPrd, onDecisionMemo, onRice }: { onRead
       <h3 id="hypothesis-evidence">What the panel could change</h3>
       <p>Verified details, reviews/photos/swatches, seller provenance and transparent delivery/returns may help shoppers decide. Missing information is only one possible explanation; price, stock and tracking also require investigation.</p>
       <h4>Proposed experiment, not a committed run</h4>
-      <p>50/50 persistent user assignment across eligible Grattol product pages in category 1487580005092295511 in a real implementation, not every Grattol site page. Primary: same-product purchase within 7 days of each eligible user’s first exposed product-page view, intent-to-treat by assigned arm. Baseline 5.34%; proposed 20% relative MDE to 6.41%; 7,604 users per arm / 15,208 total; two-sided 5% alpha, 80% power.</p>
-      <p>About 3.6 months at 4,204 eligible users/month, plus 7 days maturation. Normal approximation assumes stable traffic/conversion; validate unique-user eligibility, exposure logging, contamination, baseline, sample-size method and current traffic before any real test. Targets are descriptive, not separately powered. Require exposure logging and intent-to-treat analysis. Guardrails: cart removal and page performance; add-to-cart secondary; panel engagement diagnostic only.</p>
+      <p><strong>No A/B test is approved or sized yet.</strong> The earlier 5.34% first-view user-level purchase baseline and 7,604-per-arm plan used a broader first-view cohort; they did not test the diagnosed cart-to-purchase gap on two SKUs and are withdrawn.</p>
+      <p>The Product Confidence Panel is a pre-cart product-page intervention. A stage-aligned test of this design would use add-to-cart per eligible unique-user page exposure as its primary outcome, with same-product purchase within 7 days as a downstream secondary outcome. Its baseline and sample size must be recalculated after the five-file analysis is reproduced.</p>
+      <p>A direct test of the cart-to-purchase gap needs a cart-stage treatment. A rough two-proportion approximation for a 20% relative lift from 19.05% to 22.86% needs about 1,791 sessions per arm / 3,582 total. At 819 target carts over five months, that implies roughly 21.9 months before seven-day maturation. This is an optimistic session-based lower bound; repeated users can make a user-randomised test longer. Do not approve this test on current historical volume.</p>
       <p className="research-limit">RICE scores are illustrative assumptions, not validated estimates or a RICE-only decision. No primary interviews occurred due to no responses. No experiment, launch, collaboration or outcome is claimed.</p>
     </section>
     <section className="research-tier" aria-labelledby="rice-summary">
       <span className="eyebrow">PRIORITISATION / ILLUSTRATIVE ASSUMPTIONS</span>
       <h3 id="rice-summary">Provisional RICE comparison</h3>
       <p>3-month historical reach: 21,018 / 5 × 3 ≈ 12,611 eligible users in category 1487580005092295511. Not guaranteed future traffic. Effort is assumed cross-functional person-months, not engineer estimates.</p>
-      <p>Base scores: panel ≈1,474 (supplied approximation; exact formula 1,471.28); discount ≈841; recommendations ≈158; checkout N/S (no checkout reach or diagnosed leak). Panel conservative ≈315, below discount; optimistic ≈5,044. Rank can reverse; options are not controlled-test results.</p>
+      <p>Base scores: panel 1,471.28 (rounded to 1,471); discount ≈841; recommendations ≈158; checkout N/S (no checkout reach or diagnosed leak). Panel conservative ≈315, below discount; optimistic ≈5,044. Rank can reverse; options are not controlled-test results.</p>
       <p className="research-limit">Prototype the panel as a low-risk, measurable hypothesis only with accurate source data. If unavailable, narrow to verified fields that exist or stop. No empty/unsupported assurances. Discounting costs margin; recommendations need more signals; checkout lacks diagnosis.</p>
       <button className="drawer-return" onClick={onRice}>RICE comparison</button>
     </section>
