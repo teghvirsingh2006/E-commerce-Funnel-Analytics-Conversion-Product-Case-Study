@@ -35,12 +35,21 @@ The original rationale for choosing these two SKUs was not recorded. The retrosp
 
 January 2020 had only **22 eligible target cart product-sessions**. The diagnostic shows that combined target raw views were **588** (−75% versus the other-month average), raw cart events **135** (−89%), target view product-sessions **489** (−73%) and eligible cart product-sessions **22** (−89%). Distinct target viewers fell 76%. By contrast, other Grattol view product-sessions were 8,750 (+21.5% versus the other-month average) and storewide event volume was 4.26M (+3.8%). This is a target-SKU-specific exposure/activity drop, not a platform-wide tracking outage. It makes a cart-event-only tracking loss less likely because product views also fell. But there are no inventory snapshots, listing-position logs, catalog-change records or instrumentation-health logs, so stock/availability, merchandising visibility or demand, catalog changes and SKU-specific tracking cannot be distinguished. February remained lower than earlier months (87 eligible target carts).
 
+## Cart-stage proposal: Cart Clarity Summary
+
+The Product Confidence Panel is displayed before cart, so it is not the treatment for the measured post-cart gap. Add a separate **Cart Clarity Summary** in the cart that shows the current delivery charge / delivery estimate, return eligibility and key return conditions, and a reconciled payable-total breakdown before the shopper continues to checkout.
+
+**Hypothesis only:** making delivery and returns terms visible before checkout may reduce uncertainty after add-to-cart and improve seven-day same-product purchase conversion. The REES46 data contains no delivery fees, delivery promises, returns policies or cart-page exposure events, so it cannot establish this as the cause of the observed gap. Current operational sources and shopper validation are required.
+
+A future test should randomise eligible users at cart stage, persist assignment across sessions, and use seven-day same-product purchase per unique eligible cart user as the primary intent-to-treat metric. Checkout start (once instrumented), quote/returns engagement and purchase latency can be secondary diagnostics. Guardrails should include item removal, quote failures, checkout errors, page performance, cancellations/returns when available, and order value/margin. The 19.05% historical baseline is session-level; it is not a user-level baseline for power calculations. The existing 1,791-per-arm estimate remains a rough session-based feasibility illustration, not final sizing. No test is approved or run.
+
 ## Trade-offs and next actions
 
 - Keep product confidence content modular; only show verified information in a real store.
+- Treat the cart-stage Cart Clarity Summary as a separate, stage-aligned hypothesis for the post-cart gap; source actual fulfilment quotes and approved returns policies before showing values.
 - Do not infer authenticity or promise delivery/returns without an authoritative source.
 - Do not use discounts or checkout redesign as fixes without evidence of their respective problems.
-- Run the DuckDB SQL files natively in a DuckDB-enabled environment and compare the row-level results against the committed SQLite + pandas outputs.
+- Run `python src/reproduce_analysis.py` against the five raw files to regenerate the SQLite + pandas outputs. Separately run the DuckDB SQL files natively in a DuckDB-enabled environment and compare row-level results against those outputs.
 - Check current catalogue/inventory, listing placement, assortment changes and SKU-specific instrumentation logs before assigning a cause to the January decline.
 - Consider real shopper interviews/usability tests; no primary interviews were completed in this case study.
 
