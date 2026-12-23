@@ -62,6 +62,7 @@ A direct test of the diagnosed cart-stage gap would evaluate the Cart Clarity Su
 │   ├── project_writeup.md
 │   └── research_sources.md
 ├── src/reproduce_analysis.py   # SQLite + pandas pipeline that generates outputs/*.csv
+├── tests/test_reproduce_analysis_smoke.py # Synthetic end-to-end CLI smoke test
 ├── src/run_duckdb_validation.py
 ├── prototype/README.md
 └── frontend/                  # Lovable / React / TypeScript source
