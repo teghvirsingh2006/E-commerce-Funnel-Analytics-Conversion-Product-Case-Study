@@ -84,7 +84,7 @@ python -m pip install -r requirements.txt
 
 Open `notebooks/01_product_analytics_case_study.ipynb` and run from top to bottom. The notebook validates that all five source files are present. Raw CSVs are not committed.
 
-**Reproducibility note:** The figures above are historical reported results, not newly reproduced notebook outputs. The notebook currently has no saved outputs. The repository now includes explicit SQL for SKU ranking and the January event-volume diagnostic, but the five monthly raw CSVs were not available together in the working archive (October was truncated; January and February were absent). Do not describe the values as independently reproduced until all five official monthly files have been run through the notebook and the resulting tables/figures are checked and committed.
+**Reproducibility note:** all five monthly partitions were processed using Python `sqlite3` + pandas, mirroring the repository's seven-day attribution logic. The committed outputs cover 20,692,840 events, 1,639,358 users, 4,535,941 sessions and 54,571 products. The category and Grattol headline metrics reproduce the historical reported totals exactly. DuckDB was unavailable during this run, so the SQL files were not executed natively; use `python src/run_duckdb_validation.py` in a DuckDB-enabled environment for a separate parity bundle. Raw CSVs and the intermediate SQLite database are excluded from Git. The notebook contains saved output tables; machine-readable results are under `outputs/`, with methodology in [reports/reproduction_audit.md](reports/reproduction_audit.md).
 
 ## Limitations and evidence boundaries
 
