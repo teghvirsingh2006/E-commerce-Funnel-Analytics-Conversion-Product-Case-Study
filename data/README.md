@@ -13,4 +13,4 @@ Download the five monthly CSV partitions from the [official REES46 cosmetics dat
 The notebook and SQL expect these original names. Do not commit raw customer-event data.
 
 
-The notebook checks for all five files and currently has no committed execution outputs. Run every cell only after all five files are present; do not use an incomplete archive to report five-month results.
+The committed analysis outputs in `outputs/` were reproduced from all five source files using Python sqlite3 + pandas. The notebook reads and displays those saved tables. For native DuckDB parity validation after downloading the raw files, run `python src/run_duckdb_validation.py`. Raw customer-event files remain excluded from Git.
