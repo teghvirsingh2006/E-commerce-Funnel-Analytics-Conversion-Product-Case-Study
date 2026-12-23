@@ -24,6 +24,16 @@ python src/reproduce_analysis.py --data-dir data/raw --output-dir outputs --db-p
 
 The packaging validation replayed the script's output-writing path against the prepared SQLite analysis database. Nine pre-existing core output tables matched the committed CSV versions exactly. The script also writes the cross-SKU-deduplicated January activity/comparison files and storewide monthly event volumes. This is an output-writer parity check on the prepared database; it is **not** a claim that a fresh clean-machine raw-file ingestion was independently completed during packaging. The raw files and database remain excluded from Git.
 
+### Smoke-test coverage
+
+A standard-library `unittest` smoke test is committed at `tests/test_reproduce_analysis_smoke.py`. It creates five tiny synthetic monthly CSVs, runs `src/reproduce_analysis.py` end-to-end, checks that all 12 expected CSV tables and the manifest are written, and verifies a small known cart/purchase count. Run it with:
+
+```bash
+python -m unittest discover -s tests
+```
+
+This validates the pipeline mechanics on synthetic data only. It does not replace running the pipeline on the full REES46 source files or validating the final metrics independently.
+
 ## Dataset quality
 
 | Measure | Reproduced value |
