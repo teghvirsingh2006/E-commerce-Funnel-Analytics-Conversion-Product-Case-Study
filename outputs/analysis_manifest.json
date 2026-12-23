@@ -1,0 +1,23 @@
+{
+  "generated_utc": "2026-12-23T08:09:56.165665+00:00",
+  "engine": "Python sqlite3 + pandas",
+  "source_files": [
+    "2019-Oct.csv",
+    "2019-Nov.csv",
+    "2019-Dec.csv",
+    "2020-Jan.csv",
+    "2020-Feb.csv"
+  ],
+  "source_rows": 20692840,
+  "unique_users": 1639358,
+  "unique_sessions": 4535941,
+  "unique_products": 54571,
+  "purchase_events_all_categories": 1287007,
+  "max_event_time_utc": "2020-02-29 23:59:59 UTC",
+  "full_follow_up_cutoff_utc": "2020-02-22 23:59:59",
+  "notes": [
+    "The five raw monthly CSV files are not committed.",
+    "SQLite implementation mirrors repository DuckDB query logic; current DuckDB SQL files were not executed natively in this run.",
+    "The output tables reflect all five monthly source files with seven days of follow-up."
+  ]
+}
