@@ -272,6 +272,8 @@ The base assumptions are:
 - Personalised recommendations: impact 0.25, confidence 15%, effort 3.0 person-months; score approximately 158.
 - Checkout redesign: not scored because the available analysis does not establish checkout-stage exposure or a checkout-specific problem.
 
+The Cart Clarity Summary is kept outside the numerical RICE ranking until delivery/returns data sources and shopper evidence can support its reach, impact, confidence and effort assumptions.
+
 The RICE score is reach × impact × confidence ÷ effort. The inputs are planning assumptions, not validated estimates, and sensitivity scenarios show that the ranking can change. RICE is used to structure a discussion, not to prove that the panel is the correct intervention.
 
 ## 13. Experiment decision
