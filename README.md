@@ -1,6 +1,6 @@
 # E-commerce Funnel Analytics & Conversion Product Case Study
 
-A product analytics and Tech PM case study using the REES46 cosmetics e-commerce event dataset (October 2019–February 2020). The project combines funnel analysis, seven-day cross-session purchase attribution, a focused Grattol product investigation, experiment planning, prioritisation, a PRD, and a clickable frontend prototype.
+A product analytics and Tech PM case study using the REES46 cosmetics e-commerce event dataset (October 2019–February 2020). The project combines a committed SQLite/pandas reproduction pipeline, funnel analysis, seven-day cross-session purchase attribution, a focused Grattol product investigation, a product-page confidence-panel concept, a separate cart-stage clarity hypothesis, experiment planning, prioritisation, a PRD and a clickable frontend prototype.
 
 > **Status:** Historical observational analysis + interactive concept prototype. The feature has not shipped. No A/B test was run and no primary shopper interviews were completed.
 
@@ -25,7 +25,7 @@ The focused investigation compares Grattol products `5885420` and `5885419` in c
 | View-to-cart rate | 10.55% | 12.85% |
 | Matched cart-removal rate | 23.69% | 21.95% |
 
-These are observational differences; the cause is unknown. Closing the full 6.19 percentage-point gap on the 819 target cart sessions would correspond to approximately **51 additional matched purchases over five months** (819 × [25.24% − 19.05%]). This is a gap-closure scenario, not a forecast or evidence that the panel would cause those purchases. The Product Confidence Panel remains a concept; because it appears before cart, it does not directly test the cart-to-purchase gap.
+These are observational differences; the cause is unknown. Closing the full 6.19 percentage-point gap on the 819 target cart sessions would correspond to approximately **51 additional matched purchases over five months** (819 × [25.24% − 19.05%]). This is a gap-closure scenario, not a forecast or evidence that the panel would cause those purchases. The Product Confidence Panel remains a pre-cart concept; because it appears before cart, it does not directly test the cart-to-purchase gap. A separate Cart Clarity Summary is now documented and represented in the prototype cart drawer as a cart-stage hypothesis: show a live delivery quote/timing, current returns eligibility and a reconciled payable total. This is not a proven root cause or measured solution; the historical dataset contains no delivery-fee, delivery-estimate, returns-policy or cart-page exposure fields.
 
 ## Experiment decision: do not approve a test yet
 
@@ -33,7 +33,7 @@ The earlier proposal used a first-view, all-Grattol user-level purchase baseline
 
 A product-page panel should be evaluated first on add-to-cart per eligible first product-page exposure, with same-product purchase within seven days as a downstream secondary outcome. Its baseline and sample size must be recalculated from reproduced event data. That test would assess the panel's pre-cart effect, not explain the target products' post-cart conversion gap.
 
-A direct test of the diagnosed cart-stage gap would require a cart-stage intervention, randomised at user level among eligible target-product carts. A rough session-based two-proportion calculation for a 20% relative lift from 19.05% to 22.86% needs about 1,791 sessions per arm (3,582 total). At the historical 819 target cart sessions over five months, that is about 21.9 months before seven-day maturation. This is an optimistic lower bound: repeated sessions per user and user-level randomisation could make it longer. Do not run this test without fresh traffic and unique-user checks.
+A direct test of the diagnosed cart-stage gap would evaluate the Cart Clarity Summary, randomised at user level among eligible target-product carts. A rough session-based two-proportion calculation for a 20% relative lift from 19.05% to 22.86% needs about 1,791 sessions per arm (3,582 total). At the historical 819 target cart sessions over five months, that is about 21.9 months before seven-day maturation. This is an optimistic lower bound: repeated sessions per user and user-level randomisation could make it longer. Do not run this test without fresh traffic and unique-user checks.
 
 **Complete project walkthrough:** [reports/project_writeup.md](reports/project_writeup.md) explains the problem framing, dataset, attribution logic, findings, SKU ranking, January diagnostic, prototype implementation, experiment decision, limitations and next steps.
 
@@ -61,6 +61,7 @@ A direct test of the diagnosed cart-stage gap would require a cart-stage interve
 │   ├── reproduction_audit.md
 │   ├── project_writeup.md
 │   └── research_sources.md
+├── src/reproduce_analysis.py   # SQLite + pandas pipeline that generates outputs/*.csv
 ├── src/run_duckdb_validation.py
 ├── prototype/README.md
 └── frontend/                  # Lovable / React / TypeScript source
@@ -85,9 +86,17 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Open `notebooks/01_product_analytics_case_study.ipynb` and run from top to bottom. The notebook validates that all five source files are present. Raw CSVs are not committed.
+**The code that generates the output tables is `src/reproduce_analysis.py`.** After placing all five source CSVs in `data/raw/`, run:
 
-**Reproducibility note:** all five monthly partitions were processed using Python `sqlite3` + pandas, mirroring the repository's seven-day attribution logic. The committed outputs cover 20,692,840 events, 1,639,358 users, 4,535,941 sessions and 54,571 products. The category and Grattol headline metrics reproduce the historical reported totals exactly. DuckDB was unavailable during this run, so the SQL files were not executed natively; use `python src/run_duckdb_validation.py` in a DuckDB-enabled environment for a separate parity bundle. Raw CSVs and the intermediate SQLite database are excluded from Git. The notebook contains saved output tables; machine-readable results are under `outputs/`, with methodology in [reports/reproduction_audit.md](reports/reproduction_audit.md).
+```bash
+python src/reproduce_analysis.py --data-dir data/raw --output-dir outputs --db-path data/analysis.sqlite
+```
+
+This script uses pandas to read the large CSV files in chunks and Python's built-in `sqlite3` to build the working database, construct eligible view/cart cohorts, attribute same-user/same-product purchases within seven days, and write the CSV tables plus `outputs/analysis_manifest.json`. The raw monthly CSVs and working SQLite database are intentionally not committed.
+
+Then open `notebooks/01_product_analytics_case_study.ipynb` to inspect and explore the saved outputs. The notebook is a presentation/analysis layer; it is not the script that originally generated the full tables.
+
+**Reproducibility note:** the five-file analysis used Python `sqlite3` + pandas. During packaging, the output-writing path was replayed against the prepared SQLite analysis database; nine existing core CSVs matched the committed versions exactly, while the script also generates the cross-SKU-deduplicated January comparison and storewide monthly volume table. A clean full re-ingestion on a separate machine has not been independently verified in this packaging step. DuckDB was unavailable during the original run, so the DuckDB SQL files were not executed natively; use `python src/run_duckdb_validation.py` in a DuckDB-enabled environment for a separate parity bundle. Native DuckDB parity remains unverified. Full details and caveats are in [reports/reproduction_audit.md](reports/reproduction_audit.md).
 
 ## Limitations and evidence boundaries
 
