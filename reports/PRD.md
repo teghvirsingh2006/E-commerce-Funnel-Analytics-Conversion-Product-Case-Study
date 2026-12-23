@@ -6,7 +6,9 @@
 
 ## 1. Decision and evidence
 
-Prototype a Product Confidence Panel as a hypothesis, not as a confirmed fix or rollout approval. Two Grattol products show a 19.05% seven-day cart-to-purchase rate (156/819 carted product-sessions), compared with 25.24% (1,218/4,825) for other Grattol products. View-to-cart is 10.55% vs 12.85%; matched cart-removal is 23.69% vs 21.95%. These are observational associations; the cause is unknown.
+Two Grattol products show a reported 19.05% seven-day cart-to-purchase rate (156/819 carted product-sessions), compared with 25.24% (1,218/4,825) for other Grattol products. View-to-cart is 10.55% vs 12.85%; matched cart-removal is 23.69% vs 21.95%. These are observational associations; the cause is unknown and the figures have not yet been independently reproduced from all five raw files.
+
+The full 6.19 percentage-point gap applied to 819 target cart sessions corresponds to about 51 additional matched purchases over five months. This is a descriptive gap-closure scenario, not a forecast or expected panel impact.
 
 Broad context: category `1487580005092295511` had 28,187 carted product-sessions without a matched same-user/same-product purchase within seven days; category `1487580007675986893` had 28,079. Unmatched does not mean abandoned, lost or recoverable.
 
@@ -15,7 +17,7 @@ Broad context: category `1487580005092295511` had 28,187 carted product-sessions
 ### Goals
 - Make verified decision information easier to find before purchase.
 - Clearly disclose unavailable or unverified information.
-- Create a measurable hypothesis for a future controlled test.
+- Make a stage-aligned measurement decision and avoid an underpowered or mismatched test.
 - Separate observed data from public research and hypotheses.
 
 ### Non-goals
@@ -27,7 +29,7 @@ Broad context: category `1487580005092295511` had 28,187 carted product-sessions
 
 ## 3. Proposed MVP
 
-A responsive Product Confidence Panel near purchase controls with expandable sections:
+A responsive Product Confidence Panel near product-page purchase controls with expandable sections. The clickable prototype uses clearly labelled fictional sample content so reviewers can assess layout and hierarchy; none of it represents real product, review, seller, fulfilment or policy data.
 1. Product specifications and descriptions.
 2. Verified reviews and photos/swatches where reliable sources exist.
 3. Seller/provenance information; authenticity only when verified.
@@ -52,7 +54,7 @@ When source data is missing, show an unavailable state. Do not invent ingredient
 - Visible source/verification status for trust-related fields.
 - Graceful unavailable states.
 - Keyboard and screen-reader accessibility.
-- Stable experiment assignment in a production implementation.
+- Stable experiment assignment only after stage-aligned eligibility and traffic are validated.
 - Instrument exposure, section engagement, product and experiment assignment.
 
 ## 6. Event taxonomy
@@ -72,19 +74,21 @@ Log eligible exposure in both arms. Keep assignment persistent at user level. Do
 
 **Prototype boundary:** event log is simulated frontend state. It does not collect real user/session identity, assign variants, persist events or provide production analytics.
 
-## 7. Experiment proposal
+## 7. Experiment decision and feasibility
 
-- Control: current product page.
-- Treatment: same page plus verified Product Confidence Panel.
-- Audience: eligible first-exposure users on Grattol product pages in category `1487580005092295511`.
-- Allocation: persistent 50/50 user-level assignment.
-- Primary: same-product purchase within seven days of the first exposed product-page view, intent-to-treat by assigned arm.
-- Secondary: add-to-cart.
+**Decision: no A/B test is approved or sized yet.** The old plan used a 5.34% first-view user-level purchase baseline across all Grattol products, while the diagnosed gap is cart-to-purchase for two SKUs. The populations, funnel stages and denominators do not match; the old 20% relative MDE / 7,604-per-arm plan is withdrawn.
+
+The current Product Confidence Panel is shown on a product page, before cart. A stage-aligned first experiment for this design would use:
+- Population: unique users with a first eligible product-page exposure to either target SKU, subject to reproduced data and current traffic.
+- Primary: add-to-cart per eligible user, intent-to-treat.
+- Secondary: same-product purchase within seven days of first eligible exposure.
 - Guardrails: cart removal and page performance.
-- Diagnostic only: panel interaction; clicks are not success.
-- Maturation: wait seven days after the final eligible exposure.
+- Diagnostics: panel exposure and section interaction; clicks are not success.
+- Allocation: persistent 50/50 user-level assignment only after identity, contamination and event logging are validated.
 
-Planning scenario: baseline 5.34%, 20% relative MDE to approximately 6.41%, 7,604 per arm / 15,208 total, two-sided alpha 5%, power 80%, normal approximation. At 4,204 users/month, estimated acquisition is 3.6 months plus seven-day maturation. Validate current traffic, unique-user eligibility, assignment, exposure and purchase logging before any real test. Target products are a descriptive, unpowered subgroup.
+That would test a **pre-cart** information intervention. It would not directly test the target cart-to-purchase gap. Its baseline and sample size must be recomputed from complete raw data; do not reuse the 5.34% purchase cohort metric.
+
+A direct test of the reported cart-stage gap requires a cart-stage treatment and randomisation at user level among target-product carts. A rough session-based two-proportion approximation for a 20% relative lift from 19.05% to 22.86% requires about 1,791 sessions per arm / 3,582 total. At the historical 819 target cart sessions over five months (about 164 per month), acquisition would take approximately 21.9 months before seven-day maturation. This is an optimistic lower bound because repeated sessions per user reduce independent user volume. The target-product test is not practically attractive on the observed historical traffic. Reassess only if fresh traffic is substantially higher.
 
 ## 8. RICE prioritisation — illustrative assumptions
 
@@ -116,4 +120,4 @@ If reliable sources are unavailable, narrow the MVP or stop. Never launch empty 
 
 ## 10. Limitations
 
-REES46 data is historical and observational. No primary interviews were conducted; the survey received no responses. Public research is contextual; Reddit items are anecdotes. No current inventory, seller, review, pricing or fulfilment integration exists. No causal root cause, shipped feature or experiment result is claimed.
+REES46 data is historical and observational. No primary interviews were conducted; the survey received no responses. Public research is contextual; Reddit items are anecdotes. No current inventory, seller, review, pricing or fulfilment integration exists. No causal root cause, shipped feature or experiment result is claimed. The current notebook has no executed outputs; all five monthly source files must be run before the reported figures are described as reproduced. Product-selection provenance is not yet established; `sql/05_grattol_product_selection_ranking.sql` now provides a reproducible all-SKU ranking, but must be run before claiming the two target SKUs were top-ranked.
