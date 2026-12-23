@@ -26,7 +26,7 @@ The source ends at **2020-02-29 23:59:59 UTC**. Only events through **2020-02-22
 | Purchase events | 1,287,007 |
 | Monthly source files | 5 |
 
-The monthly event totals are committed in `outputs/dataset_quality_by_month.csv`.
+The monthly event totals are committed in `outputs/dataset_quality_by_month.csv`. Deduplicated user/session activity across both target SKUs is in `outputs/target_pair_monthly_raw_activity.csv`; this avoids summing per-SKU distinct-user counts and double-counting people who interacted with both products.
 
 ## Category-level seven-day attribution
 
@@ -74,8 +74,10 @@ The combined target-product January numbers are sharply lower than the average o
 | Raw target SKU cart events | 135 | 1,238.50 | −89.1% |
 | Target view product-sessions | 489 | 1,817.75 | −73.1% |
 | Eligible target cart product-sessions | 22 | 199.25 | −89.0% |
-| Distinct target viewers | 414 | 1,693.25 | −75.6% |
-| Distinct target cart users | 130 | 1,095.50 | −88.1% |
+| Distinct target-pair viewers (deduplicated across both SKUs) | 365 | 1,484.50 | −75.4% |
+| Distinct target-pair view sessions (deduplicated) | 457 | 1,826.00 | −75.0% |
+| Distinct target-pair cart users (deduplicated) | 116 | 915.75 | −87.3% |
+| Distinct target-pair cart sessions (deduplicated) | 118 | 985.00 | −88.0% |
 
 Meanwhile, January **other-Grattol view product-sessions were 8,750**, versus an average of 7,202 across the other four months (+21.5%). Storewide events were **4,264,752**, versus an average of 4,107,022 (+3.8%); storewide views and carts were also broadly stable.
 
