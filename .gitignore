@@ -4,6 +4,9 @@ data/*.zip
 *.csv
 *.parquet
 *.duckdb
+*.sqlite
+*.sqlite3
+*.db
 *.wal
 
 # Python
