@@ -87,7 +87,8 @@ Open `notebooks/01_product_analytics_case_study.ipynb` and run from top to botto
 
 - The dataset is historical (2019–2020), observational and may not represent current shopper behavior.
 - A cart without a matched purchase is not necessarily an abandonment; substitute purchases, identity gaps, stock issues and tracking limitations may be missed.
-- No root cause for the Grattol conversion gap or January cart-volume anomaly is established; the event logs do not contain stock snapshots.
+- The retrospective ranking places SKUs `5885420` and `5885419` first and second among 21 eligible Grattol products under a leave-one-out peer-gap score; this is a retrospective selection rationale, not evidence it was the original reason for selection.
+- January target-SKU view and cart activity fell sharply while other Grattol and storewide activity remained stable. This argues against a platform-wide tracking outage, but the event data has no inventory, merchandising or instrumentation logs, so it cannot distinguish stockout, product visibility/demand, catalog changes or SKU-specific tracking.
 - No primary interviews were completed; the survey received zero responses. No interview findings are claimed.
 - Public studies are general category context, not evidence specific to the target products. Reddit posts are anecdotal.
 - No current inventory, price, seller, review, shipping or returns integration is available.
