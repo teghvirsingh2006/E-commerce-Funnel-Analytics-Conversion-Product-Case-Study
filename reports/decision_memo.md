@@ -11,7 +11,7 @@ The reported comparison for Grattol products `5885420` and `5885419` in category
 - View-to-cart: **10.55% vs 12.85%**.
 - Matched cart removal: **23.69% vs 21.95%**.
 
-These are historical observational figures, not independently reproduced outputs in the current notebook. The cause is unknown.
+These figures have now been reproduced from all five monthly source files using a Python sqlite3 + pandas implementation of the repository's matching definitions. The DuckDB SQL files were not run natively in this execution environment; direct DuckDB parity validation remains. The cause is unknown.
 
 ## Opportunity size
 
@@ -31,19 +31,19 @@ A direct cart-stage test would need a cart-stage treatment. At a 20% relative li
 
 ## Product selection and January anomaly
 
-The original rationale for choosing these two SKUs was not recorded as an executable ranking query. A new query, `sql/05_grattol_product_selection_ranking.sql`, ranks all eligible Grattol products in the category using a leave-one-out, volume-weighted peer baseline and shows a gap-close scenario. Run it on all five files before claiming the targets were objectively top-ranked.
+The original rationale for choosing these two SKUs was not recorded. The retrospective all-SKU ranking (at least 50 eligible carts per SKU), using a leave-one-out volume-weighted peer baseline multiplied by cart volume, puts **5885420 #1** (523 carts; 19.31% vs 24.96% peers; gap-close scenario 29.5) and **5885419 #2** (296 carts; 18.58% vs 24.75%; scenario 18.3) among 21 eligible SKUs. The next SKU's scenario is 5.8. This now provides a transparent retrospective selection rationale, but not proof of the original selection process.
 
-January 2020 had only **22 target cart sessions**, compared with 192, 297, 221 and 87 in the other reported months. The new `sql/06_january_diagnostic.sql` compares target SKU views/carts/users/sessions and event-type volumes with other Grattol and storewide activity. REES46 event logs do not contain inventory snapshots, so the query can identify tracking or product-interest patterns but cannot prove stockout. Until it is run, stock, product availability, demand and instrumentation remain open explanations.
+January 2020 had only **22 eligible target cart product-sessions**. The diagnostic shows that combined target raw views were **588** (−75% versus the other-month average), raw cart events **135** (−89%), target view product-sessions **489** (−73%) and eligible cart product-sessions **22** (−89%). Distinct target viewers fell 76%. By contrast, other Grattol view product-sessions were 8,750 (+21.5% versus the other-month average) and storewide event volume was 4.26M (+3.8%). This is a target-SKU-specific exposure/activity drop, not a platform-wide tracking outage. It makes a cart-event-only tracking loss less likely because product views also fell. But there are no inventory snapshots, listing-position logs, catalog-change records or instrumentation-health logs, so stock/availability, merchandising visibility or demand, catalog changes and SKU-specific tracking cannot be distinguished. February remained lower than earlier months (87 eligible target carts).
 
 ## Trade-offs and next actions
 
 - Keep product confidence content modular; only show verified information in a real store.
 - Do not infer authenticity or promise delivery/returns without an authoritative source.
 - Do not use discounts or checkout redesign as fixes without evidence of their respective problems.
-- Reproduce all five raw monthly files and inspect the saved tables/figures before using the numerical findings externally.
-- Conduct the product ranking and January diagnostic before finalising target selection or root-cause language.
+- Run the DuckDB SQL files natively in a DuckDB-enabled environment and compare the row-level results against the committed SQLite + pandas outputs.
+- Check current catalogue/inventory, listing placement, assortment changes and SKU-specific instrumentation logs before assigning a cause to the January decline.
 - Consider real shopper interviews/usability tests; no primary interviews were completed in this case study.
 
 ## Limitations
 
-REES46 is historical (2019–2020) and observational. No feature shipped, no experiment ran and no primary shopper interviews were completed. The notebook currently has no execution outputs. The data files are not committed; the current working archive was incomplete. The prototype is a frontend concept with simulated interactions, not a production store.
+REES46 is historical (2019–2020) and observational. No feature shipped, no experiment ran and no primary shopper interviews were completed. Committed CSV outputs now show the full five-file reproduction. Raw data files and the intermediate SQLite database are not committed. The notebook's saved tables are a compact display of these outputs; direct DuckDB parity validation remains. The prototype is a frontend concept with simulated interactions, not a production store.
