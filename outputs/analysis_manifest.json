@@ -73,5 +73,6 @@
     "target_pair_monthly_raw_activity",
     "january_target_pair_comparison",
     "storewide_monthly_event_volume"
-  ]
+  ],
+  "purchase_events": 1287007
 }
