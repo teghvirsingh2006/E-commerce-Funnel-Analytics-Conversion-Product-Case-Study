@@ -16,6 +16,7 @@ The reporting cutoff for complete seven-day follow-up is **2020-02-22 23:59:59 U
 - Category `1487580005092295511`: 38,523 eligible carted product-sessions; 10,336 matched purchases (26.83%).
 - Category `1487580007675986893`: 38,562 eligible carted product-sessions; 10,483 matched purchases (27.18%).
 - Target Grattol SKUs: 819 carts; 156 matched purchases (19.05%). Other Grattol: 4,825 carts; 1,218 matched purchases (25.24%).
+- Cross-SKU-deduplicated January comparison is saved in `january_target_pair_comparison.csv`; the raw per-SKU monthly diagnostic is saved in `january_diagnostic_by_month.csv`.
 - Retrospective ranking selects SKU `5885420` at rank 1 and SKU `5885419` at rank 2 among 21 eligible Grattol SKUs, using a leave-one-out, volume-weighted peer conversion baseline and a minimum of 50 cart sessions.
 - January target SKU volume decline is product-specific; storewide and other-Grattol events remain stable. The pair-level distinct user/session table de-duplicates people across both target SKUs. The source events do not contain stock snapshots, so inventory and product-specific instrumentation explanations cannot be distinguished.
 
