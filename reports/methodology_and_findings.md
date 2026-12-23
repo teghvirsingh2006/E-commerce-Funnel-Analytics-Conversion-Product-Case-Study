@@ -1,10 +1,20 @@
 # Methodology and findings
 
+## Reproducing the outputs
+
+From the repository root, place the five REES46 CSVs in `data/raw/` and run:
+
+```bash
+python src/reproduce_analysis.py --data-dir data/raw --output-dir outputs --db-path data/analysis.sqlite
+```
+
+The script uses pandas chunked CSV reads and SQLite tables for event, cart and purchase attribution. It writes the CSV tables and `analysis_manifest.json`. Raw input files and the working database are not stored in Git. The Jupyter notebook presents the resulting tables; it is not the underlying full-data generator. Native DuckDB execution remains a separate uncompleted parity check.
+
 ## Dataset and analysis units
 
 Source: REES46 cosmetics-shop event history, October 2019–February 2020. Events include `view`, `cart`, `remove_from_cart` and `purchase`, with user, session, product, category, brand, price and timestamp fields.
 
-**Reproduction status:** all five monthly files were processed on 23 December 2026. The reproduction used **Python sqlite3 + pandas** because DuckDB was unavailable. The SQLite implementation mirrors the repository's matching rules; the headline outputs below reproduce the previously reported category and Grattol totals exactly. The DuckDB SQL files were not executed natively in this run, so a DuckDB-enabled side-by-side parity check remains. Full machine-readable results are committed under `outputs/`; see `reports/reproduction_audit.md`.
+**Reproduction status:** all five monthly files were processed on 23 December 2026. The reproduction used **Python sqlite3 + pandas** because DuckDB was unavailable. The SQLite implementation is now committed as `src/reproduce_analysis.py`. It reads the five source files in pandas chunks and produces the analysis tables in `outputs/`. The output-writing path was replayed against the prepared SQLite analysis database during packaging; nine pre-existing core output tables matched the committed CSVs exactly. That packaging check does not claim a clean-machine raw-file ingestion was independently completed at that time. The DuckDB SQL files were not executed natively in this run, so a DuckDB-enabled side-by-side engine-parity check remains. Full machine-readable results are committed under `outputs/`; see `reports/reproduction_audit.md`.
 
 The source ends at `2020-02-29 23:59:59 UTC`; the seven-day matured-outcome cutoff is `2020-02-22 23:59:59 UTC`. Raw source CSVs and the SQLite database are excluded from Git.
 
@@ -107,7 +117,7 @@ The target product-pair's January drop is not just a low cart count. Combined Ja
 | Distinct target-pair cart users (deduplicated) | 116 | 915.75 | −87.3% |
 | Distinct target-pair cart sessions (deduplicated) | 118 | 985.00 | −88.0% |
 
-In January, SKU 5885419 had 211 view product-sessions and 9 qualified carts; SKU 5885420 had 278 view product-sessions and 13 carts. Other Grattol generated 8,750 view product-sessions in January versus a 7,202 average over the other four months (+21.5%). Storewide events reached 4,264,752 versus a 4,107,022 other-month average (+3.8%); storewide views and carts were broadly stable. Average target cart-event price was approximately 6.27 in January and showed no conspicuous jump.
+In January, SKU 5885419 had 211 view product-sessions and 9 qualified carts; SKU 5885420 had 278 view product-sessions and 13 carts. Other Grattol generated 8,750 view product-sessions in January versus a 7,202.25 average over the other four months (+21.5%). Storewide events reached 4,264,752 versus a 4,107,022 other-month average (+3.8%); storewide views and carts were broadly stable. Average target cart-event price was approximately 6.27 in January and showed no conspicuous jump.
 
 **Interpretation:** the fall is target-SKU-specific and includes product exposure, not just carts. That makes a storewide tracking outage unlikely and a cart-event-only tracking issue less persuasive. Stock/availability, merchandising visibility or demand, catalog changes and SKU-specific tracking remain plausible. The event data lacks stock snapshots, merchandising-position history, catalog-change logs and instrumentation-health logs, so this analysis cannot distinguish these explanations or prove a stockout. The target volume remained below earlier months in February (87 eligible carts, 1,119 product-session views).
 
