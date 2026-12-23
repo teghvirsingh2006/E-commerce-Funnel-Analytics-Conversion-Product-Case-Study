@@ -12,6 +12,18 @@ All five monthly CSVs were present, extracted and processed. The ZIP archive pas
 
 The source ends at **2020-02-29 23:59:59 UTC**. Only events through **2020-02-22 23:59:59 UTC** can receive a full seven-day follow-up. The attribution unit is a first cart per same-user/session/product/category after a same-session view; same-user/same-product purchases within seven days are credited to the latest eligible preceding cart. Each cart is counted as converted at most once. No matched purchase is not equivalent to abandonment.
 
+## Committed reproduction code
+
+The SQLite/pandas output-generation implementation is now included at `src/reproduce_analysis.py`. It reads the five source CSVs in chunks with pandas, inserts the two analysed product categories into a SQLite working database, builds view/cart and seven-day purchase-attribution tables, then writes the analysis CSVs and manifest under `outputs/`.
+
+Run from the repository root after downloading the five raw files to `data/raw/`:
+
+```bash
+python src/reproduce_analysis.py --data-dir data/raw --output-dir outputs --db-path data/analysis.sqlite
+```
+
+The packaging validation replayed the script's output-writing path against the prepared SQLite analysis database. Nine pre-existing core output tables matched the committed CSV versions exactly. The script also writes the cross-SKU-deduplicated January activity/comparison files and storewide monthly event volumes. This is an output-writer parity check on the prepared database; it is **not** a claim that a fresh clean-machine raw-file ingestion was independently completed during packaging. The raw files and database remain excluded from Git.
+
 ## Dataset quality
 
 | Measure | Reproduced value |
@@ -79,7 +91,7 @@ The combined target-product January numbers are sharply lower than the average o
 | Distinct target-pair cart users (deduplicated) | 116 | 915.75 | −87.3% |
 | Distinct target-pair cart sessions (deduplicated) | 118 | 985.00 | −88.0% |
 
-Meanwhile, January **other-Grattol view product-sessions were 8,750**, versus an average of 7,202 across the other four months (+21.5%). Storewide events were **4,264,752**, versus an average of 4,107,022 (+3.8%); storewide views and carts were also broadly stable.
+Meanwhile, January **other-Grattol view product-sessions were 8,750**, versus an average of 7,202.25 across the other four months (+21.5%). Storewide events were **4,264,752**, versus an average of 4,107,022 (+3.8%); storewide views and carts were also broadly stable.
 
 At SKU level, January had:
 - SKU 5885419: 211 eligible view product-sessions, 9 qualified carts, 0 matched purchases.
@@ -101,3 +113,4 @@ The diagnosed difference is **cart-to-purchase**. A direct test would need a car
 - Manifest: `outputs/analysis_manifest.json`
 - DuckDB-oriented query definitions: `sql/02_category_7d_attribution.sql`, `sql/03_grattol_funnel_comparison.sql`, `sql/04_grattol_user_cohort.sql`, `sql/05_grattol_product_selection_ranking.sql`, `sql/06_january_diagnostic.sql`
 - The native DuckDB SQL statements still require direct execution in a DuckDB-enabled environment for engine parity validation.
+- SQLite/pandas output runner: `src/reproduce_analysis.py`.
