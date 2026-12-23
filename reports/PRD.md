@@ -155,6 +155,7 @@ Three-month reach assumption: 21,018 / 5 × 3 = 12,611 users based on historical
 | Option | Reach | Impact | Confidence | Effort (PM) | RICE |
 |---|---:|---:|---:|---:|---:|
 | Product Confidence Panel MVP | 12,611 | 0.5 | 35% | 1.5 | ~1,471 |
+| Cart Clarity Summary | N/S | N/S | N/S | N/S | N/S |
 | Targeted discount | 12,611 | 0.5 | 20% | 1.5 | ~841 |
 | Personalised recommendations | 12,611 | 0.25 | 15% | 3.0 | ~158 |
 | Checkout redesign | N/S | N/S | N/S | N/S | N/S |
