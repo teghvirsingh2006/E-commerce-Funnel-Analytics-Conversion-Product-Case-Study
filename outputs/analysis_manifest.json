@@ -19,5 +19,6 @@
     "The five raw monthly CSV files are not committed.",
     "SQLite implementation mirrors repository DuckDB query logic; current DuckDB SQL files were not executed natively in this run.",
     "The output tables reflect all five monthly source files with seven days of follow-up."
-  ]
+  ],
+  "total_events": 20692840
 }
