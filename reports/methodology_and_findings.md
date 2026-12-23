@@ -94,7 +94,7 @@ The original selection rationale for products `5885420` and `5885419` was not re
 
 This supplies a transparent retrospective reason to retain the pair as the focused investigation. It does **not** prove that this was the original selection rationale.
 
-The target product-pair's January drop is not just a low cart count. Combined January results, compared with the average of the other four months:
+The target product-pair's January drop is not just a low cart count. Combined January results, compared with the average of the other four months (user and session counts are deduplicated across the two target SKUs):
 
 | Measure | January | Other-month average | Change |
 |---|---:|---:|---:|
@@ -102,8 +102,10 @@ The target product-pair's January drop is not just a low cart count. Combined Ja
 | Raw target SKU cart events | 135 | 1,238.50 | −89.1% |
 | Target view product-sessions | 489 | 1,817.75 | −73.1% |
 | Eligible target cart product-sessions | 22 | 199.25 | −89.0% |
-| Distinct target viewers | 414 | 1,693.25 | −75.6% |
-| Distinct target cart users | 130 | 1,095.50 | −88.1% |
+| Distinct target-pair viewers (deduplicated across SKUs) | 365 | 1,484.50 | −75.4% |
+| Distinct target-pair view sessions (deduplicated) | 457 | 1,826.00 | −75.0% |
+| Distinct target-pair cart users (deduplicated) | 116 | 915.75 | −87.3% |
+| Distinct target-pair cart sessions (deduplicated) | 118 | 985.00 | −88.0% |
 
 In January, SKU 5885419 had 211 view product-sessions and 9 qualified carts; SKU 5885420 had 278 view product-sessions and 13 carts. Other Grattol generated 8,750 view product-sessions in January versus a 7,202 average over the other four months (+21.5%). Storewide events reached 4,264,752 versus a 4,107,022 other-month average (+3.8%); storewide views and carts were broadly stable. Average target cart-event price was approximately 6.27 in January and showed no conspicuous jump.
 
