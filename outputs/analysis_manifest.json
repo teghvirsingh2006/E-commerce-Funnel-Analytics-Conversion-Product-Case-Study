@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T08:09:56.165665+00:00",
+  "generated_utc": "2026-12-23T08:58:33.497987+00:00",
   "engine": "Python sqlite3 + pandas",
   "source_files": [
     "2019-Oct.csv",
@@ -17,8 +17,61 @@
   "full_follow_up_cutoff_utc": "2020-02-22 23:59:59",
   "notes": [
     "The five raw monthly CSV files are not committed.",
+    "The committed output writer was replayed against the prepared SQLite analysis database; nine pre-existing core output tables matched their committed CSVs exactly.",
+    "src/reproduce_analysis.py performs chunked pandas ingestion and SQLite attribution; a fresh clean-machine ingestion should be run after downloading all five source files.",
     "SQLite implementation mirrors repository DuckDB query logic; current DuckDB SQL files were not executed natively in this run.",
     "The output tables reflect all five monthly source files with seven days of follow-up."
   ],
-  "total_events": 20692840
+  "total_events": 20692840,
+  "monthly": {
+    "2019-Oct": {
+      "total_events": 4102283,
+      "view": 1862164,
+      "cart": 1232385,
+      "remove_from_cart": 762110,
+      "purchase": 245624
+    },
+    "2019-Nov": {
+      "total_events": 4635837,
+      "view": 2076132,
+      "cart": 1311807,
+      "remove_from_cart": 925481,
+      "purchase": 322417
+    },
+    "2019-Dec": {
+      "total_events": 3533286,
+      "view": 1728331,
+      "cart": 927124,
+      "remove_from_cart": 664655,
+      "purchase": 213176
+    },
+    "2020-Jan": {
+      "total_events": 4264752,
+      "view": 2037608,
+      "cart": 1148323,
+      "remove_from_cart": 815024,
+      "purchase": 263797
+    },
+    "2020-Feb": {
+      "total_events": 4156682,
+      "view": 1953586,
+      "cart": 1148694,
+      "remove_from_cart": 812409,
+      "purchase": 241993
+    }
+  },
+  "outputs": [
+    "dataset_quality_by_month",
+    "dataset_quality_summary",
+    "category_7d_attribution",
+    "grattol_funnel_comparison",
+    "grattol_monthly_funnel",
+    "grattol_product_selection_ranking",
+    "grattol_first_view_cohort",
+    "target_sku_monthly_funnel",
+    "january_diagnostic_by_month",
+    "target_pair_monthly_raw_activity",
+    "january_target_pair_comparison",
+    "storewide_monthly_event_volume"
+  ]
 }
