@@ -15,6 +15,14 @@ The script creates or replaces the CSV tables and `analysis_manifest.json` under
 
 **Validation note:** during packaging, the output writer was replayed against the prepared SQLite analysis database. Nine previously committed core output tables matched the regenerated versions exactly. The script also generates pair-level January deduplicated activity, the January-vs-other-month comparison and storewide monthly event counts. A fresh clean-machine ingestion has not been independently verified in this packaging step.
 
+For a quick mechanics check without downloading the full dataset, run the synthetic CLI smoke test:
+
+```bash
+python -m unittest discover -s tests
+```
+
+It verifies the runner creates the expected output bundle from a small five-file fixture. Its synthetic counts are not evidence for the historical findings.
+
 ## Engine caveat
 
 The SQL files in `sql/` are written for DuckDB, but DuckDB was unavailable during the original reproduction. Native DuckDB execution and row-level engine parity are **not yet verified**. To produce an independent DuckDB bundle after downloading the source partitions, run `python src/run_duckdb_validation.py`; it writes to `outputs/duckdb_validation/` without overwriting the committed SQLite/pandas outputs.
