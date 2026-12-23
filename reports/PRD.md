@@ -6,7 +6,7 @@
 
 ## 1. Decision and evidence
 
-Two Grattol products show a reported 19.05% seven-day cart-to-purchase rate (156/819 carted product-sessions), compared with 25.24% (1,218/4,825) for other Grattol products. View-to-cart is 10.55% vs 12.85%; matched cart-removal is 23.69% vs 21.95%. These are observational associations; the cause is unknown and the figures have not yet been independently reproduced from all five raw files.
+Two Grattol products show a reported 19.05% seven-day cart-to-purchase rate (156/819 carted product-sessions), compared with 25.24% (1,218/4,825) for other Grattol products. View-to-cart is 10.55% vs 12.85%; matched cart-removal is 23.69% vs 21.95%. These are observational associations; they were reproduced from all five monthly files using Python sqlite3 + pandas. The DuckDB SQL files were not executed natively in this environment; side-by-side engine parity remains to be checked. The cause is unknown.
 
 The full 6.19 percentage-point gap applied to 819 target cart sessions corresponds to about 51 additional matched purchases over five months. This is a descriptive gap-closure scenario, not a forecast or expected panel impact.
 
@@ -120,4 +120,4 @@ If reliable sources are unavailable, narrow the MVP or stop. Never launch empty 
 
 ## 10. Limitations
 
-REES46 data is historical and observational. No primary interviews were conducted; the survey received no responses. Public research is contextual; Reddit items are anecdotes. No current inventory, seller, review, pricing or fulfilment integration exists. No causal root cause, shipped feature or experiment result is claimed. The current notebook has no executed outputs; all five monthly source files must be run before the reported figures are described as reproduced. Product-selection provenance is not yet established; `sql/05_grattol_product_selection_ranking.sql` now provides a reproducible all-SKU ranking, but must be run before claiming the two target SKUs were top-ranked.
+REES46 data is historical and observational. No primary interviews were conducted; the survey received no responses. Public research is contextual; Reddit items are anecdotes. No current inventory, seller, review, pricing or fulfilment integration exists. No causal root cause, shipped feature or experiment result is claimed. The current notebook has no executed outputs; all five monthly source files must be run before the reported figures are described as reproduced. The retrospective all-SKU ranking places product `5885420` first (523 carts; 19.31% vs 24.96% peer conversion; gap-close scenario 29.5) and `5885419` second (296 carts; 18.58% vs 24.75%; scenario 18.3) among 21 eligible Grattol SKUs. This substantiates a retrospective selection rationale, not the original selection process.
