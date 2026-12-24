@@ -15,6 +15,8 @@ This is a 6.19 percentage-point observational gap, not a causal diagnosis. Closi
 
 The analysis uses five monthly REES46 files (October 2019–February 2020), comprising 20.69M events, 1.64M users and 4.54M sessions. Purchases are attributed to the latest eligible preceding same-user/same-product cart within seven days, including cross-session purchases. Unmatched carts are not labelled abandoned.
 
+The substitution check labels each eligible cart from the same user's purchases in its next seven days: target carts were 19.54% same product, 8.55% another Grattol SKU in the category, 12.70% another product and 59.22% no purchase; other-Grattol carts were 26.05%, 6.07%, 11.03% and 56.85%, respectively. The alternative-Grattol share was 2.47 pp higher for target carts (user-cluster bootstrap 95% CI +0.52 to +4.60 pp), but only 15/819 target carts (1.83%) switched directly between 5885420 and 5885419; the no-purchase difference was +2.37 pp with a 95% interval of −1.48 to +6.10 pp. This is a modest category-substitution signal, not evidence that switching explains most of the same-product purchase gap, so I keep Cart Clarity as the lead hypothesis to validate and add comparison/variant-selection as a competing question for shopper research. These are per-cart look-forward windows that can overlap; one purchase can appear in more than one cart window, so the 19.54% same-product share is not the exclusive-attribution 19.05% headline metric.
+
 ## Primary recommendation: validate Cart Clarity Summary
 
 A cart-stage summary would surface:
