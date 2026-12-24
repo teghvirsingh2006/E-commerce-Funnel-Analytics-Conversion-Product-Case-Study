@@ -54,4 +54,4 @@ January 2020 had only 22 eligible target cart product-sessions versus a 199.25 a
 
 ## Limitations
 
-REES46 is historical (2019–2020) and observational. The repository contains a Grattol target-vs-peer comparison and retrospective SKU ranking; it does not contain a Kaypro funnel analysis, a cross-brand benchmarking analysis or a retention heatmap. See [claim audit](claim_audit.md). No feature shipped, no experiment ran and no primary shopper interviews were completed. The prototype is frontend-only, with simulated local state. Native DuckDB parity and fresh clean-machine ingestion remain outstanding; see [reproduction audit](reproduction_audit.md).
+REES46 is historical (2019–2020) and observational. No feature shipped, no experiment ran and no primary shopper interviews were completed. The prototype is frontend-only, with simulated local state. Native DuckDB parity and fresh clean-machine ingestion remain outstanding; see [reproduction audit](reproduction_audit.md).
