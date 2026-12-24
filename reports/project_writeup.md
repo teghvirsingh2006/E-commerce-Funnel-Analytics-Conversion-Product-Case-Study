@@ -18,15 +18,13 @@ The analysis does **not** establish why the two products converted less. It does
 
 ## 2. Problem framing
 
-The initial analytical question was whether shoppers who viewed and added certain products to cart were less likely to make a same-product purchase than shoppers of comparable products.
+The central analytical finding is a lower observed **cart-to-purchase** rate for two Grattol products compared with other Grattol products in the same category. The difference appears after add-to-cart, so a product-page feature alone is not a stage-aligned response.
 
-The focused comparison is between:
-- Target products: Grattol product IDs 5885420 and 5885419.
-- Comparison group: other Grattol products in category 1487580005092295511.
+The project's lead recommendation is therefore to **validate a Cart Clarity Summary in the cart**. The idea is to make delivery cost/timing, item-level returns eligibility and payable-total components easier to understand before checkout. This is a hypothesis, not a proven cause: the historical event data contains none of those operational fields or cart-page exposure events.
 
-The observed difference appears after cart. The proposed Product Confidence Panel, however, is placed on the product page before cart. That distinction matters: the product concept may improve the information available to a shopper before adding an item, but it does not directly intervene at the cart stage where the measured conversion gap occurs.
+The Product Confidence Panel remains a secondary, separate pre-cart concept. It could support a shopper's earlier product decision, but should not be presented as the treatment for the post-cart conversion gap.
 
-The project therefore treats the product panel as a hypothesis to explore, not as a proven fix for the measured gap.
+The product decision is deliberately validation-first. No feature has shipped, no A/B test has been run and no primary shopper interviews have been completed. The next decision depends on actual shopper evidence, current fulfilment/returns data readiness and current eligible traffic.
 
 ## 3. Dataset and coverage
 
@@ -190,63 +188,53 @@ The January pattern is consistent with a target-SKU-specific exposure/activity d
 
 Possible explanations include availability or stock, merchandising visibility or demand, catalogue/assortment changes, or SKU-specific instrumentation. The REES46 event data does not contain inventory snapshots, listing-position history, catalogue-change logs or instrumentation-health logs. It cannot prove a stockout or distinguish those possible explanations. The four-month average is a descriptive comparison, not a seasonally adjusted or causal estimate.
 
-## 9. Product hypothesis and proposed solution
+## 9. Product decision and proposed solution
 
-### Hypothesis
+### Primary recommendation: Cart Clarity Summary (cart stage)
 
-A shopper may find it difficult to assess a product confidently when relevant product information, reviews, seller details, delivery information or returns information is hard to find or is not presented together. A clear, source-backed information panel may help shoppers make a more informed product-page decision.
+**Hypothesis:** after a shopper adds one of the target products to cart, a clear summary of delivery cost/timing, item-level return eligibility and payable-total components may reduce uncertainty and help the shopper decide whether to continue to checkout.
 
-This is a hypothesis, not a proven explanation for the target products' lower cart-to-purchase rate. Price, availability, catalogue placement and tracking issues remain plausible alternative explanations.
+This concept is the lead recommendation because the measured difference is after add-to-cart. It is not a diagnosed cause: REES46 does not contain shipping fees, delivery estimates, returns-policy data, cart-page exposures or checkout-start events.
 
-### Proposed Product Confidence Panel
+The cart summary should show:
+1. **Delivery fee:** a current fulfilment quote. If a postcode/address is required, state that clearly; do not guess the amount.
+2. **Delivery estimate:** a current fulfilment window with source/freshness; otherwise an unavailable state.
+3. **Returns:** approved, item-specific eligibility and conditions from the current policy source; otherwise unavailable.
+4. **Payable total:** subtotal plus any known delivery/tax components, reconciled with checkout. Label unresolved charges explicitly.
 
-The PRD proposes a responsive panel near the product-page purchase controls, with expandable sections for:
+A production version requires an authoritative quote service, current returns policy, checkout reconciliation, freshness/error states, accessibility and privacy review. The concept should never show a fabricated fee, delivery promise or return window.
 
-1. Product details and specifications.
-2. Verified-purchase reviews and photos/swatches where trustworthy data exists.
-3. Seller and provenance information; authenticity claims only when verified.
-4. Delivery information from the current fulfilment source.
-5. Returns information from the current policy source.
+### Validation before build
 
-The panel should show a clear unavailable state when a trustworthy source is missing. It must not invent ingredients, ratings, customer testimonials, certifications, stock, delivery dates or return promises. The proposal does not include an AI beauty diagnosis, personalised recommendations, coupon strategy, checkout redesign or production payment/order functionality.
+Conduct 5–8 real shopper interviews/usability sessions focused on what people need to know after add-to-cart. Also audit fulfilment quote, returns-policy and checkout data sources with their operational owners. No primary shopper interviews were completed; the Google Form received zero responses. No interview findings are claimed.
 
-### Acceptance and launch requirements
+### Experiment implications
 
-The PRD requires source-backed current catalogue data, approved verified-purchase reviews, verified seller/provenance details, authoritative delivery estimates and current returns policies. It also calls for responsive behaviour, accessible controls, graceful unavailable states, reliable event instrumentation and persistent user-level experiment assignment if a test is eventually approved.
+If the problem is validated and current traffic is sufficient, randomise eligible users at cart stage with persistent user-level assignment. The primary metric should be seven-day same-product purchase per unique eligible cart user, intent-to-treat. Secondary metrics may include checkout start, quote success, returns-summary engagement and purchase latency. Guardrails should include item removal, quote failures, checkout errors, performance, cancellations/returns when available, order value and contribution margin.
 
-A launch would depend on data-source availability, privacy/legal review, freshness checks, accessibility and performance QA, and a validated experiment measurement plan. If reliable data cannot be connected, the panel should be narrowed to fields that can be verified or should not launch.
+The historical 19.05% rate is a product-session metric, not a unique-user baseline. A rough session-based sensitivity for a 20% relative lift to 22.86% needs approximately 1,791 sessions per arm (3,582 total), which is about 21.9 months at the observed 819 target carts over five months, before seven-day maturation. This is an optimistic lower bound, not final power analysis. No test is approved or run. The previous plan using the 5.34% first-view cohort rate and 7,604 users per arm is withdrawn because it mixed funnel stages and populations.
 
-### Separate cart-stage proposal for the post-cart problem
+### Secondary concept: Product Confidence Panel (pre-cart)
 
-The Product Confidence Panel above is a **pre-cart** information concept. It may affect whether someone adds a product, but it does not directly treat the lower cart-to-purchase rate. To respond to the measured stage, I added a separate **Cart Clarity Summary** concept inside the cart.
+The Product Confidence Panel remains a separate product-page concept with expandable product specifications, verified reviews, seller/provenance, delivery and returns information. It may support add-to-cart decisions but does not directly treat the measured post-cart gap. If pursued, its primary metric should be add-to-cart per eligible unique-user first product-page exposure, with seven-day same-product purchase as a downstream secondary metric.
 
-The hypothesis is that a shopper may hesitate after adding an item if delivery charges, delivery timing or return eligibility are unclear. A cart summary would make three things visible before checkout:
-- Delivery fee and expected delivery window from the current fulfilment quote. If a postcode is required, show that requirement and request it; do not invent an estimate.
-- Return eligibility, the approved return window and relevant item-specific conditions from the current returns-policy source.
-- A payable-total breakdown that reconciles with checkout, clearly labelling amounts that still need calculation.
+Only current, source-backed information should appear in a real implementation. Missing catalogue, review, seller, delivery or policy data must be labelled unavailable. The sample content in this prototype is fictional and explicitly marked as such.
 
-This is a **hypothesis, not a diagnosed root cause**. The REES46 history does not contain shipping charges, delivery estimates, return-policy data, cart-page exposures or checkout-start events. The historical funnel cannot tell us whether a lack of this information caused the gap. Current fulfilment/policy integrations and shopper validation are necessary before this could be launched.
+### Prioritisation
 
-The cart-stage test would be distinct from the product-page panel test. For the cart summary, the proposed primary metric is seven-day same-product purchase per unique eligible target-product cart user, randomised and analysed intent-to-treat with persistent user assignment. Checkout-start, quote display, returns-summary engagement and purchase latency can be secondary diagnostics. Guardrails include cart removal, quote failures, checkout errors, performance and, when available, cancellation/return rate and order value/margin. The historical 19.05% baseline is session-level and cannot be used unchanged to power a user-randomised test. The current sample-size illustration is not a final test design.
+The roadmap order is to validate the cart-stage problem and source-data dependencies first, then decide whether to build Cart Clarity. Keep the Confidence Panel secondary. Its earlier RICE score (~1,471) used illustrative assumptions and is not a validated business case. Cart Clarity remains unscored because the dataset has no cart-page reach, delivery/returns evidence or completed primary research. Do not present the two concepts as a quantitative RICE ranking.
 
 ## 10. Interactive prototype: what is implemented
 
-The frontend is a React and TypeScript application using the TanStack Start/Router and Vite toolchain. Its source is included in the repository under frontend/.
+The frontend is a React/TypeScript application using the TanStack Start/Router and Vite toolchain. Its primary entry point now foregrounds the **Cart Clarity Summary** as the lead, cart-stage product hypothesis. The user can open the simulated bag to inspect the cart concept.
 
-The prototype provides:
-- A switcher between target product IDs 5885420 and 5885419.
-- A product-page concept with a Product Confidence Panel.
-- Expandable sections for product details, reviews, seller/authenticity information, delivery and returns.
-- Simulated save and cart controls.
-- Evidence, PRD, decision/rationale and RICE views in drawers.
-- A local event log showing sample interactions.
-- A cart-stage Cart Clarity Summary concept showing where delivery cost/timing and returns information would appear. The displayed values are explicit unavailable states, not invented service terms.
+The cart summary displays explicit unavailable states for delivery fee, delivery estimate, returns eligibility and payable total. These are intentionally not replaced with invented sample values. The cart and save interactions are local simulated state; opening the drawer does not create an order or call a production service.
 
-The visible sample product, review, seller, delivery and returns fields are explicitly labelled **DEMO CONTENT — FICTIONAL SAMPLE — NOT LIVE SHOP DATA**. For example, the sample rating, seller name, delivery time and returns window are placeholders for showing layout only. They are not claims about Grattol or either target SKU.
+The Product Confidence Panel remains available on the product page as a clearly labelled **secondary, pre-cart concept**. Its product details, ratings, reviews, seller, delivery and returns examples are fictional layout placeholders, not real information about either Grattol SKU.
 
-The event log is also simulated frontend state. The code records local interaction events such as panel visibility, section expansion/collapse, review/delivery clicks, product switching and prototype cart/save actions. These events are not sent to an analytics backend and do not contain production user identity, persistent experiment assignment or real session tracking.
+The prototype event log is simulated frontend state. Events are not sent to an analytics backend and do not contain production identity, persistent experiment assignment or real session tracking. The app does not connect to REES46, catalogue, inventory, fulfilment, policy, checkout, payment, orders or production analytics.
 
-The prototype does not connect to REES46, a live catalogue, inventory, sellers, reviews, fulfilment, payments, orders or production analytics. Its purpose is to communicate the proposed interaction and demonstrate the decision evidence alongside the UI, not to operate as a store.
+The prototype communicates the intended interaction and the evidence boundary. It is not a shipped feature, live store or validated solution.
 
 ## 11. Secondary research and primary research status
 
