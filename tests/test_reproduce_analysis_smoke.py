@@ -64,6 +64,38 @@ class ReproductionSmokeTest(unittest.TestCase):
                      "Other", "8.00", user_id, f"{session_id}-purchase"],
                 ])
 
+                # Exercise all four substitution outcomes and a direct
+                # switch between the two target Grattol SKUs.
+                if month == "2020-Feb":
+                    synthetic_cases = [
+                        ("test-weak-switch", "5885420", "5885419", "12:00:00"),
+                        ("test-weak-other", "5885420", "900001", "13:00:00"),
+                        ("test-weak-nothing", "5885419", None, "14:00:00"),
+                        ("test-peer-switch", "5885417", "5885420", "15:00:00"),
+                        ("test-peer-other", "5885417", "900001", "16:00:00"),
+                        ("test-peer-nothing", "5885417", None, "17:00:00"),
+                    ]
+                    for case_user, cart_product, purchase_product, clock in synthetic_cases:
+                        case_session = f"session-{case_user}"
+                        rows.extend([
+                            [f"{date} {clock} UTC", "view", cart_product, CATEGORY,
+                             "Grattol", "6.25", case_user, case_session],
+                            [f"{date} {clock[:2]}:{int(clock[3:5])+1:02d}:00 UTC",
+                             "cart", cart_product, CATEGORY, "Grattol", "6.25",
+                             case_user, case_session],
+                        ])
+                        if purchase_product is not None:
+                            purchase_category = (
+                                CATEGORY if purchase_product in ("5885420", "5885419", "5885417")
+                                else SECOND_CATEGORY
+                            )
+                            purchase_brand = "Grattol" if purchase_category == CATEGORY else "Other"
+                            rows.append([
+                                f"{date} {clock[:2]}:{int(clock[3:5])+2:02d}:00 UTC",
+                                "purchase", purchase_product, purchase_category,
+                                purchase_brand, "6.25", case_user, f"{case_session}-purchase",
+                            ])
+
                 # Ensure the final source timestamp is 29 February 2020 so that
                 # each synthetic cart has a complete seven-day outcome window.
                 if month == "2020-Feb":
@@ -103,6 +135,10 @@ class ReproductionSmokeTest(unittest.TestCase):
                 "category_7d_attribution.csv",
                 "grattol_funnel_comparison.csv",
                 "grattol_significance_check.csv",
+                "grattol_substitution_summary.csv",
+                "grattol_substitution_cart_outcomes.csv",
+                "grattol_target_sku_switches.csv",
+                "grattol_substitution_user_cluster_bootstrap.csv",
                 "grattol_monthly_funnel.csv",
                 "grattol_product_selection_ranking.csv",
                 "grattol_first_view_cohort.csv",
@@ -134,6 +170,31 @@ class ReproductionSmokeTest(unittest.TestCase):
                 significance = next(csv.DictReader(handle))
             self.assertEqual(significance["observation_unit"], "eligible carted product-session")
             self.assertEqual(float(significance["p_value_two_sided"]), 1.0)
+
+            with (output_dir / "grattol_substitution_summary.csv").open(
+                newline="", encoding="utf-8"
+            ) as handle:
+                substitution = list(csv.DictReader(handle))
+            self.assertEqual(len(substitution), 8)
+            weak_switch = next(
+                row for row in substitution
+                if row["cart_group"] == "Target Grattol SKUs"
+                and row["outcome"] == "another_grattol_same_category"
+            )
+            self.assertEqual(int(weak_switch["cart_count"]), 1)
+
+            with (output_dir / "grattol_target_sku_switches.csv").open(
+                newline="", encoding="utf-8"
+            ) as handle:
+                switches = list(csv.DictReader(handle))
+            self.assertEqual(sum(int(row["switched_to_other_target_sku"]) for row in switches), 1)
+
+            with (output_dir / "grattol_substitution_user_cluster_bootstrap.csv").open(
+                newline="", encoding="utf-8"
+            ) as handle:
+                bootstrap = list(csv.DictReader(handle))
+            self.assertEqual(len(bootstrap), 4)
+            self.assertTrue(all(row["cluster_unit"] == "user_id" for row in bootstrap))
 
 
 if __name__ == "__main__":
