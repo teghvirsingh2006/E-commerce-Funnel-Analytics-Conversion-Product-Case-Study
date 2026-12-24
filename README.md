@@ -8,6 +8,10 @@ Two Grattol products (5885420 and 5885419) had a **19.05%** seven-day cart-to-pu
 
 The 6.19 percentage-point difference is observational. It does not establish why shoppers did not purchase; carts without a matched purchase are not confirmed abandonment.
 
+An exploratory, two-sided pooled two-proportion z-test gives **p = 0.00013**; the approximate 95% Wald interval for target minus other-Grattol conversion is **−9.15 to −3.24 percentage points**. This treats carted product-sessions as independent and is **not user-cluster-adjusted**, so it should not be read as confirmatory evidence. See [pricing and significance checks](reports/pricing_and_significance.md).
+
+The historical `price` field is present. Average cart price was **6.23** for the target pair versus **6.85** for other Grattol products (about **9.1% lower**); monthly target-pair averages stayed between 6.16 and 6.27. Currency/unit metadata is absent, and this descriptive comparison does not explain conversion.
+
 ## Funnel comparison
 
 ![Seven-day Grattol funnel comparison](reports/figures/grattol-funnel-summary.svg)
@@ -45,7 +49,6 @@ The prototype is frontend-only. Cart, save and event-log interactions use local 
 - [End-to-end project walkthrough](reports/project_writeup.md)
 - [Methodology and findings](reports/methodology_and_findings.md)
 - [Reproduction audit](reports/reproduction_audit.md)
-- [Claim audit: what is and is not in this repository](reports/claim_audit.md)
 - [Analysis outputs](outputs/README.md)
 - Reproduction code: `src/reproduce_analysis.py`
 - SQL definitions: `sql/`
@@ -55,4 +58,4 @@ The prototype is frontend-only. Cart, save and event-log interactions use local 
 
 All five monthly source files were processed for the reported analysis using pandas + Python `sqlite3`. Raw CSVs and the working SQLite database are not committed. The synthetic CLI smoke test is available at `tests/test_reproduce_analysis_smoke.py`; it validates pipeline mechanics, not the REES46 headline metrics. Native DuckDB execution/parity and a fresh clean-machine full re-ingestion remain outstanding.
 
-The dataset is historical and observational. No feature shipped, no experiment ran, and no primary shopper interviews were completed. For the complete scope and caveats, see the [reproduction audit](reports/reproduction_audit.md) and [claim audit](reports/claim_audit.md).
+The dataset is historical and observational. No feature shipped, no experiment ran, and no primary shopper interviews were completed. For the complete scope and caveats, see the [reproduction audit](reports/reproduction_audit.md) and [pricing and significance checks](reports/pricing_and_significance.md).
