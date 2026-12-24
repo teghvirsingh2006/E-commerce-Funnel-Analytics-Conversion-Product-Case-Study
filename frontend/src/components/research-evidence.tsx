@@ -24,7 +24,14 @@ export function ResearchEvidence({ onReadPrd, onDecisionMemo, onRice }: { onRead
   return <div className="drawer-body research-body">
     <nav className="document-nav" aria-label="Research summaries"><button onClick={onDecisionMemo}>Decision memo</button><button onClick={onRice}>RICE comparison</button></nav>
     <p className="verification-label">DEMO CONTENT — FICTIONAL SAMPLE — NOT LIVE SHOP DATA. Product samples are layout placeholders, not facts about either SKU. Historical evidence below is separate from those samples.</p>
-    <p className="research-intro">Four evidence tiers. Different sources, different limits. None establishes why these Grattol products convert less.</p>
+    <p className="research-intro">The lead product recommendation is a Cart Clarity Summary because the observed difference occurs after add-to-cart. The Product Confidence Panel is a secondary, separate pre-cart idea.</p>
+    <section className="research-tier" aria-labelledby="cart-stage-recommendation">
+      <span className="eyebrow">PRODUCT DECISION · PRIMARY HYPOTHESIS</span>
+      <h3 id="cart-stage-recommendation">Validate Cart Clarity before building</h3>
+      <p>Test whether shoppers need clearer delivery cost/timing, item-level returns eligibility or a payable-total breakdown after adding a product. This is stage-aligned, not a diagnosed root cause: the historical dataset has no delivery, returns, cart-exposure or checkout-start fields.</p>
+      <p>Next validation: 5–8 real shopper interviews/usability sessions plus an audit of current fulfilment, returns-policy and checkout sources. No primary interviews were completed for this project; no findings are claimed. No A/B test is approved or run.</p>
+      <p className="research-limit">Product Confidence Panel remains secondary and pre-cart. If pursued, measure add-to-cart per eligible unique-user page exposure; do not present it as a fix for cart-to-purchase.</p>
+    </section>
     <section className="research-tier" aria-labelledby="dataset-evidence">
       <span className="eyebrow">01 / PROJECT DATASET · OBSERVED</span>
       <h3 id="dataset-evidence">REES46 historical evidence</h3>
