@@ -360,3 +360,5 @@ h1 { font-family: var(--font-editorial); font-weight: 400; font-size: clamp(35px
   .cart-clarity-row, .cart-preview-row { grid-template-columns: 1fr; gap: 6px; }
   .cart-clarity-preview-heading h2 { font-size: 22px; }
 }
+
+.price-source-note { color: var(--muted-foreground); font-size: 9px; line-height: 1.6; margin: -8px 0 14px; }
