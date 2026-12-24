@@ -1,15 +1,26 @@
-# Grattol Product Confidence Panel — frontend
+# Grattol Cart Clarity Summary — frontend prototype
 
-Exported source from the Lovable project. Use Node.js 20+ and run:
+The prototype now leads with the **Cart Clarity Summary**, a cart-stage hypothesis aligned to the observed post-cart conversion difference. The cart concept shows explicit unavailable states for delivery fee, delivery estimate, returns eligibility and payable total; it does not invent operational values.
+
+The **Product Confidence Panel** remains available on the product page as a secondary, pre-cart concept.
+
+## Run locally
+
+Requires Node.js 20+.
 
 ```bash
-cd frontend
 npm install
 npm run dev
 ```
 
-The app includes a two-product switcher, product confidence accordion, simulated cart/save controls, evidence and PRD drawers, rationale/memo views, and a local simulated event log. No production APIs or backend integrations are configured.
+## Preview
 
-- Preview: https://id-preview--32699047-612c-4c85-9a67-d1988260b6d5.lovable.app
+[Open the interactive prototype](https://id-preview--32699047-612c-4c85-9a67-d1988260b6d5.lovable.app)
 
-The prototype cart drawer also includes a separate **Cart Clarity Summary** hypothesis for the post-cart stage. Delivery fee, delivery estimate, returns eligibility and payable total are shown as unavailable because no live fulfilment, policy or checkout integrations are connected. This is a concept mock-up, not a real quote or policy.
+## Boundaries
+
+- Frontend-only React/TypeScript prototype.
+- Cart, save and event-log interactions use local simulated state.
+- No live catalogue, fulfilment, returns-policy, checkout, payments, orders or analytics integrations.
+- Product/review/seller examples in the secondary panel are fictional demo placeholders.
+- No A/B test, feature launch or user-validation result is claimed.
