@@ -300,7 +300,6 @@ The main repository areas are:
 | reports/methodology_and_findings.md | Metric definitions and analytical findings |
 | reports/PRD.md | Product requirements and proposed experiment design |
 | reports/decision_memo.md | Product decision, trade-offs and next actions |
-| reports/claim_audit.md | Audit of CV claims against committed repository evidence |
 | reports/research_sources.md | Secondary research sources and their limitations |
 | frontend/ | React/TypeScript interactive prototype source |
 | src/sample_size.py | Illustrative session-based cart-stage sample-size sensitivity calculation; not a final user-level power analysis |
