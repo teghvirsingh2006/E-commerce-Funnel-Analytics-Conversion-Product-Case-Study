@@ -39,6 +39,8 @@ The source ends at **2020-02-29 23:59:59 UTC**. The latest eligible cart/view ti
 - Retrospective ranking places SKU 5885420 first and SKU 5885419 second among 21 Grattol SKUs with at least 50 eligible carts, using a leave-one-out volume-weighted peer benchmark.
 - `grattol_significance_check.csv` records an exploratory two-sided pooled two-proportion z-test for the target-vs-other-Grattol cart-to-purchase comparison. It assumes independent product-sessions and is not user-cluster-adjusted.
 - Historical cart price is available in the event data. The monthly funnel output shows target-pair mean cart prices of 6.16–6.27 versus 6.79–6.90 for other Grattol; currency/unit metadata is unspecified.
+- The seven-day substitution check classifies each eligible cart as same-product purchase, another Grattol product in the category, another product, or no purchase. The target-pair alternative-Grattol share is 8.55% vs 6.07% for other Grattol; only 15/819 target carts switched directly between the two target SKUs. See `reports/substitution_analysis.md`.
+- `grattol_substitution_user_cluster_bootstrap.csv` contains 10,000-resample user-cluster intervals for the four share differences. Per-cart look-forward windows may overlap; these are not exclusive purchase-attribution counts.
 - January pair-level metrics deduplicate users and sessions across both target SKUs. January had 22 eligible target cart product-sessions versus an average 199.25 in the other four months.
 - January other-Grattol view product-sessions were 8,750 versus an average of 7,202.25 in the other four months (+21.5%); storewide event volume was 4,264,752 versus 4,107,022 (+3.8%).
 
