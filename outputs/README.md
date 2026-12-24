@@ -37,6 +37,8 @@ The source ends at **2020-02-29 23:59:59 UTC**. The latest eligible cart/view ti
 - Category `1487580007675986893`: 38,562 eligible carted product-sessions; 10,483 matched purchases (27.18%).
 - Target Grattol SKUs 5885420 and 5885419: 819 eligible cart product-sessions; 156 same-product purchases matched within seven days (19.05%). Other Grattol: 4,825 carts; 1,218 matched purchases (25.24%).
 - Retrospective ranking places SKU 5885420 first and SKU 5885419 second among 21 Grattol SKUs with at least 50 eligible carts, using a leave-one-out volume-weighted peer benchmark.
+- `grattol_significance_check.csv` records an exploratory two-sided pooled two-proportion z-test for the target-vs-other-Grattol cart-to-purchase comparison. It assumes independent product-sessions and is not user-cluster-adjusted.
+- Historical cart price is available in the event data. The monthly funnel output shows target-pair mean cart prices of 6.16–6.27 versus 6.79–6.90 for other Grattol; currency/unit metadata is unspecified.
 - January pair-level metrics deduplicate users and sessions across both target SKUs. January had 22 eligible target cart product-sessions versus an average 199.25 in the other four months.
 - January other-Grattol view product-sessions were 8,750 versus an average of 7,202.25 in the other four months (+21.5%); storewide event volume was 4,264,752 versus 4,107,022 (+3.8%).
 
