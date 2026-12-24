@@ -266,21 +266,28 @@ The RICE score is reach × impact × confidence ÷ effort. The inputs are planni
 
 ## 13. Experiment decision
 
-**No A/B test is approved or has been run.**
+**No A/B test is approved or has been run.** The lead recommendation is to validate the cart-stage hypothesis first; do not jump directly to an experiment.
 
-The earlier proposal used a 5.34% first-view-to-purchase user-level cohort rate to size a test, but that was not the same population or funnel stage as the 19.05% cart-to-purchase metric. The old 20% relative MDE / 7,604-per-arm plan is withdrawn and must not be presented as a valid test design.
+### If testing the primary Cart Clarity Summary
 
-### If testing the pre-cart panel
+First complete 5–8 real shopper interviews/usability sessions and verify that current fulfilment, returns and checkout sources can supply accurate values. No primary interviews were completed for this case study; the Google Form received zero responses.
 
-Because the panel appears on the product page before cart, the proposed primary metric is add-to-cart per eligible unique-user first product-page exposure. Same-product purchase within seven days is a downstream secondary metric. Cart removal and page performance are guardrails; panel-section interactions are diagnostic metrics, not success metrics.
+If the problem is validated and traffic is sufficient:
+- Randomise eligible users at cart stage with persistent user-level assignment.
+- Use seven-day same-product purchase per unique eligible cart user as the primary intent-to-treat metric.
+- Track checkout start, delivery-quote success, returns-summary engagement and purchase latency as secondary diagnostics.
+- Guard against item removal, quote failures, checkout errors, page-performance regressions, cancellations/returns when available, average order value and contribution-margin deterioration.
+- Log eligibility and assignment in both arms; record summary exposure and quote/policy states separately.
 
-The baseline and sample size for this test have not been calculated. They must be recomputed from a stage-matched eligible population and current traffic. User-level assignment must be persistent, exposure logging must include both arms, and the analysis should be intent-to-treat.
+A rough two-proportion calculation for a 20% relative lift from 19.05% to 22.86%, using 5% two-sided alpha and 80% power, gives approximately 1,791 sessions per arm or 3,582 sessions total. At the historical rate of 819 target cart sessions over five months, that would take approximately 21.9 months of acquisition before allowing seven days for outcome maturation. This is an optimistic session-based lower bound. A real test should randomise users, and repeat sessions per user can reduce the number of independent observations and increase the time needed. The historical target traffic does not support proceeding with that test as proposed.
 
-### If testing the cart-to-purchase problem directly
+The old proposal using a 5.34% first-view-to-purchase user-level cohort rate and 7,604 users per arm is withdrawn because it mixed populations and funnel stages.
 
-A direct test of the measured post-cart difference would need an intervention at the cart stage. A rough two-proportion calculation for a 20% relative lift from 19.05% to 22.86%, using 5% two-sided alpha and 80% power, gives approximately 1,791 sessions per arm or 3,582 sessions total.
+### If testing the secondary Product Confidence Panel
 
-At the historical rate of 819 target cart sessions over five months, that would take approximately 21.9 months of acquisition, before allowing seven days for outcome maturation. This is an optimistic session-based lower bound. A real test should randomise users, and repeat sessions per user can reduce the number of independent observations and increase the time needed. The historical target traffic does not support proceeding with that test as proposed.
+The panel appears on the product page before cart, so a stage-aligned test would use add-to-cart per eligible unique-user first product-page exposure as the primary metric. Same-product purchase within seven days is a downstream secondary metric. Cart removal and page performance are guardrails; panel-section interactions are diagnostic, not success metrics.
+
+The baseline and sample size for this separate pre-cart test have not been calculated. They must be recomputed from a stage-matched eligible population and current traffic. Persistent user-level assignment and exposure logging in both arms are required.
 
 ## 14. Technical implementation and repository guide
 
@@ -302,6 +309,7 @@ The main repository areas are:
 | reports/methodology_and_findings.md | Metric definitions and analytical findings |
 | reports/PRD.md | Product requirements and proposed experiment design |
 | reports/decision_memo.md | Product decision, trade-offs and next actions |
+| reports/claim_audit.md | Audit of CV claims against committed repository evidence |
 | reports/research_sources.md | Secondary research sources and their limitations |
 | frontend/ | React/TypeScript interactive prototype source |
 | src/sample_size.py | Illustrative session-based cart-stage sample-size sensitivity calculation; not a final user-level power analysis |
@@ -344,4 +352,4 @@ To reproduce locally, download the five named source CSVs from the source linked
 
 ---
 
-**Bottom line:** the project delivers a reproducible historical funnel analysis with a committed SQLite + pandas runner, a transparent retrospective reason for focusing on two Grattol SKUs, a January activity diagnostic, a pre-cart product-page concept, a separate cart-stage Cart Clarity Summary hypothesis, an interactive demo and a cautious stage-aligned experiment decision. It does not claim a proven root cause, validated customer insight, revenue opportunity, causal uplift, production implementation or experiment result.
+**Bottom line:** the project delivers a historical funnel analysis with a committed SQLite + pandas runner, a transparent retrospective reason for focusing on two Grattol SKUs, a January activity diagnostic, a lead cart-stage Cart Clarity Summary hypothesis to validate, a secondary pre-cart Product Confidence Panel, an interactive concept prototype and a cautious experiment-feasibility decision. It does not claim a proven root cause, validated customer insight, revenue opportunity, causal uplift, production implementation or experiment result.
