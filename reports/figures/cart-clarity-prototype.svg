@@ -17,7 +17,7 @@
 <rect x="136" y="605" width="88" height="126" rx="13" fill="#d3c2b7"/><rect x="158" y="582" width="44" height="36" rx="6" fill="#4c4541"/>
 <text x="250" y="628" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#342f2b">Grattol Product 5885420</text>
 <text x="250" y="658" font-family="Arial,sans-serif" font-size="13" fill="#716a65">Illustrative cart item · no live catalogue data</text>
-<text x="250" y="706" font-family="Arial,sans-serif" font-size="13" fill="#716a65">Price and availability</text><text x="250" y="730" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#9b655b">Unavailable in source dataset</text>
+<text x="250" y="706" font-family="Arial,sans-serif" font-size="13" fill="#716a65">Historical target-pair average cart price</text><text x="250" y="730" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#9b655b">6.23 vs 6.85 other Grattol</text><text x="250" y="758" font-family="Arial,sans-serif" font-size="12" fill="#716a65">Unit/currency unspecified · live price/stock not connected</text>
 <rect x="674" y="570" width="662" height="224" rx="12" fill="#fff" stroke="#ded8d1"/>
 <g font-family="Arial,sans-serif">
 <text x="714" y="612" font-size="14" fill="#716a65">Delivery fee</text><text x="1038" y="612" font-size="14" font-weight="700" fill="#9b655b">Unavailable · postcode + live quote needed</text>
