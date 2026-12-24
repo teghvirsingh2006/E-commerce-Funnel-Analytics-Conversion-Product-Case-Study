@@ -96,6 +96,21 @@ For the headline comparison (156/819 target product-sessions versus 1,218/4,825 
 
 This is an unadjusted test that treats carted product-sessions as independent Bernoulli observations. It does not account for repeat sessions by the same user, and it is not a causal test. Treat it as an exploratory indication of a difference, not confirmatory user-level significance. A user-clustered bootstrap or a deduplicated user-level sensitivity analysis would be needed before stronger inferential language.
 
+## Seven-day substitution check
+
+The substitution analysis uses the same eligible Grattol carted product-session cohort: 819 carts for SKUs 5885420 and 5885419, and 4,825 carts for other Grattol products in category `1487580005092295511`. Each cart is classified from purchases by the same user in its own next-seven-day window, including later sessions. Outcome precedence is same product; otherwise another Grattol product in the same category; otherwise another product; otherwise no purchase. The two target SKUs remain separate product IDs, so a purchase of the other target SKU is classified as another Grattol product.
+
+| Outcome | Target SKUs | Other Grattol |
+|---|---:|---:|
+| Same product | 160 / 819 = 19.54% | 1,257 / 4,825 = 26.05% |
+| Another Grattol product in same category | 70 / 819 = 8.55% | 293 / 4,825 = 6.07% |
+| Other product | 104 / 819 = 12.70% | 532 / 4,825 = 11.03% |
+| Bought nothing | 485 / 819 = 59.22% | 2,743 / 4,825 = 56.85% |
+
+The target carts' alternative-Grattol share is 2.47 pp higher. A 10,000-resample user-cluster bootstrap gives a 95% interval of +0.52 to +4.60 pp for that difference. The bought-nothing difference is +2.37 pp, with a user-cluster bootstrap interval of −1.48 to +6.10 pp. Direct switching between the two target SKUs occurred in 15/819 target carts (1.83%): 5 from 5885419 to 5885420 and 10 from 5885420 to 5885419.
+
+**Attribution distinction:** the substitution check assigns an outcome per cart's own look-forward window. Windows can overlap, so one purchase may appear in more than one cart window. This is why the same-product outcome count is 160/819 here, versus 156/819 in the main funnel, which assigns each purchase once to the latest eligible preceding same-user/same-product cart. Do not interchange the two rates. The modest increase in other-Grattol purchases does not show that target-pair switching explains most of the gap; Cart Clarity remains a hypothesis to validate, with comparison/variant-selection a competing question for shopper research. See [the substitution analysis](substitution_analysis.md) for definitions and output files.
+
 ## Why these two products? Retrospective all-SKU ranking
 
 A retrospective ranking of all Grattol SKUs in category `1487580005092295511`, including products with at least 50 eligible carted product-sessions, uses a leave-one-out, volume-weighted peer conversion rate. The score is the positive conversion gap to peers multiplied by that SKU's eligible cart volume.
