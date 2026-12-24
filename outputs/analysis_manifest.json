@@ -21,7 +21,9 @@
     "src/reproduce_analysis.py performs chunked pandas ingestion and SQLite attribution; a fresh clean-machine ingestion should be run after downloading all five source files.",
     "SQLite implementation mirrors repository DuckDB query logic; current DuckDB SQL files were not executed natively in this run.",
     "The output tables reflect all five monthly source files with seven days of follow-up.",
-    "The significance output is a pooled two-proportion product-session test and is not user-cluster adjusted."
+    "The significance output is a pooled two-proportion product-session test and is not user-cluster adjusted.",
+    "The substitution analysis classifies each eligible Grattol cart from same-user purchases in its own following seven-day window; overlapping windows can show the same purchase for multiple carts.",
+    "Substitution share uncertainty uses 10000 user-cluster bootstrap resamples; the two target SKUs are treated as separate products."
   ],
   "total_events": 20692840,
   "monthly": {
@@ -74,7 +76,10 @@
     "january_diagnostic_by_month",
     "target_pair_monthly_raw_activity",
     "january_target_pair_comparison",
-    "storewide_monthly_event_volume"
+    "storewide_monthly_event_volume",
+    "grattol_substitution_summary",
+    "grattol_target_sku_switches",
+    "grattol_substitution_user_cluster_bootstrap"
   ],
   "purchase_events": 1287007
 }
