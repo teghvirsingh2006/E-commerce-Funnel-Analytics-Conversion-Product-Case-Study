@@ -20,7 +20,8 @@
     "The committed output writer was replayed against the prepared SQLite analysis database; nine pre-existing core output tables matched their committed CSVs exactly.",
     "src/reproduce_analysis.py performs chunked pandas ingestion and SQLite attribution; a fresh clean-machine ingestion should be run after downloading all five source files.",
     "SQLite implementation mirrors repository DuckDB query logic; current DuckDB SQL files were not executed natively in this run.",
-    "The output tables reflect all five monthly source files with seven days of follow-up."
+    "The output tables reflect all five monthly source files with seven days of follow-up.",
+    "The significance output is a pooled two-proportion product-session test and is not user-cluster adjusted."
   ],
   "total_events": 20692840,
   "monthly": {
@@ -65,6 +66,7 @@
     "dataset_quality_summary",
     "category_7d_attribution",
     "grattol_funnel_comparison",
+    "grattol_significance_check",
     "grattol_monthly_funnel",
     "grattol_product_selection_ranking",
     "grattol_first_view_cohort",
