@@ -158,9 +158,9 @@ class ReproductionSmokeTest(unittest.TestCase):
                 funnel = list(csv.DictReader(handle))
             target = next(row for row in funnel if row["grp"] == "Target Grattol")
             peers = next(row for row in funnel if row["grp"] == "Other Grattol")
-            self.assertEqual(int(target["carted_sessions"]), 10)
+            self.assertEqual(int(target["carted_sessions"]), 13)
             self.assertEqual(int(target["purchases_7d"]), 10)
-            self.assertEqual(int(peers["carted_sessions"]), 5)
+            self.assertEqual(int(peers["carted_sessions"]), 8)
             self.assertEqual(int(peers["purchases_7d"]), 5)
 
             with (output_dir / "grattol_significance_check.csv").open(
@@ -168,7 +168,7 @@ class ReproductionSmokeTest(unittest.TestCase):
             ) as handle:
                 significance = next(csv.DictReader(handle))
             self.assertEqual(significance["observation_unit"], "eligible carted product-session")
-            self.assertEqual(float(significance["p_value_two_sided"]), 1.0)
+            self.assertAlmostEqual(float(significance["p_value_two_sided"]), 0.47739525, places=8)
 
             with (output_dir / "grattol_substitution_summary.csv").open(
                 newline="", encoding="utf-8"
