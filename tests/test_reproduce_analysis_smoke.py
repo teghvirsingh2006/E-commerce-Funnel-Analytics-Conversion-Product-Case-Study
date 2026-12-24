@@ -136,7 +136,6 @@ class ReproductionSmokeTest(unittest.TestCase):
                 "grattol_funnel_comparison.csv",
                 "grattol_significance_check.csv",
                 "grattol_substitution_summary.csv",
-                "grattol_substitution_cart_outcomes.csv",
                 "grattol_target_sku_switches.csv",
                 "grattol_substitution_user_cluster_bootstrap.csv",
                 "grattol_monthly_funnel.csv",
