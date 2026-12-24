@@ -1,0 +1,9 @@
+cart_group,outcome,cart_count,eligible_carts,share_pct
+"Target Grattol SKUs",same_product,160,819,19.54
+"Target Grattol SKUs",another_grattol_same_category,70,819,8.55
+"Target Grattol SKUs",other_product,104,819,12.70
+"Target Grattol SKUs",bought_nothing,485,819,59.22
+"Other Grattol",same_product,1257,4825,26.05
+"Other Grattol",another_grattol_same_category,293,4825,6.07
+"Other Grattol",other_product,532,4825,11.03
+"Other Grattol",bought_nothing,2743,4825,56.85
