@@ -626,11 +626,6 @@ def write_outputs(
         })
     substitution_user_cluster_bootstrap = pd.DataFrame(bootstrap_rows)
 
-    # Remove pseudonymous user IDs from the committed cart-level output.
-    substitution_cart_outcomes_export = substitution_cart_outcomes.drop(
-        columns=["user_id"]
-    )
-
     monthly_grattol = pd.read_sql_query("""
         WITH vs AS (
           SELECT substr(view_time,1,7) month,
@@ -941,7 +936,6 @@ def write_outputs(
         "grattol_funnel_comparison": grattol,
         "grattol_significance_check": significance_check,
         "grattol_substitution_summary": substitution_summary,
-        "grattol_substitution_cart_outcomes": substitution_cart_outcomes_export,
         "grattol_target_sku_switches": target_sku_switches,
         "grattol_substitution_user_cluster_bootstrap": substitution_user_cluster_bootstrap,
         "grattol_monthly_funnel": monthly_grattol,
