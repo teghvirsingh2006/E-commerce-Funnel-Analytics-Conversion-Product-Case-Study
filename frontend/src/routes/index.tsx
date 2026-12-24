@@ -8,7 +8,7 @@ import { PRODUCT_IDS, prototypeReducer, type ProductId } from '@/lib/prototype';
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
     { title: 'Grattol Cart Clarity Summary | Interactive case study' },
-    { name: 'description', content: 'An honest, interactive product confidence concept. Explore two Grattol products, historical evidence, and simulated prototype events.' },
+    { name: 'description', content: 'An interactive Cart Clarity product concept, historical Grattol funnel evidence, and simulated prototype events.' },
     { property: 'og:title', content: 'Grattol Cart Clarity Summary' },
     { property: 'og:description', content: 'A premium editorial product-page prototype. A hypothesis to test, not a claim of results.' },
     { property: 'og:type', content: 'website' },
@@ -155,7 +155,7 @@ function ProductPage() {
           <p className="product-id">Product ID: {product} <span>•</span> Brand: Grattol</p>
           <p className="product-intro">This page demonstrates the secondary pre-cart Product Confidence Panel. The primary case-study recommendation is the Cart Clarity Summary above.</p>
           <div className="product-switcher"><div className="small-label">EXPLORE THE TWO TARGET PRODUCTS</div><div className="switch-options" role="group" aria-label="Product switcher">{PRODUCT_IDS.map((id, index) => <button key={id} aria-pressed={product === id} onClick={() => switchProduct(id)} className={product === id ? 'selected' : ''}><span className={`mini-bottle mini-${index}`} aria-hidden="true" /><span>Product {id}</span>{product === id && <Check size={14} />}</button>)}</div></div>
-          <div className="price-note"><span>Price & availability</span><span>Not available in this dataset</span></div>
+          <div className="price-note"><span>Historical price field</span><span>Present in REES46 events</span></div><p className="price-source-note">Current catalogue price and stock are not connected to this prototype. See Research &amp; evidence for the historical price comparison; the dataset does not specify currency or unit.</p>
           <div className="purchase-controls"><button disabled={!ready} className="add-button" onClick={() => { dispatch({ type: 'add', productId: product }); log('add_to_cart_clicked'); setNotice(`Product ${product} added to your prototype bag.`); }}><ShoppingBag size={18} /> Add to cart <ArrowRight size={18} /></button><button className={`save-button ${saved ? 'is-saved' : ''}`} aria-pressed={saved} onClick={() => { dispatch({ type: 'save', productId: product }); log('save_product_clicked', { saved: !saved }); setNotice(saved ? 'Removed from saved products.' : `Product ${product} saved in this prototype.`); }}><Heart size={18} fill={saved ? 'currentColor' : 'none'} />{saved ? 'Saved' : 'Save'}</button></div>
           <div className="prototype-disclaimer"><span className="status-dot" /> Prototype actions only. No real orders or payments.</div>
           <div className="action-notice" role="status" aria-live="polite">{notice}</div>
