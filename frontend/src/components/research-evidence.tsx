@@ -1,6 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import prd from '../../docs/PRD.md?raw';
+import prd from '../../../reports/PRD.md?raw';
 
 type DocumentView = 'full' | 'memo' | 'rice';
 const documentSections = {
@@ -45,6 +45,17 @@ export function ResearchEvidence({ onReadPrd, onDecisionMemo, onRice }: { onRead
         <tr><th scope="row">Cart removal</th><td>23.69%</td><td>21.95%</td></tr>
       </tbody></table></div>
       <p>Gap-closure scenario: closing the full 6.19 percentage-point gap on 819 historical target carts corresponds to approximately 51 additional matched purchases over five months. This is not a forecast, recoverable-sales estimate, or expected Product Confidence Panel effect.</p>
+      <h4>Historical price comparison</h4>
+      <div className="evidence-table"><table><caption>Average cart price from the historical REES46 price field · unit/currency unspecified</caption><thead><tr><th scope="col">Month</th><th scope="col">Target pair</th><th scope="col">Other Grattol</th></tr></thead><tbody>
+        <tr><th scope="row">2019-10</th><td>6.27</td><td>6.90</td></tr>
+        <tr><th scope="row">2019-11</th><td>6.16</td><td>6.79</td></tr>
+        <tr><th scope="row">2019-12</th><td>6.27</td><td>6.79</td></tr>
+        <tr><th scope="row">2020-01</th><td>6.27</td><td>6.86</td></tr>
+        <tr><th scope="row">2020-02</th><td>6.27</td><td>6.90</td></tr>
+      </tbody></table></div>
+      <p>Overall average cart price: 6.23 for the target pair vs 6.85 for other Grattol (about 9.1% lower). The individual target-SKU monthly raw cart-event price averages were approximately 6.17–6.27 for 5885419 and 6.14–6.27 for 5885420. The target pair was not more expensive on this descriptive measure, and no material price increase appears over the five months. The other-Grattol mean mixes many SKUs, so this is not a matched price comparison or causal price analysis. Live catalogue price and stock are not connected to the prototype.</p>
+      <h4>Exploratory significance check</h4>
+      <p>For 156/819 target cart product-sessions vs 1,218/4,825 other-Grattol product-sessions, a two-sided pooled two-proportion z-test gives z = −3.82 and p = 0.00013. The approximate 95% Wald interval for target minus other-Grattol conversion is −9.15 to −3.24 percentage points. This assumes independent product-sessions and is not user-cluster-adjusted; repeat sessions may make the test overconfident. It is not a causal test.</p>
       <p>Target conversion was lower in all five observed months, but January is distinctive: qualified target carts fell to 22 while target views also collapsed. The January diagnostic below compares raw events and product-session measures against other Grattol and storewide activity.</p>
       <h4>Retrospective selection rationale</h4><p>All Grattol products in category 1487580005092295511 with at least 50 eligible carts were scored by positive conversion gap to a leave-one-out, volume-weighted peer baseline × cart volume. Among 21 eligible products, rank #1 is 5885420 (523 carts, 19.31% vs 24.96% peers, gap-close score 29.5); rank #2 is 5885419 (296 carts, 18.58% vs 24.75% peers, score 18.3); rank #3 is 5885417 (score 5.8). These are retrospective scenario scores, not measured uplift or proof of the original selection process. Reproduction mirrors <code>sql/05_grattol_product_selection_ranking.sql</code>.</p><h4>January exposure/activity diagnosis</h4><p>January target-pair activity declined: raw view events 588 vs other-month mean 2,350 (−75%); raw cart events 135 vs 1,238.5 (−89%); view product-sessions 489 vs 1,817.75 (−73%); eligible carts 22 vs 199.25 (−89%); deduplicated target-pair viewers 365 vs 1,484.5 (−75.4%), view sessions 457 vs 1,826 (−75.0%), cart users 116 vs 915.75 (−87.3%), and cart sessions 118 vs 985 (−88.0%). Other Grattol January view product-sessions were 8,750 (+21.5% vs other-month average), while storewide events were 4.26m (+3.8%). February remained below earlier months, with 87 target carts.</p><p>This supports a target-SKU-specific exposure/activity decline, not a platform-wide outage. Views also fell, so cart-only tracking loss is not the strongest explanation. Stock/availability, merchandising visibility/demand, catalog changes and SKU-specific instrumentation remain possible. REES46 has no stock snapshots, placement history, catalog-change log or event-health logs: do not claim a stockout or rule out SKU-specific tracking. No causal conclusion, A/B test approval, experiment result, launch or completed primary interviews is claimed. Reproduction mirrors <code>sql/06_january_diagnostic.sql</code>.</p><h4>Broad opportunity is category-level</h4>
       <ul><li><span className="research-id">1487580005092295511</span>: 38,523 carted product-sessions; 10,336 matched purchases; 28,187 unmatched within 7 days; 26.83% matched purchase rate.</li><li><span className="research-id">1487580007675986893</span>: 38,562 carted product-sessions; 10,483 matched purchases; 28,079 unmatched; 27.18% matched rate.</li></ul>
