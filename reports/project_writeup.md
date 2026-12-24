@@ -249,20 +249,11 @@ No primary shopper interviews were completed. The Google Form received zero resp
 
 ## 12. Prioritisation: RICE as a directional tool
 
-The PRD compares the panel with a targeted discount, personalised recommendations and checkout redesign using illustrative RICE assumptions.
+The PRD retains the earlier illustrative RICE comparison for a Product Confidence Panel, a targeted discount and personalised recommendations. The panel's approximate score is 1,471 using assumed reach, impact, confidence and effort; it is not a validated business case.
 
-The three-month reach assumption is calculated as 21,018 historical first-view users divided by five months and multiplied by three months, giving approximately 12,611 users. It is a historical extrapolation, not a forecast of current traffic.
+**This score does not make the panel the lead recommendation.** The Cart Clarity Summary is prioritised for validation because it is aligned to the observed post-cart funnel stage. It is deliberately **not scored**: the historical data has no cart-page reach, delivery/returns evidence or completed primary research from which to estimate reach, impact, confidence or effort responsibly.
 
-The base assumptions are:
-- Product Confidence Panel: impact 0.5, confidence 35%, effort 1.5 cross-functional person-months; score approximately 1,471.
-- Cart Clarity Summary: not scored (reach, impact, confidence and effort are not yet supported by cart-stage source data or shopper validation).
-- Targeted discount: impact 0.5, confidence 20%, effort 1.5 person-months; score approximately 841.
-- Personalised recommendations: impact 0.25, confidence 15%, effort 3.0 person-months; score approximately 158.
-- Checkout redesign: not scored because the available analysis does not establish checkout-stage exposure or a checkout-specific problem.
-
-The Cart Clarity Summary is kept outside the numerical RICE ranking until delivery/returns data sources and shopper evidence can support its reach, impact, confidence and effort assumptions.
-
-The RICE score is reach × impact × confidence ÷ effort. The inputs are planning assumptions, not validated estimates, and sensitivity scenarios show that the ranking can change. RICE is used to structure a discussion, not to prove that the panel is the correct intervention.
+RICE should not be used to compare a scored pre-cart idea against an unscored cart-stage idea as if the result were objective. The next decision is to validate the cart-stage user problem and operational dependencies, then reassess scope, effort and reach. The numeric scores for the other options remain directional planning assumptions only; sensitivity scenarios can reverse their order.
 
 ## 13. Experiment decision
 
@@ -343,12 +334,13 @@ To reproduce locally, download the five named source CSVs from the source linked
 
 ## 16. Recommended next work
 
-1. Run the native DuckDB validation script against the five source CSVs and investigate any row-level mismatch against the committed SQLite/pandas outputs.
-2. Conduct 5–8 real interviews with online cosmetics shoppers; document actual responses without extrapolating beyond the sample.
-3. Investigate current inventory/availability, listing placement, catalogue changes and SKU-specific event instrumentation before assigning a cause to the January decline or historical conversion gap.
-4. Validate which catalogue, review, seller, fulfilment and policy fields can be sourced authoritatively. Keep unsupported fields unavailable.
-5. If a real product team wants to test the pre-cart panel, first reproduce an add-to-cart baseline on current eligible unique-user traffic, validate event instrumentation and calculate a new power plan.
-6. Do not run a direct cart-stage test on the historical target traffic assumptions; revisit only if current traffic is materially higher or the intervention and eligible population change.
+1. Conduct 5–8 real interviews/usability sessions with online cosmetics shoppers focused on post-cart uncertainty. Record actual responses; do not infer findings from the zero-response Google Form.
+2. Audit current fulfilment quote, returns-policy and checkout-total sources with the responsible operational owners. Confirm freshness, item-level policy handling, error states and reconciliation.
+3. Establish current eligible target-SKU cart traffic and unique-user volumes. Decide whether a two-SKU test is feasible or whether validation should broaden to a justified population.
+4. Decide whether the evidence supports building Cart Clarity, testing another intervention or making no change. Only then write the final experiment/power plan.
+5. Run the native DuckDB validation script against the five source CSVs and compare row-level results with the committed SQLite/pandas outputs.
+6. Investigate inventory/availability, listing placement, catalogue changes and SKU-specific instrumentation before assigning a cause to the January activity decline.
+7. Keep the Product Confidence Panel as a separate secondary pre-cart idea. If pursued, reproduce a stage-matched add-to-cart baseline using current eligible unique users.
 
 ---
 
