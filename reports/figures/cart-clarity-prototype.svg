@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="980" viewBox="0 0 1440 980">
+<rect width="1440" height="980" fill="#f8f6f2"/>
+<rect x="0" y="0" width="1440" height="42" fill="#eee9e3"/>
+<circle cx="38" cy="21" r="5" fill="#9b655b"/><text x="56" y="26" font-family="Arial,sans-serif" font-size="12" fill="#716a65">CONCEPT PROTOTYPE · NOT A LIVE STORE</text>
+<text x="64" y="111" font-family="Georgia,serif" font-size="48" fill="#342f2b">grattol</text>
+<text x="1160" y="96" font-family="Arial,sans-serif" font-size="13" fill="#716a65">CART CLARITY / CASE STUDY</text>
+<line x1="64" y1="137" x2="1376" y2="137" stroke="#ded8d1"/>
+<text x="64" y="194" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#9b655b" font-weight="700">PRIMARY CONCEPT · CART STAGE</text>
+<text x="64" y="254" font-family="Georgia,serif" font-size="52" fill="#342f2b">Know the terms before</text>
+<text x="64" y="310" font-family="Georgia,serif" font-size="52" font-style="italic" fill="#9b655b">you continue to checkout.</text>
+<text x="64" y="360" font-family="Arial,sans-serif" font-size="17" fill="#716a65">A cart-stage hypothesis for delivery cost, timing, return eligibility and total clarity.</text>
+<text x="64" y="390" font-family="Arial,sans-serif" font-size="14" fill="#716a65">This is a testable idea, not a proven explanation of the historical conversion gap.</text>
+<rect x="64" y="438" width="1312" height="420" rx="18" fill="#fff" stroke="#ded8d1"/>
+<text x="104" y="492" font-family="Arial,sans-serif" font-size="12" letter-spacing="1.8" font-weight="700" fill="#9b655b">CART CLARITY SUMMARY</text>
+<text x="104" y="534" font-family="Georgia,serif" font-size="30" fill="#342f2b">Your bag, with the important details upfront.</text>
+<rect x="104" y="570" width="530" height="224" rx="12" fill="#f8f6f2"/>
+<rect x="136" y="605" width="88" height="126" rx="13" fill="#d3c2b7"/><rect x="158" y="582" width="44" height="36" rx="6" fill="#4c4541"/>
+<text x="250" y="628" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#342f2b">Grattol Product 5885420</text>
+<text x="250" y="658" font-family="Arial,sans-serif" font-size="13" fill="#716a65">Illustrative cart item · no live catalogue data</text>
+<text x="250" y="706" font-family="Arial,sans-serif" font-size="13" fill="#716a65">Price and availability</text><text x="250" y="730" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#9b655b">Unavailable in source dataset</text>
+<rect x="674" y="570" width="662" height="224" rx="12" fill="#fff" stroke="#ded8d1"/>
+<g font-family="Arial,sans-serif">
+<text x="714" y="612" font-size="14" fill="#716a65">Delivery fee</text><text x="1038" y="612" font-size="14" font-weight="700" fill="#9b655b">Unavailable · postcode + live quote needed</text>
+<line x1="714" y1="630" x2="1294" y2="630" stroke="#e6e0da"/>
+<text x="714" y="663" font-size="14" fill="#716a65">Delivery estimate</text><text x="1038" y="663" font-size="14" font-weight="700" fill="#9b655b">Unavailable · no fulfilment feed</text>
+<line x1="714" y1="681" x2="1294" y2="681" stroke="#e6e0da"/>
+<text x="714" y="714" font-size="14" fill="#716a65">Returns eligibility</text><text x="1038" y="714" font-size="14" font-weight="700" fill="#9b655b">Unavailable · no approved policy source</text>
+<line x1="714" y1="732" x2="1294" y2="732" stroke="#e6e0da"/>
+<text x="714" y="765" font-size="14" fill="#716a65">Payable total</text><text x="1038" y="765" font-size="14" font-weight="700" fill="#9b655b">Not calculated · checkout not connected</text>
+</g>
+<rect x="104" y="815" width="272" height="42" rx="7" fill="#4b3937"/><text x="240" y="842" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">OPEN INTERACTIVE CART CONCEPT</text>
+<text x="404" y="841" font-family="Arial,sans-serif" font-size="12" fill="#716a65">Simulated interaction · no checkout/payment integration</text>
+<text x="64" y="917" font-family="Arial,sans-serif" font-size="12" letter-spacing="1.4" font-weight="700" fill="#9b655b">SECONDARY CONCEPT · PRE-CART</text>
+<text x="64" y="948" font-family="Arial,sans-serif" font-size="18" fill="#342f2b">Product Confidence Panel: specifications, verified reviews and seller information, if source-backed.</text>
+</svg>
