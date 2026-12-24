@@ -50,6 +50,7 @@ The prototype is frontend-only. Cart, save and event-log interactions use local 
 - [End-to-end project walkthrough](reports/project_writeup.md)
 - [Methodology and findings](reports/methodology_and_findings.md)
 - [Reproduction audit](reports/reproduction_audit.md)
+- [Seven-day substitution analysis](reports/substitution_analysis.md)
 - [Analysis outputs](outputs/README.md)
 - Reproduction code: `src/reproduce_analysis.py`
 - SQL definitions: `sql/`
