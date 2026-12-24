@@ -39,6 +39,7 @@ The prototype is frontend-only. Cart, save and event-log interactions use local 
 - 20.69M events, 1.64M users, 4.54M sessions and 54,571 products.
 - Seven-day same-user/same-product purchase attribution with cross-session matching and one-cart/one-purchase safeguards.
 - A retrospective ranking of 21 eligible Grattol SKUs; the two target products rank #1 and #2 under the documented peer-gap score.
+- A seven-day substitution check: 8.55% of target carts were followed by another Grattol purchase in the category vs 6.07% for other Grattol; direct switches between the two target SKUs occurred in 15/819 target carts.
 - A January 2020 target-SKU exposure/activity diagnostic against other Grattol and storewide activity.
 - A PRD, decision memo, instrumentation plan, experiment feasibility analysis and interactive React/TypeScript concept.
 
