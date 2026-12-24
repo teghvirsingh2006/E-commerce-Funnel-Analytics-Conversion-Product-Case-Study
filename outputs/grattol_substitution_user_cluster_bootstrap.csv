@@ -1,0 +1,5 @@
+outcome,target_share_pct,other_grattol_share_pct,target_minus_other_pp,user_cluster_bootstrap_95_ci_low_pp,user_cluster_bootstrap_95_ci_high_pp,bootstrap_resamples,cluster_unit
+same_product,19.54,26.05,-6.52,-9.62,-3.35,10000,user_id
+another_grattol_same_category,8.55,6.07,2.47,0.52,4.60,10000,user_id
+other_product,12.70,11.03,1.67,-0.80,4.24,10000,user_id
+bought_nothing,59.22,56.85,2.37,-1.48,6.10,10000,user_id
