@@ -71,7 +71,6 @@ def load_sources(
             purchase_id INTEGER PRIMARY KEY,
             user_id TEXT,
             product_id TEXT,
-            category_id TEXT,
             purchase_time TEXT NOT NULL
         );
     """)
@@ -85,7 +84,7 @@ def load_sources(
     max_time = ""
 
     insert_events = "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?)"
-    insert_purchases = "INSERT INTO purchases_all VALUES (?,?,?,?,?)"
+    insert_purchases = "INSERT INTO purchases_all VALUES (?,?,?,?)"
 
     try:
         for month in MONTHS:
@@ -144,16 +143,15 @@ def load_sources(
                 purchases = chunk[chunk["event_type"] == "purchase"]
                 if not purchases.empty:
                     rows = []
-                    for row in purchases[["user_id", "product_id", "category_id", "event_time"]].itertuples(
+                    for row in purchases[["user_id", "product_id", "event_time"]].itertuples(
                         index=False, name=None
                     ):
-                        user_id, product_id_, category_id_, event_time = row
+                        user_id, product_id_, event_time = row
                         purchase_id += 1
                         rows.append((
                             purchase_id,
                             user_id or None,
                             product_id_ or None,
-                            category_id_ or None,
                             event_time[:19],
                         ))
                     con.executemany(insert_purchases, rows)
@@ -485,10 +483,9 @@ def write_outputs(
                 FROM purchases_all p
                 JOIN grattol_products gp
                   ON gp.product_id=p.product_id
-                 AND gp.category_id=p.category_id
+                 AND gp.category_id=c.category_id
                 WHERE p.user_id=c.user_id
                   AND p.product_id<>c.product_id
-                  AND p.category_id=c.category_id
                   AND p.purchase_time>c.cart_time
                   AND p.purchase_time<=datetime(c.cart_time,'+7 days')
               ) THEN 'another_grattol_same_category'
