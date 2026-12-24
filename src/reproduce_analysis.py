@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sqlite3
 import sys
 from collections import Counter
@@ -417,6 +418,44 @@ def write_outputs(
         ORDER BY grp
     """, con, params=(cutoff,))
 
+    # Exploratory pooled two-proportion check. The observation unit is a
+    # carted product-session, so this assumes independent sessions and does
+    # not adjust for repeat sessions by the same user.
+    group_metrics = grattol.set_index("grp")
+    target_n = int(group_metrics.loc["Target Grattol", "carted_sessions"])
+    target_x = int(group_metrics.loc["Target Grattol", "purchases_7d"])
+    peer_n = int(group_metrics.loc["Other Grattol", "carted_sessions"])
+    peer_x = int(group_metrics.loc["Other Grattol", "purchases_7d"])
+    target_rate = target_x / target_n
+    peer_rate = peer_x / peer_n
+    rate_difference = target_rate - peer_rate
+    pooled_rate = (target_x + peer_x) / (target_n + peer_n)
+    pooled_se = math.sqrt(
+        pooled_rate * (1.0 - pooled_rate) * (1.0 / target_n + 1.0 / peer_n)
+    )
+    z_stat = rate_difference / pooled_se if pooled_se else 0.0
+    p_value = math.erfc(abs(z_stat) / math.sqrt(2.0))
+    unpooled_se = math.sqrt(
+        target_rate * (1.0 - target_rate) / target_n
+        + peer_rate * (1.0 - peer_rate) / peer_n
+    )
+    significance_check = pd.DataFrame([{
+        "method": "Two-sided pooled two-proportion z-test",
+        "observation_unit": "eligible carted product-session",
+        "target_purchases": target_x,
+        "target_carted_sessions": target_n,
+        "target_rate_pct": round(100.0 * target_rate, 4),
+        "other_grattol_purchases": peer_x,
+        "other_grattol_carted_sessions": peer_n,
+        "other_grattol_rate_pct": round(100.0 * peer_rate, 4),
+        "target_minus_other_pp": round(100.0 * rate_difference, 4),
+        "z_statistic": round(z_stat, 4),
+        "p_value_two_sided": round(p_value, 8),
+        "wald_95_ci_difference_low_pp": round(100.0 * (rate_difference - 1.96 * unpooled_se), 4),
+        "wald_95_ci_difference_high_pp": round(100.0 * (rate_difference + 1.96 * unpooled_se), 4),
+        "assumption": "Independent product-sessions; not user-cluster adjusted.",
+    }])
+
     monthly_grattol = pd.read_sql_query("""
         WITH vs AS (
           SELECT substr(view_time,1,7) month,
@@ -725,6 +764,7 @@ def write_outputs(
         "dataset_quality_summary": quality,
         "category_7d_attribution": category,
         "grattol_funnel_comparison": grattol,
+        "grattol_significance_check": significance_check,
         "grattol_monthly_funnel": monthly_grattol,
         "grattol_product_selection_ranking": ranking,
         "grattol_first_view_cohort": first_view_cohort,
