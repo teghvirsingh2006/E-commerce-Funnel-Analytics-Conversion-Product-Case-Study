@@ -26,7 +26,7 @@ The packaging validation replayed the script's output-writing path against the p
 
 ### Smoke-test coverage
 
-A standard-library `unittest` smoke test is committed at `tests/test_reproduce_analysis_smoke.py`. It creates five tiny synthetic monthly CSVs, runs `src/reproduce_analysis.py` end-to-end, checks that all 12 expected CSV tables and the manifest are written, and verifies a small known cart/purchase count. Run it with:
+A standard-library `unittest` smoke test is committed at `tests/test_reproduce_analysis_smoke.py`. It creates five tiny synthetic monthly CSVs, runs `src/reproduce_analysis.py` end-to-end, checks that all 13 expected CSV tables and the manifest are written, and verifies a small known cart/purchase count. Run it with:
 
 ```bash
 python -m unittest discover -s tests
@@ -73,6 +73,28 @@ These figures reproduce the previously reported category totals exactly.
 | Average cart price (currency/unit unspecified) | 6.23 | 6.85 |
 
 The reported conversion gap is **6.19 percentage points**. Closing the full gap on 819 historical target carts would correspond to roughly **51 additional matched purchases over five months**. This is a gap-closure scenario only, not a forecast, recoverable-demand estimate or expected effect of the panel.
+
+### Historical price comparison
+
+The source event table includes a `price` column. The monthly funnel output aggregates cart-event price to a cart product-session average and then reports the group mean:
+
+| Month | Target pair avg. cart price | Other Grattol avg. cart price | Target minus peers |
+|---|---:|---:|---:|
+| 2019-10 | 6.27 | 6.90 | −0.63 |
+| 2019-11 | 6.16 | 6.79 | −0.63 |
+| 2019-12 | 6.27 | 6.79 | −0.52 |
+| 2020-01 | 6.27 | 6.86 | −0.59 |
+| 2020-02 | 6.27 | 6.90 | −0.63 |
+
+At the individual-SKU/raw-cart-event level, the average recorded price for SKU 5885419 ranged from about 6.17 to 6.27 across the five months; SKU 5885420 ranged from about 6.14 to 6.27. There is no material upward price movement in these event averages during the period.
+
+The target pair was approximately 9.1% lower than the broad other-Grattol average over the full period. The peer group contains a mix of products, however, so this is not a matched price comparison or a causal price-elasticity analysis. The dataset provides no currency/unit metadata; do not append a currency symbol or interpret these numbers as current catalogue prices.
+
+### Exploratory significance check
+
+For the headline comparison (156/819 target product-sessions versus 1,218/4,825 other-Grattol product-sessions), the two-sided pooled two-proportion z-test gives **z = −3.82, p = 0.00013**. The approximate 95% Wald confidence interval for the target-minus-peer rate difference is **−9.15 to −3.24 percentage points**.
+
+This is an unadjusted test that treats carted product-sessions as independent Bernoulli observations. It does not account for repeat sessions by the same user, and it is not a causal test. Treat it as an exploratory indication of a difference, not confirmatory user-level significance. A user-clustered bootstrap or a deduplicated user-level sensitivity analysis would be needed before stronger inferential language.
 
 ## Why these two products? Retrospective all-SKU ranking
 
