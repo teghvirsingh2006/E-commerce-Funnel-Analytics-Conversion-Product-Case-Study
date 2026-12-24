@@ -15,6 +15,8 @@ import argparse
 import json
 import math
 import sqlite3
+
+import numpy as np
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -69,6 +71,7 @@ def load_sources(
             purchase_id INTEGER PRIMARY KEY,
             user_id TEXT,
             product_id TEXT,
+            category_id TEXT,
             purchase_time TEXT NOT NULL
         );
     """)
@@ -82,7 +85,7 @@ def load_sources(
     max_time = ""
 
     insert_events = "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?)"
-    insert_purchases = "INSERT INTO purchases_all VALUES (?,?,?,?)"
+    insert_purchases = "INSERT INTO purchases_all VALUES (?,?,?,?,?)"
 
     try:
         for month in MONTHS:
@@ -141,15 +144,16 @@ def load_sources(
                 purchases = chunk[chunk["event_type"] == "purchase"]
                 if not purchases.empty:
                     rows = []
-                    for row in purchases[["user_id", "product_id", "event_time"]].itertuples(
+                    for row in purchases[["user_id", "product_id", "category_id", "event_time"]].itertuples(
                         index=False, name=None
                     ):
-                        user_id, product_id_, event_time = row
+                        user_id, product_id_, category_id_, event_time = row
                         purchase_id += 1
                         rows.append((
                             purchase_id,
                             user_id or None,
                             product_id_ or None,
+                            category_id_ or None,
                             event_time[:19],
                         ))
                     con.executemany(insert_purchases, rows)
@@ -455,6 +459,180 @@ def write_outputs(
         "wald_95_ci_difference_high_pp": round(100.0 * (rate_difference + 1.96 * unpooled_se), 4),
         "assumption": "Independent product-sessions; not user-cluster adjusted.",
     }])
+
+    # Classify each eligible Grattol cart by what the same user purchased
+    # in that cart's own seven-day look-forward window. A purchase may be
+    # visible in more than one overlapping cart window; this is a per-cart
+    # outcome label, not exclusive purchase-to-cart attribution.
+    substitution_cart_outcomes = pd.read_sql_query("""
+        SELECT
+            c.cart_id,
+            c.user_id,
+            c.product_id,
+            c.cart_time,
+            CASE WHEN c.product_id IN ('5885420','5885419')
+                 THEN 'Target Grattol SKUs' ELSE 'Other Grattol' END cart_group,
+            CASE
+              WHEN EXISTS (
+                SELECT 1 FROM purchases_all p
+                WHERE p.user_id=c.user_id
+                  AND p.product_id=c.product_id
+                  AND p.purchase_time>c.cart_time
+                  AND p.purchase_time<=datetime(c.cart_time,'+7 days')
+              ) THEN 'same_product'
+              WHEN EXISTS (
+                SELECT 1
+                FROM purchases_all p
+                JOIN grattol_products gp
+                  ON gp.product_id=p.product_id
+                 AND gp.category_id=p.category_id
+                WHERE p.user_id=c.user_id
+                  AND p.product_id<>c.product_id
+                  AND p.category_id=c.category_id
+                  AND p.purchase_time>c.cart_time
+                  AND p.purchase_time<=datetime(c.cart_time,'+7 days')
+              ) THEN 'another_grattol_same_category'
+              WHEN EXISTS (
+                SELECT 1 FROM purchases_all p
+                WHERE p.user_id=c.user_id
+                  AND p.product_id<>c.product_id
+                  AND p.purchase_time>c.cart_time
+                  AND p.purchase_time<=datetime(c.cart_time,'+7 days')
+              ) THEN 'other_product'
+              ELSE 'bought_nothing'
+            END outcome,
+            CASE
+              WHEN c.product_id IN ('5885420','5885419')
+               AND NOT EXISTS (
+                SELECT 1 FROM purchases_all p
+                WHERE p.user_id=c.user_id
+                  AND p.product_id=c.product_id
+                  AND p.purchase_time>c.cart_time
+                  AND p.purchase_time<=datetime(c.cart_time,'+7 days')
+               )
+               AND EXISTS (
+                SELECT 1 FROM purchases_all p
+                WHERE p.user_id=c.user_id
+                  AND p.product_id IN ('5885420','5885419')
+                  AND p.product_id<>c.product_id
+                  AND p.purchase_time>c.cart_time
+                  AND p.purchase_time<=datetime(c.cart_time,'+7 days')
+               )
+              THEN 1 ELSE 0
+            END switched_to_other_target_sku
+        FROM grattol_carts c
+        ORDER BY c.cart_time,c.cart_id
+    """, con)
+
+    substitution_outcome_order = [
+        "same_product",
+        "another_grattol_same_category",
+        "other_product",
+        "bought_nothing",
+    ]
+    substitution_summary_rows = []
+    for cart_group in ["Target Grattol SKUs", "Other Grattol"]:
+        group_rows = substitution_cart_outcomes[
+            substitution_cart_outcomes["cart_group"] == cart_group
+        ]
+        eligible_carts = len(group_rows)
+        counts = group_rows["outcome"].value_counts()
+        for outcome in substitution_outcome_order:
+            cart_count = int(counts.get(outcome, 0))
+            substitution_summary_rows.append({
+                "cart_group": cart_group,
+                "outcome": outcome,
+                "cart_count": cart_count,
+                "eligible_carts": eligible_carts,
+                "share_pct": round(100.0 * cart_count / eligible_carts, 2)
+                    if eligible_carts else 0.0,
+            })
+    substitution_summary = pd.DataFrame(substitution_summary_rows)
+
+    target_sku_switches = (
+        substitution_cart_outcomes[
+            substitution_cart_outcomes["cart_group"] == "Target Grattol SKUs"
+        ]
+        .groupby("product_id", as_index=False)
+        .agg(
+            eligible_carts=("cart_id", "count"),
+            switched_to_other_target_sku=("switched_to_other_target_sku", "sum"),
+        )
+        .sort_values("product_id")
+    )
+    target_sku_switches["switch_share_pct"] = (
+        100.0 * target_sku_switches["switched_to_other_target_sku"]
+        / target_sku_switches["eligible_carts"]
+    ).round(2)
+
+    # User-cluster bootstrap preserves repeated carts and users who appear in
+    # both groups. It estimates uncertainty around differences in cart shares.
+    bootstrap_frame = substitution_cart_outcomes.dropna(subset=["user_id"]).copy()
+    user_values = pd.Index(bootstrap_frame["user_id"].unique())
+    user_codes = pd.Categorical(
+        bootstrap_frame["user_id"], categories=user_values
+    ).codes
+    group_codes = bootstrap_frame["cart_group"].map({
+        "Target Grattol SKUs": 0, "Other Grattol": 1
+    }).to_numpy(dtype=np.int8)
+    outcome_codes = bootstrap_frame["outcome"].map({
+        outcome: index for index, outcome in enumerate(substitution_outcome_order)
+    }).to_numpy(dtype=np.int8)
+    user_group_outcomes = np.zeros(
+        (len(user_values), 2, len(substitution_outcome_order)), dtype=np.int32
+    )
+    np.add.at(user_group_outcomes, (user_codes, group_codes, outcome_codes), 1)
+
+    observed_group_totals = user_group_outcomes.sum(axis=2).sum(axis=0)
+    observed_counts = user_group_outcomes.sum(axis=0)
+    observed_shares = observed_counts / np.maximum(observed_group_totals[:, None], 1)
+
+    bootstrap_resamples = 10000
+    rng = np.random.default_rng(20261224)
+    bootstrap_differences = np.empty(
+        (bootstrap_resamples, len(substitution_outcome_order)), dtype=np.float64
+    )
+    batch_size = 250
+    for batch_start in range(0, bootstrap_resamples, batch_size):
+        batch_end = min(batch_start + batch_size, bootstrap_resamples)
+        sampled_users = rng.integers(
+            0, len(user_values), size=(batch_end - batch_start, len(user_values))
+        )
+        sampled_counts = user_group_outcomes[sampled_users].sum(axis=1)
+        sampled_totals = sampled_counts.sum(axis=2)
+        sampled_shares = np.divide(
+            sampled_counts,
+            sampled_totals[:, :, None],
+            out=np.zeros_like(sampled_counts, dtype=np.float64),
+            where=sampled_totals[:, :, None] > 0,
+        )
+        bootstrap_differences[batch_start:batch_end] = (
+            sampled_shares[:, 0, :] - sampled_shares[:, 1, :]
+        ) * 100.0
+
+    bootstrap_rows = []
+    for index, outcome in enumerate(substitution_outcome_order):
+        low, high = np.percentile(
+            bootstrap_differences[:, index], [2.5, 97.5]
+        )
+        bootstrap_rows.append({
+            "outcome": outcome,
+            "target_share_pct": round(100.0 * observed_shares[0, index], 2),
+            "other_grattol_share_pct": round(100.0 * observed_shares[1, index], 2),
+            "target_minus_other_pp": round(
+                100.0 * (observed_shares[0, index] - observed_shares[1, index]), 2
+            ),
+            "user_cluster_bootstrap_95_ci_low_pp": round(float(low), 2),
+            "user_cluster_bootstrap_95_ci_high_pp": round(float(high), 2),
+            "bootstrap_resamples": bootstrap_resamples,
+            "cluster_unit": "user_id",
+        })
+    substitution_user_cluster_bootstrap = pd.DataFrame(bootstrap_rows)
+
+    # Remove pseudonymous user IDs from the committed cart-level output.
+    substitution_cart_outcomes_export = substitution_cart_outcomes.drop(
+        columns=["user_id"]
+    )
 
     monthly_grattol = pd.read_sql_query("""
         WITH vs AS (
@@ -765,6 +943,10 @@ def write_outputs(
         "category_7d_attribution": category,
         "grattol_funnel_comparison": grattol,
         "grattol_significance_check": significance_check,
+        "grattol_substitution_summary": substitution_summary,
+        "grattol_substitution_cart_outcomes": substitution_cart_outcomes_export,
+        "grattol_target_sku_switches": target_sku_switches,
+        "grattol_substitution_user_cluster_bootstrap": substitution_user_cluster_bootstrap,
         "grattol_monthly_funnel": monthly_grattol,
         "grattol_product_selection_ranking": ranking,
         "grattol_first_view_cohort": first_view_cohort,
