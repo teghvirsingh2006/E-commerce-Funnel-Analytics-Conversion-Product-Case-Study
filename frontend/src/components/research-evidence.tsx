@@ -1,6 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import prd from '../../../reports/PRD.md?raw';
+import prd from '../../docs/PRD.md?raw';
 
 type DocumentView = 'full' | 'memo' | 'rice';
 const documentSections = {
