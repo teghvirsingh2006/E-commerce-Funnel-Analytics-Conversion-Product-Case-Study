@@ -24,6 +24,11 @@ The analysis compares Grattol products 5885420 and 5885419 with other Grattol pr
 | Same-product purchases matched within 7 days | 156 | 1,218 |
 | Cart-to-purchase | **19.05%** | **25.24%** |
 | Matched cart-removal rate | 23.69% | 21.95% |
+| Average cart price (historical event field; unit unspecified) | 6.23 | 6.85 |
+
+The target pair's average cart price was about 9.1% lower than the other-Grattol average, not higher. Across the five months, target-pair averages were 6.16–6.27; peer averages were 6.79–6.90. This is a descriptive, product-mix-sensitive comparison and does not prove that price caused or did not cause the conversion difference. See [price analysis](pricing_and_significance.md) for the monthly values and limitations.
+
+An exploratory pooled two-proportion z-test on eligible carted product-sessions gives p = 0.00013 (two-sided), with an approximate 95% Wald interval of −9.15 to −3.24 percentage points for target minus other-Grattol conversion. This assumes independent product-sessions and is not user-cluster-adjusted; repeated sessions may make the uncertainty larger.
 
 The observed cart-to-purchase difference is 6.19 percentage points. Closing the full gap on 819 historical target cart sessions gives approximately 51 additional matched purchases over five months. This is arithmetic describing the size of the gap; it is not a forecast, causal uplift, recoverable-sales estimate or expected feature impact.
 
