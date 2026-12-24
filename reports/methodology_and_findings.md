@@ -129,3 +129,12 @@ In January, SKU 5885419 had 211 view product-sessions and 9 qualified carts; SKU
 4. **Hypotheses:** information/trust improvements may help; the cause has not been established.
 
 No primary shopper interviews were completed. No causal claim, shipped feature or completed experiment is made.
+
+
+## Product recommendation aligned to the observed funnel stage
+
+The measured target-vs-peer difference is **cart-to-purchase** (19.05% vs 25.24%), so the lead recommendation is now to validate a **Cart Clarity Summary** at the cart stage. It would present current delivery fee/timing, approved item-level return conditions and a checkout-reconciled payable total, with explicit unavailable states whenever a reliable source is missing.
+
+This is a stage-aligned hypothesis, not a root-cause finding. REES46 contains no delivery fees, delivery estimates, return-policy fields, cart-page exposure or checkout-start events. The next step is 5–8 real shopper interviews/usability sessions plus an audit of current fulfilment, returns and checkout data dependencies. No primary interviews were completed and no experiment was run.
+
+The Product Confidence Panel is retained as a **secondary, pre-cart** hypothesis. It could be assessed on add-to-cart per eligible product-page exposure, but it does not directly address the measured post-cart difference. Do not conflate the two concepts or their metrics. See [PRD](PRD.md) and [decision memo](decision_memo.md).
