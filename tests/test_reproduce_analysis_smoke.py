@@ -102,6 +102,7 @@ class ReproductionSmokeTest(unittest.TestCase):
                 "dataset_quality_summary.csv",
                 "category_7d_attribution.csv",
                 "grattol_funnel_comparison.csv",
+                "grattol_significance_check.csv",
                 "grattol_monthly_funnel.csv",
                 "grattol_product_selection_ranking.csv",
                 "grattol_first_view_cohort.csv",
@@ -126,6 +127,13 @@ class ReproductionSmokeTest(unittest.TestCase):
             self.assertEqual(int(target["purchases_7d"]), 10)
             self.assertEqual(int(peers["carted_sessions"]), 5)
             self.assertEqual(int(peers["purchases_7d"]), 5)
+
+            with (output_dir / "grattol_significance_check.csv").open(
+                newline="", encoding="utf-8"
+            ) as handle:
+                significance = next(csv.DictReader(handle))
+            self.assertEqual(significance["observation_unit"], "eligible carted product-session")
+            self.assertEqual(float(significance["p_value_two_sided"]), 1.0)
 
 
 if __name__ == "__main__":
