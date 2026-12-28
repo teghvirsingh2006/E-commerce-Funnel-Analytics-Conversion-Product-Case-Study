@@ -1,6 +1,6 @@
 # Clickable prototype
 
-- **Primary concept:** Cart Clarity Summary — a cart-stage hypothesis aligned to the observed post-cart conversion difference.
+- **Primary concept:** Cart Clarity Summary — both funnel stages lag; the relative gap is larger after add-to-cart (about 25% vs 18%), so we validate the cart stage first.
 - **Secondary concept:** Product Confidence Panel — a separate pre-cart information concept.
 - Preview: https://id-preview--32699047-612c-4c85-9a67-d1988260b6d5.lovable.app
 - Exported React/TypeScript source: `../frontend/`
