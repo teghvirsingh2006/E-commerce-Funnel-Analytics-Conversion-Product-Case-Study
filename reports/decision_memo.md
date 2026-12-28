@@ -1,6 +1,6 @@
 # Product decision memo
 
-**Decision:** Keep **Cart Clarity Summary** as the lead hypothesis to validate—not a build or launch decision. The measured gap occurs after add-to-cart, so begin validation in the cart. Keep the Product Confidence Panel as a separate, secondary pre-cart idea.
+**Decision:** Keep **Cart Clarity Summary** as the lead hypothesis to validate—not a build or launch decision. Both funnel stages lag for the target pair. The relative gap is larger after add-to-cart (about 25% vs 18% at view-to-cart), so begin validation in the cart. Keep the Product Confidence Panel as a separate, secondary pre-cart idea.
 
 ## Problem and opportunity
 
@@ -12,7 +12,7 @@ For each eligible cart, the next seven days were classified as same product, ano
 
 ## Proposed response and trade-offs
 
-Validate a cart summary showing a current delivery quote/estimate, approved item-level return terms, and a payable-total breakdown that reconciles with checkout. REES46 has no delivery, returns-policy, cart-exposure, or checkout-start fields, so it cannot identify the reason for non-purchase. Do not show guessed fees, dates, eligibility, or totals. The pre-cart Product Confidence Panel may help product selection, but it does not directly address the measured post-cart gap.
+Validate a cart summary showing a current delivery quote/estimate, approved item-level return terms, and a payable-total breakdown that reconciles with checkout. REES46 has no delivery, returns-policy, cart-exposure, or checkout-start fields, so it cannot identify the reason for non-purchase. Do not show guessed fees, dates, eligibility, or totals. The pre-cart Product Confidence Panel may help product selection and the view-to-cart stage, but the cart-stage relative gap is larger.
 
 ## Validation and measurement gates
 
