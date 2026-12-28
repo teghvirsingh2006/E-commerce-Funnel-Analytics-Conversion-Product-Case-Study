@@ -6,11 +6,11 @@
 
 ## 1. Decision
 
-**Prioritise validation of the Cart Clarity Summary as the lead product concept.** The observed conversion difference is between eligible carted product-sessions and same-product purchases within seven days. A cart-stage intervention is therefore better aligned to the measured funnel stage than a product-page information panel.
+**Prioritise validation of the Cart Clarity Summary as the lead product concept.** Both funnel stages lag; the relative gap is larger after add-to-cart (about 25% vs 18%), so we validate the cart stage first. This is a prioritisation choice, not a claim that the pre-cart stage has no issue.
 
 This is a prioritisation of the *next hypothesis to validate*, not a claim that delivery or returns uncertainty caused the gap and not approval to build or launch. The REES46 data contains no delivery fees, delivery estimates, return policies, cart-page exposures or checkout-start events. The cause remains unknown.
 
-Keep the Product Confidence Panel as a secondary, separate pre-cart concept. It should be evaluated on add-to-cart per eligible product-page exposure, not represented as the fix for the post-cart gap.
+Keep the Product Confidence Panel as a secondary, separate pre-cart concept. It should be evaluated on add-to-cart per eligible product-page exposure, not represented as the only funnel issue; the larger relative gap is at cart-to-purchase.
 
 ## 2. Evidence and problem framing
 
@@ -83,7 +83,7 @@ A compact summary appears in the cart, before the shopper proceeds to checkout.
 
 The Product Confidence Panel remains a separate **pre-cart** idea. It organises product specifications, verified-purchase reviews, seller/provenance, delivery information and returns information near the product-page purchase controls.
 
-It may help a shopper decide whether to add a product, but it does not directly treat the measured cart-to-purchase gap. If evaluated later, its primary metric should be add-to-cart per eligible unique-user first product-page exposure; same-product purchase within seven days is a downstream secondary metric. Do not use the 5.34% first-view user-cohort purchase rate as the baseline for the cart-stage hypothesis.
+It may help a shopper decide whether to add a product and may support view-to-cart conversion. Cart Clarity remains the first validation priority because the relative cart-to-purchase gap is larger. If evaluated later, its primary metric should be add-to-cart per eligible unique-user first product-page exposure; same-product purchase within seven days is a downstream secondary metric. Do not use the 5.34% first-view user-cohort purchase rate as the baseline for the cart-stage hypothesis.
 
 Its sample content in the prototype is fictional and labelled as such. A real implementation would show only source-backed, current catalogue, review, seller, delivery and policy data.
 
