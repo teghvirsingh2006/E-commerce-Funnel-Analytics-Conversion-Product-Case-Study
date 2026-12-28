@@ -1,6 +1,6 @@
 # Grattol Cart Clarity Summary — frontend prototype
 
-The prototype now leads with the **Cart Clarity Summary**, a cart-stage hypothesis aligned to the observed post-cart conversion difference. The cart concept shows explicit unavailable states for delivery fee, delivery estimate, returns eligibility and payable total; it does not invent operational values.
+The prototype now leads with the **Cart Clarity Summary**. Both view-to-cart and cart-to-purchase conversion are lower for the target products; the relative gap is larger at cart-to-purchase (about 25% vs 18%), so the first hypothesis is focused on the cart. The cart concept shows explicit unavailable states for delivery fee, delivery estimate, returns eligibility and payable total; it does not invent operational values.
 
 The **Product Confidence Panel** remains available on the product page as a secondary, pre-cart concept.
 
