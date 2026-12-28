@@ -216,7 +216,7 @@ The historical 19.05% rate is a product-session metric, not a unique-user baseli
 
 ### Secondary concept: Product Confidence Panel (pre-cart)
 
-The Product Confidence Panel remains a separate product-page concept with expandable product specifications, verified reviews, seller/provenance, delivery and returns information. It may support add-to-cart decisions but does not directly treat the measured post-cart gap. If pursued, its primary metric should be add-to-cart per eligible unique-user first product-page exposure, with seven-day same-product purchase as a downstream secondary metric.
+The Product Confidence Panel remains a separate product-page concept with expandable product specifications, verified reviews, seller/provenance, delivery and returns information. It may help the earlier view-to-cart stage. If pursued, its primary metric should be add-to-cart per eligible unique-user first product-page exposure, with seven-day same-product purchase as a downstream secondary metric.
 
 Only current, source-backed information should appear in a real implementation. Missing catalogue, review, seller, delivery or policy data must be labelled unavailable. The sample content in this prototype is fictional and explicitly marked as such.
 
