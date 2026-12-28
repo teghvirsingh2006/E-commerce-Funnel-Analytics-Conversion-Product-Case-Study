@@ -2,7 +2,7 @@
 
 ## Lead workstream: validate Cart Clarity Summary
 
-The observed conversion difference is after add-to-cart, so the next product step is to validate a cart-stage information hypothesis—not to assume delivery/returns uncertainty is already proven.
+Both funnel stages lag; the relative gap is larger after add-to-cart (about 25% vs 18%), so we validate the cart stage first—not because delivery/returns uncertainty is already proven.
 
 1. Conduct 5–8 real shopper interviews/usability sessions focused on post-cart questions. No primary interviews were completed in the current case study.
 2. Audit current fulfilment quote, returns-policy and checkout-total sources with operational owners.
@@ -12,7 +12,7 @@ The observed conversion difference is after add-to-cart, so the next product ste
 
 ## Secondary concept: Product Confidence Panel
 
-Keep the product-page panel as a separate pre-cart idea. If pursued, measure add-to-cart per eligible unique-user product-page exposure; do not present it as the intervention for the post-cart gap.
+Keep the product-page panel as a separate pre-cart idea. If pursued, measure add-to-cart per eligible unique-user product-page exposure; do not present it as the first validation priority while the larger relative gap is at cart-to-purchase.
 
 ## Explicitly not completed
 
