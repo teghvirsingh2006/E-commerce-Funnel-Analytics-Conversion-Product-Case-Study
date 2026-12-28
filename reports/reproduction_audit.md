@@ -6,9 +6,9 @@
 
 ## Execution and reproducibility status
 
-All five monthly CSVs were present, extracted and processed. The ZIP archive passed an integrity check. The analysis was reproduced with **Python sqlite3 + pandas** because DuckDB was unavailable in the execution environment. The SQLite implementation mirrors the repository's seven-day cart-matching definitions and produces the committed tables under `outputs/`.
+All five monthly CSVs were present, extracted and processed. The ZIP archive passed an integrity check. The reported analysis was reproduced with **Python sqlite3 + pandas**. DuckDB was not available in the execution environment. The SQLite implementation mirrors the repository's seven-day cart-matching definitions and produces the committed tables under `outputs/`.
 
-**Engine caveat:** the DuckDB SQL files in `sql/` were not executed natively in this run. Their logic was mirrored in SQLite, and the main historical headline metrics reproduced exactly. A DuckDB-enabled rerun and side-by-side validation of each SQL statement remains a useful final parity check. Raw CSVs and the intermediate SQLite database are intentionally not committed.
+**Engine caveat:** the DuckDB SQL files in `sql/` were not executed natively in this run. Their logic was mirrored in SQLite, and the main historical headline metrics reproduced exactly. The DuckDB-oriented SQL definitions remain unexecuted; native DuckDB use and engine parity are not claimed. Raw CSVs and the intermediate SQLite database are intentionally not committed.
 
 The source ends at **2020-02-29 23:59:59 UTC**. Only events through **2020-02-22 23:59:59 UTC** can receive a full seven-day follow-up. The attribution unit is a first cart per same-user/session/product/category after a same-session view; same-user/same-product purchases within seven days are credited to the latest eligible preceding cart. Each cart is counted as converted at most once. No matched purchase is not equivalent to abandonment.
 
