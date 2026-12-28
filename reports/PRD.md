@@ -10,7 +10,7 @@
 
 This is a prioritisation of the *next hypothesis to validate*, not a claim that delivery or returns uncertainty caused the gap and not approval to build or launch. The REES46 data contains no delivery fees, delivery estimates, return policies, cart-page exposures or checkout-start events. The cause remains unknown.
 
-Keep the Product Confidence Panel as a secondary, separate pre-cart concept. It should be evaluated on add-to-cart per eligible product-page exposure, not represented as the fix for the post-cart gap.
+Keep the Product Confidence Panel as a secondary, separate pre-cart concept. It should be evaluated on add-to-cart per eligible product-page exposure. Both funnel stages lag; Cart Clarity is prioritised first because the relative cart-to-purchase gap (about 25%) is larger than the view-to-cart gap (about 18%).
 
 ## 2. Evidence and problem framing
 
