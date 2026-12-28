@@ -18,11 +18,11 @@ The analysis does **not** establish why the two products converted less. It does
 
 ## 2. Problem framing
 
-The central analytical finding is a lower observed **cart-to-purchase** rate for two Grattol products compared with other Grattol products in the same category. The difference appears after add-to-cart, so a product-page feature alone is not a stage-aligned response.
+The analysis finds lower conversion for the two target Grattol products at **both** measured funnel stages. View-to-cart is 10.55% vs 12.85% (about an 18% relative gap), while seven-day cart-to-purchase is 19.05% vs 25.24% (about a 25% relative gap). The larger relative difference after add-to-cart is why the first validation hypothesis is cart-stage, while the pre-cart gap remains part of the diagnosis.
 
 The project's lead recommendation is therefore to **validate a Cart Clarity Summary in the cart**. The idea is to make delivery cost/timing, item-level returns eligibility and payable-total components easier to understand before checkout. This is a hypothesis, not a proven cause: the historical event data contains none of those operational fields or cart-page exposure events.
 
-The Product Confidence Panel remains a secondary, separate pre-cart concept. It could support a shopper's earlier product decision, but should not be presented as the treatment for the post-cart conversion gap.
+The Product Confidence Panel remains a secondary, separate pre-cart concept. It could support a shopper's earlier product decision and potentially improve view-to-cart, but it is not the first validation priority because the relative cart-stage gap is larger.
 
 The product decision is deliberately validation-first. No feature has shipped, no A/B test has been run and no primary shopper interviews have been completed. The next decision depends on actual shopper evidence, current fulfilment/returns data readiness and current eligible traffic.
 
@@ -194,7 +194,7 @@ Possible explanations include availability or stock, merchandising visibility or
 
 **Hypothesis:** after a shopper adds one of the target products to cart, a clear summary of delivery cost/timing, item-level return eligibility and payable-total components may reduce uncertainty and help the shopper decide whether to continue to checkout.
 
-This concept is the lead recommendation because the measured difference is after add-to-cart. It is not a diagnosed cause: REES46 does not contain shipping fees, delivery estimates, returns-policy data, cart-page exposures or checkout-start events.
+This concept is the lead recommendation because both funnel stages underperform and the relative gap is larger at cart-to-purchase (about 25% vs 18% at view-to-cart). The cart-stage focus is a prioritisation choice, not a diagnosed cause: REES46 does not contain shipping fees, delivery estimates, returns-policy data, cart-page exposures or checkout-start events.
 
 The cart summary should show:
 1. **Delivery fee:** a current fulfilment quote. If a postcode/address is required, state that clearly; do not guess the amount.
@@ -251,7 +251,7 @@ No primary shopper interviews were completed. The Google Form received zero resp
 
 The PRD retains the earlier illustrative RICE comparison for a Product Confidence Panel, a targeted discount and personalised recommendations. The panel's approximate score is 1,471 using assumed reach, impact, confidence and effort; it is not a validated business case.
 
-**This score does not make the panel the lead recommendation.** The Cart Clarity Summary is prioritised for validation because it is aligned to the observed post-cart funnel stage. It is deliberately **not scored**: the historical data has no cart-page reach, delivery/returns evidence or completed primary research from which to estimate reach, impact, confidence or effort responsibly.
+**This score does not make the panel the lead recommendation.** The Cart Clarity Summary is prioritised for validation because the relative cart-to-purchase gap (about 25%) is larger than the view-to-cart gap (about 18%). It is deliberately **not scored**: the historical data has no cart-page reach, delivery/returns evidence or completed primary research from which to estimate reach, impact, confidence or effort responsibly.
 
 RICE should not be used to compare a scored pre-cart idea against an unscored cart-stage idea as if the result were objective. The next decision is to validate the cart-stage user problem and operational dependencies, then reassess scope, effort and reach. The numeric scores for the other options remain directional planning assumptions only; sensitivity scenarios can reverse their order.
 
